@@ -1,0 +1,9 @@
+* text=auto
+gradlew text eol=lf
+*.bat text eol=crlf
+*.ogg binary
+*.ttf binary
+*.jar binary
+*.png binary
+app/src/main/assets/**/*.json -text
+app/src/main/assets/*.json -text

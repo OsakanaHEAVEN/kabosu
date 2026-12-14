@@ -1,0 +1,27 @@
+.gradle/
+.kotlin/
+**/build/
+.idea/
+local.properties
+*.iml
+
+# Local credentials, builds and learner data
+.env
+.env.*
+*.jks
+*.keystore
+keystore.properties
+signing.properties
+*.pem
+*.apk
+*.aab
+*.db
+*.db-*
+*.tar
+*.zip
+*.log
+*.pyc
+__pycache__/
+backups/
+settings.xml
+*progress*.json
