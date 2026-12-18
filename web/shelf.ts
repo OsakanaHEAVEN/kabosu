@@ -20,8 +20,44 @@ const types: Record<string, string> = {
   PRE: "前置詞・限定詞",
   LEX: "語彙",
 };
+const labels: Record<string, string> = {
+  "REF-02": "指示対象と数の一致",
+  "LEX-03": "形容詞と名詞の相性",
+  "REF-01": "人称代名詞の格",
+  "VER-01": "主語の中心と動詞の一致",
+  "PRE-06": "前置詞toと不定詞",
+  "PRE-05": "限定詞と部分集合",
+  "VER-03": "能動と受動・目的語の有無",
+  "LEX-04": "副詞の意味と程度",
+  "LEX-02": "名詞と文脈の整合",
+  "CON-02": "因果と譲歩",
+  "VER-04": "述語と準動詞の区別",
+  "VER-05": "動名詞と不定詞の選択",
+  "REF-03": "不定代名詞と範囲",
+  "LEX-01": "動詞と目的語の自然な組合せ",
+  "PRE-04": "数量と可算性",
+  "CON-05": "相関接続詞と並列",
+  "CON-01": "後続が句か節か",
+  "PRE-03": "動詞・形容詞と前置詞",
+  "VER-08": "使役・知覚・目的語と補語",
+  "LEX-07": "近義語の目的語・使用場面の差",
+  "VER-02": "時間表現と時制",
+  "P6G-01": "文書内の時制基準",
+  "P6S-01": "指示語を回収する一文",
+  "P6C-01": "指示語の参照先",
+  "P6V-01": "文書の目的から動詞を選ぶ",
+  "P6V-06": "定型句と語調",
+  "P6C-06": "筆者と読み手の関係",
+  "P6S-02": "理由と結果をつなぐ一文",
+  "P6G-06": "前置詞と語法",
+  "P6C-04": "時系列と手順",
+  "P6G-04": "能動と受動",
+  "P6S-05": "具体例を導入する一文",
+};
 export function skillName(id: string) {
-  return /^POS-\d+$/.test(id) ? pos[Number(id.slice(4)) - 1] || id : id;
+  return /^POS-\d+$/.test(id)
+    ? pos[Number(id.slice(4)) - 1] || id
+    : (labels[id] ?? id);
 }
 export function volume(q: Question) {
   if (q.group.part !== 5) return q.group.part === 6 ? "長文穴埋め" : "読解";
@@ -42,87 +78,51 @@ export function status(x?: Attempt) {
 function motif(part: number, chapter: string, u: number, v: number) {
   const x = 2 * u - 1,
     y = 2 * v - 1;
-  const ax = Math.abs(x),
-    ay = Math.abs(y);
-  const wave = (t: number) => 0.5 + 0.5 * Math.cos(2 * Math.PI * t);
-  const radius = Math.hypot;
-  const cell = (n: number) => n - Math.floor(n) - 0.5;
-
-  // Listening: pulses, call and response, mixed voices, continuous speech.
+  const { sin, cos, hypot, abs, atan2 } = Math;
+  // A repeating ramp leaves a dark cut between the lit slot faces.
+  function ribbon(phase: number) {
+    const f = phase - Math.floor(phase);
+    return f < 0.24 ? 0 : f;
+  }
+  const r = hypot(x, y);
   if (part <= 4) {
-    const amplitude = [
+    const carrier = [
       0,
-      0.14 + 0.82 * wave(3 * u) ** 3,
-      0.1 + 0.84 * wave(2 * u + 0.5) ** 2,
-      0.16 + 0.78 * wave(4 * u + 0.5) * wave(u + 0.5),
-      0.22 + 0.44 * wave(7 * u) + 0.3 * wave(2 * u),
-    ][part];
-    const distance = part === 2 ? Math.abs(y + (x < 0 ? 0.37 : -0.37)) : ay;
-    return distance < amplitude ? 1 - (0.55 * distance) / amplitude : 0;
+      0.25 * sin(7 * u),
+      0.34 * cos(5 * u) * y,
+      0.24 * sin(8 * u + 2 * v),
+      0.35 * sin(5 * u) * cos(3 * v),
+    ];
+    return ribbon(4 * (v + carrier[part]) + u);
   }
-  if (part === 7) {
-    // Two facing pages with a central gutter.
-    if (ax < 0.06 || ax > 0.94) return 0;
-    const line = v + 0.17 * Math.sqrt(ax);
-    return line > 0.2 && line < 1.01 ? wave(6 * line) : 0;
-  }
-  if (part === 6) {
-    // Offset sheets; the uppermost page cuts into the previous one.
-    for (let page = 2; page >= 0; page--) {
-      const a = u - 0.06 - 0.16 * page,
-        b = v - 0.06 - 0.14 * page;
-      if (a < 0 || a > 0.56 || b < 0 || b > 0.59) continue;
-      if (a < 0.04 || b < 0.055 || a > 0.52 || b > 0.535)
-        return 0.58 + 0.2 * page;
-      return a > 0.1 &&
-        a < 0.46 &&
-        b > 0.14 &&
-        b < 0.46 &&
-        (b < 0.37 || a < 0.33)
-        ? wave((b - 0.18) * 8)
-        : 0;
-    }
-    return 0;
-  }
+  if (part === 6) return ribbon(3.1 * r + (3 * atan2(y, x)) / (2 * Math.PI));
+  if (part === 7)
+    return ribbon(2.7 * (hypot(x - 0.68, y) + hypot(x + 0.68, y)));
   switch (chapter) {
     case "副詞":
-      return wave(2.6 * u + 1.15 * ay); // chevrons
+      return ribbon(3.36 * u + 2.3 * v);
     case "形容詞・分詞":
-      return wave(2.2 * (ax + ay));
+      return ribbon(2.2 * u + 2.7 * v + 1.22 * cos(5 * u));
     case "名詞":
-      return (Math.floor(u * 4) + Math.floor(v * 4)) % 2
-        ? 0.1
-        : 1 - 0.65 * ((v * 4) % 1);
+      return ribbon(3.3 * hypot(x + 0.82, y - 0.72));
     case "補語":
-      // A tongue and its matching recess complete one square.
-      if (ax > 0.88 || ay > 0.86) return 0;
-      if (x < -0.12 || (x < 0.27 && ay < 0.21)) return 0.48 + 0.35 * v;
-      return x > 0.42 || (x > 0.03 && ay > 0.36) ? 1 - 0.32 * v : 0;
+      return ribbon(2.8 * v - 2.65 * abs(x + 0.18));
     case "動詞":
-      return wave((8 * Math.atan2(y - 0.85, x + 0.55)) / Math.PI);
-    case "代名詞": {
-      // One round stand-in occupies a square's place.
-      const a = cell(u * 3),
-        b = cell(v * 3);
-      if (ax < 1 / 3 && ay < 1 / 3) return radius(a, b) < 0.44 ? 1 : 0;
-      const edge = Math.max(Math.abs(a), Math.abs(b));
-      return edge < 0.37 && edge > 0.19 ? 0.65 - b * 0.5 : 0;
-    }
-    case "接続詞": {
-      const r = Math.min(
-        ...[-0.32, 0.32].map((c) => Math.abs(radius(x - c, y * 0.76) - 0.49)),
+      return ribbon(2.6 * u + 1.2 * v + 1.65 * sin(4.8 * v));
+    case "代名詞":
+      return ribbon(3.6 * x * y + 0.42);
+    case "接続詞":
+      return ribbon(
+        3.25 * (hypot(x + 0.43, y + 0.17) - hypot(x - 0.43, y - 0.17)),
       );
-      return 1 - r * 6.5;
-    }
     case "前置詞・限定詞":
-      return wave(2.4 * v + Math.floor(u * 7) / 3);
+      return ribbon(2.7 * v + 2.7 * (x - 0.14) ** 2);
     case "語彙":
-      return wave(2.5 * Math.max(ax, ay));
+      return ribbon(2.65 * r + 0.57 * sin(4 * x + 2 * y));
     default:
-      return wave(2 * u) * wave(2 * v);
+      return ribbon(2.1 * u - 3.5 * v);
   }
 }
-
 const previous = new Map<string, string>();
 export function drawShelf(
   target: HTMLElement,
