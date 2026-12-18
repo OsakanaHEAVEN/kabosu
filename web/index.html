@@ -51,7 +51,8 @@
       justify-content: start;
       gap: 9px;
     }
-    header:before {
+    #logo {display:flex; align-items:center;gap:9px;letter-spacing:inherit;padding:0;background:none;border:0}
+    #logo:before {
       content: "";
       width: 28px;
       height: 14px;
@@ -79,7 +80,7 @@
     footer,
     summary,
     label {
-      color: #aaa;
+      color: #bcbcbc;
       font-size: 13px;
     }
     button,
@@ -133,7 +134,7 @@
     }
     .parts button {
       background: none;
-      color: #999;
+      color: #b0b0b0;
       padding: 4px 0;
       border-radius: 0;
       border-bottom: 2px solid transparent;
@@ -216,7 +217,7 @@
       margin: 0 15px 4px 0;
     }
     .start {
-      margin: 0 0 24px;
+      margin: 0 0 10px;
     }
     .start .primary {
       margin-left: auto;
@@ -245,7 +246,7 @@
     }
     .matrix .held,
     .slots .held i {
-      background: #999;
+      background: #b0b0b0;
     }
     .skills {
       display: grid;
@@ -328,31 +329,30 @@
       top: 14px;
       right: 0;
       left: 0;
-      color: #aaa;
+      color: #bcbcbc;
       font-size: 13px;
     }
     .study:has(.docs) .tools {
       left: 59%;
     }
-    .sr,
-    #feedback {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-    }
-    .quiz .tools {
-      justify-content: end;
-    }
-    .quiz .tools,
-    body:has(.quiz) footer {
-      opacity: 0;
-      transition: opacity 0.15s;
-    }
-    .quiz .tools:is(:hover, :focus-within),
-    body:has(.quiz) footer:is(:hover, :focus-within) {
-      opacity: 1;
+    .progress { font-variant-numeric: tabular-nums; font-weight:500; }
+    .quiz .tools { gap: 8px; }
+    #feedback { font-size:12px; color:#ddd; }
+    .quiz .tools button { padding:6px 8px; margin-left:auto; }
+    body:has(.quiz) footer {opacity:0;transition:opacity .15s}
+    body:has(.quiz) footer:is(:hover,:focus-within){opacity:1}
+    .cover.current { outline: 2px solid #ddd; outline-offset:3px; }
+    .hint,.legend {display:block;line-height:1.6;margin:10px 0 14px;}
+    .legend span:first-child {color:var(--green)}
+    .legend span:nth-child(2) {color:var(--yellow)}
+    .quiz:not(.pointer) .option:hover:not(.correct,.error,.selected) {background:none;color:inherit}
+    .quiz .option.selected { box-shadow:inset 3px 0 #eee; }
+    .review .tools {gap:6px;}
+    @media(max-width:600px){
+      .study:has(.tools){padding-top:92px}
+      .tools {font-size:12px;}
+      .tools button {padding:6px}
+      #feedback:not(:empty) {order:3;width:100%}
     }
     body:has(.quiz) footer {
       position: fixed;
@@ -377,7 +377,7 @@
       min-width: 5.87em;
       line-height: 1.25;
       background: #292929;
-      color: #aaa;
+      color: #bcbcbc;
       border-radius: 0.21em;
     }
     .grid {
@@ -399,7 +399,7 @@
       border-radius: 0;
       overflow-wrap: anywhere;
     }
-    .option:hover,
+    .pointer .option:hover,
     .option:focus-visible {
       border-radius: 0 12px 12px 0;
     }
@@ -407,7 +407,7 @@
       font:
         14px Consolas,
         monospace;
-      color: #aaa;
+      color: #bcbcbc;
       margin-right: 24px;
     }
     .selected {
@@ -471,7 +471,7 @@
       background: none;
       padding: 4px 0;
       min-width: 0;
-      color: #aaa;
+      color: #bcbcbc;
       font: 12px monospace;
     }
     .slots i {
@@ -568,7 +568,7 @@
       }
     }
   </style>
-  <header>kabosu</header>
+  <header><button id="logo" aria-label="kabosu ホーム">kabosu</button></header>
   <div id="notice" role="alert"></div>
   <main></main>
   <footer></footer>
