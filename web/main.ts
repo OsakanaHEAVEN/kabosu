@@ -1,3 +1,4 @@
+import { volume, skillName, drawShelf, status } from "./shelf";
 import { catalog, mergeBooks } from "./bundled";
 import { openDB } from "idb";
 import {
@@ -115,6 +116,7 @@ function btn(label: string, fn: Action, key = "", cls = "") {
   );
 }
 function clear() {
+  main.className = "";
   actions = [];
   hot.clear();
   foot.innerHTML = "";
@@ -161,6 +163,7 @@ const pool = () =>
   available().filter(
     (q) =>
       (!cfg.part || q.group.part === cfg.part) &&
+      (!cfg.volume || volume(q) === cfg.volume) &&
       (cfg.strategy !== "分野指定" || !cfg.skill || cfg.skill === q.skillId),
   );
 const seconds = (n: number) => (n / 1000).toFixed(2) + "秒";
@@ -191,7 +194,13 @@ function select(label: string, k: string, values: (string | number)[]) {
           '" ' +
           (v === cfg[k] ? "selected" : "") +
           ">" +
-          esc(v || (k === "count" ? "無制限" : "すべて")) +
+          esc(
+            k === "skill" && v
+              ? skillName(String(v))
+              : v === "混合"
+                ? "初見と復習"
+                : v || (k === "count" ? "無制限" : "すべて"),
+          ) +
           "</option>",
       )
       .join("") +
@@ -206,36 +215,129 @@ function home() {
     p = pool(),
     a = active(),
     fresh = p.filter((q) => !seen.has(q.id)).length;
+  main.className = "home";
+  const latest = new Map(a.map((x) => [x.itemId, x]));
+  const parts = [5, 6, ...(all.some((q) => q.group.part === 7) ? [7] : [])];
+  const shown = all.filter((q) => !cfg.part || q.group.part === cfg.part);
+  const groups = [...buckets(shown, volume).entries()];
+  const scope = (part: number, book = "") => {
+    cfg.part = part;
+    cfg.volume = book;
+    cfg.skill = "";
+    void db.put("data", cfg, "settings");
+    home();
+  };
+  const count = (qs: Question[]) =>
+    qs.filter((q) => latest.has(q.id)).length + " / " + qs.length;
+  const selected = shown.filter((q) => volume(q) === cfg.volume);
+  const skillIds = [
+    ...new Set((selected.length ? selected : shown).map((q) => q.skillId)),
+  ];
+  const title =
+    cfg.strategy === "分野指定" && cfg.skill
+      ? skillName(cfg.skill)
+      : cfg.volume ||
+        (cfg.part === 5
+          ? "短文穴埋め"
+          : cfg.part === 6
+            ? "長文穴埋め"
+            : cfg.part === 7
+              ? "読解"
+              : "全教材");
   main.innerHTML =
-    "<div class=tag>" +
-    (dev ? "開発専用 ・ 正式収録 0 問" : "承認済み教材") +
-    "　" +
-    books.map((b) => esc(b.id) + " v" + b.version).join(" / ") +
-    "</div><h1>演習を始める</h1><nav>" +
-    select("Part", "part", [0, 5, 6, 7]) +
-    select("問題数", "count", [10, 30, 50, 100, 0]) +
-    select("出題", "strategy", ["初見優先", "弱点優先", "分野指定", "混合"]) +
-    (cfg.strategy === "分野指定"
-      ? select("技能", "skill", ["", ...new Set(all.map((q) => q.skillId))])
-      : "") +
-    "</nav><p>対象 " +
-    p.length +
-    " 問　未見 " +
+    '<div class="row parts"><nav>' +
+    parts
+      .map((part) =>
+        btn(
+          "Part " + part,
+          () => scope(part),
+          "",
+          cfg.part === part ? "current" : "",
+        ),
+      )
+      .join("") +
+    btn("すべて", () => scope(0), "", !cfg.part ? "current" : "") +
+    "</nav><small>" +
+    count(shown) +
+    " 問</small></div>" +
+    '<div class="shelf">' +
+    groups
+      .map(([name, qs]) =>
+        btn(
+          "<strong>" +
+            esc(name) +
+            '</strong><canvas aria-hidden="true"></canvas><small>' +
+            count(qs) +
+            "</small>",
+          () => scope(cfg.part, cfg.volume === name ? "" : name),
+          "",
+          "cover" + (cfg.volume === name ? " current" : ""),
+        ),
+      )
+      .join("") +
+    "</div>" +
+    '<div class="desk"><div><h2>' +
+    esc(title) +
+    "</h2><small>未見 " +
     fresh +
-    " 問　除外 " +
-    blocked.length +
-    " 問<br><small>未見不足時は既出を含めて継続します。弱点優先・混合では復習も出題します。</small></p><nav>" +
+    " 問</small></div><div>" +
+    '<nav class="start">' +
+    select("問題数", "count", [10, 30, 50, 100, 0]) +
+    select("出題順", "strategy", ["初見優先", "弱点優先", "分野指定", "混合"]) +
+    (cfg.strategy === "分野指定"
+      ? select("技能", "skill", ["", ...skillIds])
+      : "") +
     (p.length
       ? btn("通常演習　Enter", () => begin("通常"), "enter", "primary") +
         btn("実戦演習", () => begin("実戦"))
-      : "下の教材追加から承認済みJSONを読み込むか、条件を変更してください。") +
+      : "この範囲の教材はありません") +
+    "</nav>" +
+    (selected.length && skillIds.length > 1 && cfg.part !== 6
+      ? '<div class="skills">' +
+        skillIds
+          .map((id) =>
+            btn(
+              esc(skillName(id)) +
+                "<small>" +
+                count(selected.filter((q) => q.skillId === id)) +
+                "</small>",
+              () => {
+                cfg.skill = cfg.skill === id ? "" : id;
+                cfg.strategy = "分野指定";
+                void db.put("data", cfg, "settings");
+                home();
+              },
+              "",
+              cfg.strategy === "分野指定" && cfg.skill === id ? "current" : "",
+            ),
+          )
+          .join("") +
+        "</div>"
+      : '<div class="matrix" aria-label="直近の解答">' +
+        p
+          .map((q) => '<i class="' + status(latest.get(q.id)) + '"></i>')
+          .join("") +
+        "</div>") +
+    '</div></div><div class="row lower">' +
     btn("学習記録", analysis) +
-    "</nav><section>初見（類題を除く）　" +
+    "<small>" +
+    (dev
+      ? "開発専用 ・ 正式収録 0 問"
+      : fresh < cfg.count || !cfg.count
+        ? "未見不足時は既出を含めて継続します。"
+        : "") +
+    "</small></div>" +
+    "<details><summary>設定・教材情報</summary>" +
+    "<p>" +
+    books.map((b) => esc(b.id) + " v" + b.version).join(" / ") +
+    "　除外 " +
+    blocked.length +
+    " 問</p>" +
+    "初見（類題を除く）　" +
     stats(a.filter((x) => x.first && x.mode !== "類題")) +
     "<br>既出　" +
     stats(a.filter((x) => !x.first)) +
-    "</section>" +
-    "<details><summary>設定 ・ フィードバック時間</summary><nav>" +
+    "<p>フィードバック時間</p><nav>" +
     ["正解", "誤答", "保留"]
       .map(
         (v, i) =>
@@ -247,12 +349,18 @@ function home() {
       )
       .join("") +
     "</nav></details>";
+  drawShelf(
+    main,
+    groups.map(([, qs]) => qs),
+    latest,
+  );
   main.querySelectorAll("select").forEach(
     (el) =>
       (el.onchange = () => {
         cfg[el.id] = ["part", "count"].includes(el.id)
           ? Number(el.value)
           : el.value;
+        if (el.id === "strategy") cfg.skill = "";
         void db.put("data", cfg, "settings");
         home();
       }),
@@ -500,7 +608,7 @@ function line(t: string, q: Question, focus?: string | readonly Key[]) {
   const format = (s: string) =>
     esc(s).replace(/\{\{(.*?)\}\}/g, (_, id) =>
       id === "gap"
-        ? "_______"
+        ? '<span class="gap">_______</span>'
         : (id === q.gapId ? "<u>" : "") +
           "［" +
           esc(id) +
@@ -541,27 +649,24 @@ function quiz() {
   r.phase = "quiz";
   save();
   if (document.hidden) return paused();
+  main.className = "study quiz";
   main.dataset.visit = s.visit;
   main.innerHTML =
-    "<div class=row><b>" +
+    '<div class="tools"><b class="sr">' +
     r.mode +
     "　" +
     (r.offset + r.pos + 1) +
     " / " +
     (!cfg.count && r.mode !== "類題" ? "∞" : r.slots.length) +
-    '</b><b id="feedback"></b>' +
+    '</b><b id="feedback" aria-live="polite"></b>' +
     btn("一時停止　Esc", pause, "escape") +
-    '</div><progress value="' +
-    r.pos +
-    '" max="' +
-    r.slots.length +
-    '"></progress>' +
+    "</div>" +
     sentence(q) +
     "<div class=grid>" +
     keys
       .map((k, i) =>
         btn(
-          "<kbd>" + (i + 1) + "　" + k + "</kbd>" + esc(q.choices[k]),
+          "<kbd>" + (i + 1) + "</kbd>" + esc(q.choices[k]),
           () => answer(k),
           String(i + 1),
           "option" + (s.choice === k ? " selected" : ""),
@@ -770,12 +875,31 @@ function result() {
       };
     })
     .sort((a, b) => a.rank - b.rank);
+  main.className = "results";
   main.innerHTML =
     "<div class=tag>" +
     r.mode +
-    "　結果</div><h2>" +
-    stats(rows) +
-    "</h2><nav>" +
+    "　結果</div><h1>" +
+    rows.filter(correct).length +
+    " <small>/ " +
+    rows.length +
+    "</small></h1>" +
+    '<div class="slots">' +
+    rows
+      .map((x, i) =>
+        btn(
+          "<i></i><span>" +
+            (i + 1) +
+            " " +
+            (correct(x) ? "✓" : x.choice ? "×" : "−") +
+            "</span>",
+          () => review(x, result),
+          "",
+          status(x),
+        ),
+      )
+      .join("") +
+    "</div><nav>" +
     (r.back
       ? btn(
           "元の結果へ",
@@ -802,7 +926,9 @@ function result() {
         )
       : "") +
     btn("ホーム", home, "escape") +
-    "</nav><div class=grid>" +
+    "</nav><details><summary>詳細　" +
+    stats(rows) +
+    "</summary><div class=grid>" +
     sorted
       .map(({ x, mid, n, slow }) => {
         const doc =
@@ -833,10 +959,11 @@ function result() {
         );
       })
       .join("") +
-    "</div>";
+    "</div></details>";
 }
 function review(x: Attempt, back: Action, step = 0) {
   clear();
+  main.className = "study review";
   const q = questions.get(x.itemId)!,
     f = q.feedback,
     focus = f.steps[step]?.focus;
@@ -850,7 +977,7 @@ function review(x: Attempt, back: Action, step = 0) {
   const next = () => review(x, back, Math.min(f.steps.length, step + 1)),
     prev = () => review(x, back, Math.max(0, step - 1));
   main.innerHTML =
-    "<div class=row><b>解説　" +
+    '<div class="tools"><b>解説　' +
     (step + 1) +
     " / " +
     (f.steps.length + 1) +
@@ -858,13 +985,13 @@ function review(x: Attempt, back: Action, step = 0) {
     btn("戻る　Esc", back, "escape") +
     "</div>" +
     sentence(q, focus) +
-    "<div class=row>" +
+    "<div class=grid>" +
     keys
-      .map((k) => {
-        const word = k + "　" + esc(q.choices[k]);
+      .map((k, i) => {
+        const word = "<kbd>" + (i + 1) + "</kbd>" + esc(q.choices[k]);
         return (
-          '<span class="' +
-          (k === q.key ? "correct" : k === x.choice ? "error" : "") +
+          '<span class="option ' +
+          (k === q.key ? "correct" : k === x.choice ? "missed" : "") +
           '">' +
           (Array.isArray(focus) && focus.includes(k)
             ? "<mark><u>" + word + "</u></mark>"
