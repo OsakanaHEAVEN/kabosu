@@ -86,7 +86,7 @@ function motif(part: number, chapter: string, u: number, v: number) {
   }
   switch (chapter) {
     case "副詞":
-      return wave(2.6 * u - 1.15 * ay); // chevrons
+      return wave(2.6 * u + 1.15 * ay); // chevrons
     case "形容詞・分詞":
       return wave(2.2 * (ax + ay));
     case "名詞":
@@ -94,12 +94,19 @@ function motif(part: number, chapter: string, u: number, v: number) {
         ? 0.1
         : 1 - 0.65 * ((v * 4) % 1);
     case "補語":
-      return wave(2.35 * radius(x, y));
+      // A tongue and its matching recess complete one square.
+      if (ax > 0.88 || ay > 0.86) return 0;
+      if (x < -0.12 || (x < 0.27 && ay < 0.21)) return 0.48 + 0.35 * v;
+      return x > 0.42 || (x > 0.03 && ay > 0.36) ? 1 - 0.32 * v : 0;
     case "動詞":
       return wave((8 * Math.atan2(y - 0.85, x + 0.55)) / Math.PI);
     case "代名詞": {
-      const r = radius(cell(u * 3), cell(v * 3));
-      return r < 0.41 ? 1 - 1.6 * r : 0;
+      // One round stand-in occupies a square's place.
+      const a = cell(u * 3),
+        b = cell(v * 3);
+      if (ax < 1 / 3 && ay < 1 / 3) return radius(a, b) < 0.44 ? 1 : 0;
+      const edge = Math.max(Math.abs(a), Math.abs(b));
+      return edge < 0.37 && edge > 0.19 ? 0.65 - b * 0.5 : 0;
     }
     case "接続詞": {
       const r = Math.min(
