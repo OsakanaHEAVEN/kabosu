@@ -1,3 +1,4 @@
+import { catalog, mergeBooks } from "./bundled";
 import { openDB } from "idb";
 import {
   type Book,
@@ -59,6 +60,19 @@ type Run = {
   offset: number;
 };
 let run: Run | undefined = await get("run");
+let materialError = "";
+if (!dev && !(import.meta.env.DEV && import.meta.env.VITE_EMPTY_TEST === "1")) {
+  try {
+    const next = mergeBooks(books, catalog(), history, !!run);
+    if (next !== books) {
+      await db.put("data", next, "books");
+      books = next;
+      questions = indexBooks(books);
+    }
+  } catch (error) {
+    materialError = "教材の自動更新を見送りました。 " + String(error);
+  }
+}
 const main = document.querySelector("main")!,
   foot = document.querySelector("footer")!,
   notice = document.querySelector<HTMLElement>("#notice")!;
@@ -901,3 +915,4 @@ else if (
   advance(true);
 else if (run) paused();
 else home();
+if (materialError) report(materialError);
