@@ -1,0 +1,2195 @@
+{
+ "id": "kabosu-reading-600-001",
+ "version": 1,
+ "status": "approved",
+ "approval": {
+  "editor": "ChatGPT",
+  "reviewer": "ChatGPT",
+  "version": 1,
+  "unique": true,
+  "sourcesChecked": true,
+  "proofread": true
+ },
+ "groups": [
+  {
+   "id": "g-P5-POS-0101",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0101",
+     "revision": 2,
+     "skillId": "POS-07",
+     "familyId": "POS-07-F002",
+     "level": "standard",
+     "stem": "Account managers must keep all client contact records as {{gap}} as possible by entering changes daily.",
+     "choices": {
+      "A": "current",
+      "B": "currently",
+      "C": "currency",
+      "D": "currents"
+     },
+     "key": "A"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0063",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0063",
+     "revision": 1,
+     "skillId": "POS-05",
+     "familyId": "POS-05-F001",
+     "level": "basic",
+     "stem": "An {{gap}} of the bottling facility will begin promptly at ten o'clock near the main gate.",
+     "choices": {
+      "A": "inspect",
+      "B": "inspected",
+      "C": "inspecting",
+      "D": "inspection"
+     },
+     "key": "D"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0097",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0097",
+     "revision": 2,
+     "skillId": "POS-07",
+     "familyId": "POS-07-F001",
+     "level": "basic",
+     "stem": "Saving your billing address will make future online purchases {{gap}} and convenient.",
+     "choices": {
+      "A": "quick",
+      "B": "quickly",
+      "C": "quickness",
+      "D": "quicken"
+     },
+     "key": "A"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0120",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0120",
+     "revision": 1,
+     "skillId": "POS-08",
+     "familyId": "POS-08-F004",
+     "level": "advanced",
+     "stem": "The purchasing manager had the broken compressor {{gap}} to the manufacturer for a full diagnostic check.",
+     "choices": {
+      "A": "return",
+      "B": "returning",
+      "C": "returns",
+      "D": "returned"
+     },
+     "key": "D"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0091",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0091",
+     "revision": 2,
+     "skillId": "POS-06",
+     "familyId": "POS-06-F003",
+     "level": "standard",
+     "stem": "For fragile items, double-walled cartons have become {{gap}} to single-walled ones because they offer better protection.",
+     "choices": {
+      "A": "prefer",
+      "B": "preferably",
+      "C": "preferable",
+      "D": "preference"
+     },
+     "key": "C"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0030",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0030",
+     "revision": 2,
+     "skillId": "POS-02",
+     "familyId": "POS-02-F003",
+     "level": "basic",
+     "stem": "Warehouse shelves became {{gap}} empty following the weekend clearance event.",
+     "choices": {
+      "A": "nearing",
+      "B": "nearly",
+      "C": "nearness",
+      "D": "neared"
+     },
+     "key": "B"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0149",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0149",
+     "revision": 2,
+     "skillId": "POS-11",
+     "familyId": "POS-11-F003",
+     "level": "advanced",
+     "stem": "Two-factor authentication helps keep online banking sessions both {{gap}} and resistant to unauthorized access.",
+     "choices": {
+      "A": "secure",
+      "B": "securely",
+      "C": "security",
+      "D": "securing"
+     },
+     "key": "A"
+    }
+   ]
+  },
+  {
+   "id": "g-K600-P5-0001",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "K600-P5-0001",
+     "revision": 1,
+     "skillId": "REF-02",
+     "familyId": "K600-REF-02-01",
+     "level": "advanced",
+     "stem": "The meeting notes from Monday are much clearer than {{gap}} from last week.",
+     "choices": {
+      "A": "that",
+      "B": "those",
+      "C": "it",
+      "D": "them"
+     },
+     "key": "B"
+    }
+   ]
+  },
+  {
+   "id": "g-K600-P5-0002",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "K600-P5-0002",
+     "revision": 1,
+     "skillId": "LEX-03",
+     "familyId": "K600-LEX-03-01",
+     "level": "standard",
+     "stem": "Please call the hotel front desk to confirm your {{gap}} arrival time.",
+     "choices": {
+      "A": "expected",
+      "B": "comfortable",
+      "C": "helpful",
+      "D": "frequent"
+     },
+     "key": "A"
+    }
+   ]
+  },
+  {
+   "id": "g-K600-P5-0003",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "K600-P5-0003",
+     "revision": 1,
+     "skillId": "REF-01",
+     "familyId": "K600-REF-01-01",
+     "level": "standard",
+     "stem": "The driver handed the delivery list to Ms. Sato and {{gap}} at the back door.",
+     "choices": {
+      "A": "I",
+      "B": "my",
+      "C": "me",
+      "D": "mine"
+     },
+     "key": "C"
+    }
+   ]
+  },
+  {
+   "id": "g-K600-P5-0004",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "K600-P5-0004",
+     "revision": 1,
+     "skillId": "VER-01",
+     "familyId": "K600-VER-01-01",
+     "level": "basic",
+     "stem": "The list of shipping addresses {{gap}} ready on the manager's desk.",
+     "choices": {
+      "A": "are",
+      "B": "is",
+      "C": "were",
+      "D": "be"
+     },
+     "key": "B"
+    }
+   ]
+  },
+  {
+   "id": "g-K600-P5-0005",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "K600-P5-0005",
+     "revision": 1,
+     "skillId": "PRE-06",
+     "familyId": "K600-PRE-06-01",
+     "level": "basic",
+     "stem": "Our sales team is looking forward to {{gap}} the new client tomorrow morning.",
+     "choices": {
+      "A": "meet",
+      "B": "meets",
+      "C": "meeting",
+      "D": "met"
+     },
+     "key": "C"
+    }
+   ]
+  },
+  {
+   "id": "g-K600-P5-0006",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "K600-P5-0006",
+     "revision": 1,
+     "skillId": "LEX-03",
+     "familyId": "K600-LEX-03-01",
+     "level": "basic",
+     "stem": "The office cafeteria offers {{gap}} fruit and cold drinks every afternoon.",
+     "choices": {
+      "A": "fresh",
+      "B": "quiet",
+      "C": "helpful",
+      "D": "crowded"
+     },
+     "key": "A"
+    }
+   ]
+  },
+  {
+   "id": "g-K600-P5-0007",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "K600-P5-0007",
+     "revision": 1,
+     "skillId": "PRE-05",
+     "familyId": "K600-PRE-05-01",
+     "level": "standard",
+     "stem": "Most {{gap}} the winter jackets on the second floor are now half price.",
+     "choices": {
+      "A": "from",
+      "B": "of",
+      "C": "to",
+      "D": "at"
+     },
+     "key": "B"
+    }
+   ]
+  },
+  {
+   "id": "g-K600-P5-0008",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "K600-P5-0008",
+     "revision": 1,
+     "skillId": "VER-03",
+     "familyId": "K600-VER-03-01",
+     "level": "basic",
+     "stem": "A printed safety guide is {{gap}} to every new staff member on the first day.",
+     "choices": {
+      "A": "give",
+      "B": "gives",
+      "C": "giving",
+      "D": "given"
+     },
+     "key": "D"
+    }
+   ]
+  },
+  {
+   "id": "g-K600-P5-0009",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "K600-P5-0009",
+     "revision": 2,
+     "skillId": "LEX-04",
+     "familyId": "K600-LEX-04-01",
+     "level": "standard",
+     "stem": "With only two of its 500 seats still available, the hall was {{gap}} full.",
+     "choices": {
+      "A": "almost",
+      "B": "rarely",
+      "C": "politely",
+      "D": "briefly"
+     },
+     "key": "A"
+    }
+   ]
+  },
+  {
+   "id": "g-K600-P5-0010",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "K600-P5-0010",
+     "revision": 1,
+     "skillId": "LEX-02",
+     "familyId": "K600-LEX-02-01",
+     "level": "standard",
+     "stem": "Please attach your taxi {{gap}} to the travel expense sheet before Friday.",
+     "choices": {
+      "A": "budget",
+      "B": "salary",
+      "C": "contract",
+      "D": "receipt"
+     },
+     "key": "D"
+    }
+   ]
+  },
+  {
+   "id": "g-K600-P5-0011",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "K600-P5-0011",
+     "revision": 1,
+     "skillId": "CON-02",
+     "familyId": "K600-CON-02-01",
+     "level": "standard",
+     "stem": "{{gap}} the main elevator is under repair, guests can still use the east stairs.",
+     "choices": {
+      "A": "Because",
+      "B": "Unless",
+      "C": "Although",
+      "D": "Until"
+     },
+     "key": "C"
+    }
+   ]
+  },
+  {
+   "id": "g-K600-P5-0012",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "K600-P5-0012",
+     "revision": 1,
+     "skillId": "VER-04",
+     "familyId": "K600-VER-04-01",
+     "level": "standard",
+     "stem": "Candidates {{gap}} for the reception job must speak both Japanese and English.",
+     "choices": {
+      "A": "apply",
+      "B": "applying",
+      "C": "applied",
+      "D": "applies"
+     },
+     "key": "B"
+    }
+   ]
+  },
+  {
+   "id": "g-K600-P5-0013",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "K600-P5-0013",
+     "revision": 1,
+     "skillId": "VER-05",
+     "familyId": "K600-VER-05-01",
+     "level": "basic",
+     "stem": "Passengers should avoid {{gap}} large bags near the boarding gate doors.",
+     "choices": {
+      "A": "leave",
+      "B": "to leave",
+      "C": "leaving",
+      "D": "left"
+     },
+     "key": "C"
+    }
+   ]
+  },
+  {
+   "id": "g-K600-P5-0014",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "K600-P5-0014",
+     "revision": 1,
+     "skillId": "REF-03",
+     "familyId": "K600-REF-03-01",
+     "level": "basic",
+     "stem": "We have two printers in this room, and {{gap}} of them needs more paper.",
+     "choices": {
+      "A": "both",
+      "B": "all",
+      "C": "many",
+      "D": "one"
+     },
+     "key": "D"
+    }
+   ]
+  },
+  {
+   "id": "g-K600-P5-0015",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "K600-P5-0015",
+     "revision": 1,
+     "skillId": "LEX-01",
+     "familyId": "K600-LEX-01-01",
+     "level": "basic",
+     "stem": "Students may {{gap}} up to five books at one time with a library card.",
+     "choices": {
+      "A": "borrow",
+      "B": "lend",
+      "C": "print",
+      "D": "sell"
+     },
+     "key": "A"
+    }
+   ]
+  },
+  {
+   "id": "g-K600-P5-0016",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "K600-P5-0016",
+     "revision": 1,
+     "skillId": "CON-02",
+     "familyId": "K600-CON-02-01",
+     "level": "basic",
+     "stem": "The repair shop closed early today {{gap}} the heavy snowstorm blocked the road.",
+     "choices": {
+      "A": "because",
+      "B": "although",
+      "C": "unless",
+      "D": "until"
+     },
+     "key": "A"
+    }
+   ]
+  },
+  {
+   "id": "g-K600-P5-0017",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "K600-P5-0017",
+     "revision": 1,
+     "skillId": "VER-05",
+     "familyId": "K600-VER-05-01",
+     "level": "basic",
+     "stem": "The factory manager decided {{gap}} ten more workers before the busy autumn season.",
+     "choices": {
+      "A": "hire",
+      "B": "hiring",
+      "C": "hired",
+      "D": "to hire"
+     },
+     "key": "D"
+    }
+   ]
+  },
+  {
+   "id": "g-K600-P5-0018",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "K600-P5-0018",
+     "revision": 1,
+     "skillId": "PRE-04",
+     "familyId": "K600-PRE-04-01",
+     "level": "standard",
+     "stem": "We still have {{gap}} time before the morning commuter train leaves from track two.",
+     "choices": {
+      "A": "many",
+      "B": "few",
+      "C": "a little",
+      "D": "several"
+     },
+     "key": "C"
+    }
+   ]
+  },
+  {
+   "id": "g-K600-P5-0019",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "K600-P5-0019",
+     "revision": 1,
+     "skillId": "CON-05",
+     "familyId": "K600-CON-05-01",
+     "level": "standard",
+     "stem": "Our weekend sale offers discounts on both winter coats {{gap}} leather boots.",
+     "choices": {
+      "A": "or",
+      "B": "and",
+      "C": "nor",
+      "D": "but"
+     },
+     "key": "B"
+    }
+   ]
+  },
+  {
+   "id": "g-K600-P5-0020",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "K600-P5-0020",
+     "revision": 1,
+     "skillId": "LEX-04",
+     "familyId": "K600-LEX-04-01",
+     "level": "basic",
+     "stem": "The hotel dining room was {{gap}} full, so we asked the staff for a table an hour later.",
+     "choices": {
+      "A": "completely",
+      "B": "slightly",
+      "C": "rarely",
+      "D": "politely"
+     },
+     "key": "A"
+    }
+   ]
+  },
+  {
+   "id": "g-K600-P5-0021",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "K600-P5-0021",
+     "revision": 1,
+     "skillId": "CON-01",
+     "familyId": "K600-CON-01-01",
+     "level": "basic",
+     "stem": "The weekly staff meeting was moved to Friday {{gap}} the director's business trip.",
+     "choices": {
+      "A": "because",
+      "B": "although",
+      "C": "while",
+      "D": "because of"
+     },
+     "key": "D"
+    }
+   ]
+  },
+  {
+   "id": "g-K600-P5-0022",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "K600-P5-0022",
+     "revision": 1,
+     "skillId": "PRE-03",
+     "familyId": "K600-PRE-03-01",
+     "level": "standard",
+     "stem": "Ms. Lee is responsible {{gap}} booking hotel rooms for our overseas visitors.",
+     "choices": {
+      "A": "at",
+      "B": "to",
+      "C": "for",
+      "D": "with"
+     },
+     "key": "C"
+    }
+   ]
+  },
+  {
+   "id": "g-K600-P5-0023",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "K600-P5-0023",
+     "revision": 1,
+     "skillId": "VER-05",
+     "familyId": "K600-VER-05-01",
+     "level": "advanced",
+     "stem": "Please remember {{gap}} the back gate after the final delivery truck leaves tonight.",
+     "choices": {
+      "A": "lock",
+      "B": "to lock",
+      "C": "locking",
+      "D": "locked"
+     },
+     "key": "B"
+    }
+   ]
+  },
+  {
+   "id": "g-K600-P5-0024",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "K600-P5-0024",
+     "revision": 1,
+     "skillId": "VER-08",
+     "familyId": "K600-VER-08-01",
+     "level": "basic",
+     "stem": "The shipping supervisor asked the new driver {{gap}} the boxes on the wooden shelf.",
+     "choices": {
+      "A": "to place",
+      "B": "place",
+      "C": "placing",
+      "D": "placed"
+     },
+     "key": "A"
+    }
+   ]
+  },
+  {
+   "id": "g-K600-P5-0025",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "K600-P5-0025",
+     "revision": 1,
+     "skillId": "REF-03",
+     "familyId": "K600-REF-03-01",
+     "level": "standard",
+     "stem": "This laptop model is sold out, so let me show you {{gap}} option in the same price range.",
+     "choices": {
+      "A": "other",
+      "B": "others",
+      "C": "the others",
+      "D": "another"
+     },
+     "key": "D"
+    }
+   ]
+  },
+  {
+   "id": "g-K600-P5-0026",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "K600-P5-0026",
+     "revision": 1,
+     "skillId": "LEX-04",
+     "familyId": "K600-LEX-04-01",
+     "level": "standard",
+     "stem": "Since the cafeteria opened a second register, the lunch line has moved {{gap}} faster.",
+     "choices": {
+      "A": "very",
+      "B": "much",
+      "C": "so",
+      "D": "too"
+     },
+     "key": "B"
+    }
+   ]
+  },
+  {
+   "id": "g-K600-P5-0027",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "K600-P5-0027",
+     "revision": 1,
+     "skillId": "LEX-07",
+     "familyId": "K600-LEX-07-01",
+     "level": "basic",
+     "stem": "Customers can {{gap}} for their groceries by cash or credit card at any lane.",
+     "choices": {
+      "A": "buy",
+      "B": "spend",
+      "C": "pay",
+      "D": "cost"
+     },
+     "key": "C"
+    }
+   ]
+  },
+  {
+   "id": "g-K600-P5-0028",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "K600-P5-0028",
+     "revision": 1,
+     "skillId": "PRE-03",
+     "familyId": "K600-PRE-03-01",
+     "level": "advanced",
+     "stem": "The revised training manual differs greatly {{gap}} the older edition in several ways.",
+     "choices": {
+      "A": "from",
+      "B": "through",
+      "C": "at",
+      "D": "against"
+     },
+     "key": "A"
+    }
+   ]
+  },
+  {
+   "id": "g-K600-P5-0029",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "K600-P5-0029",
+     "revision": 1,
+     "skillId": "CON-01",
+     "familyId": "K600-CON-01-01",
+     "level": "basic",
+     "stem": "{{gap}} the rainy weather, more than five hundred people visited the outdoor booth.",
+     "choices": {
+      "A": "Although",
+      "B": "Because",
+      "C": "Despite",
+      "D": "Even though"
+     },
+     "key": "C"
+    }
+   ]
+  },
+  {
+   "id": "g-K600-P5-0030",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "K600-P5-0030",
+     "revision": 1,
+     "skillId": "VER-02",
+     "familyId": "K600-VER-02-01",
+     "level": "basic",
+     "stem": "Our accounting office {{gap}} the monthly budget report yesterday afternoon.",
+     "choices": {
+      "A": "review",
+      "B": "will review",
+      "C": "is reviewing",
+      "D": "reviewed"
+     },
+     "key": "D"
+    }
+   ]
+  },
+  {
+   "id": "K600-G6-0001",
+   "part": 6,
+   "documents": [
+    {
+     "id": "doc-K600-P6-0001",
+     "text": "To: All Sales Staff\nFrom: Kenji Takahashi, Office Manager\nDate: October 8\nSubject: Change of Room for Monthly Sales Meeting\n\nPlease note that this month's sales meeting will take place on Friday, October 12, at 10:00 A.M. Originally, we {{q1}} the meeting for Conference Room B on the second floor. {{q2}} As a result, we have moved our gathering to the Large Training Hall on the fourth floor.\n\nPlease bring your third-quarter sales charts with you. {{q3}} will be reviewed during the first half of the session.\n\nIf you have any questions about the new location, please {{q4}} my assistant, Ms. Ito, before Thursday afternoon.\n\nThank you for your cooperation."
+    }
+   ],
+   "items": [
+    {
+     "id": "K600-P6-0001",
+     "revision": 1,
+     "skillId": "P6G-01",
+     "familyId": "K600-P6G-01-01",
+     "level": "basic",
+     "gapId": "q1",
+     "stem": "",
+     "choices": {
+      "A": "plan",
+      "B": "planned",
+      "C": "will plan",
+      "D": "are planning"
+     },
+     "key": "B"
+    },
+    {
+     "id": "K600-P6-0002",
+     "revision": 1,
+     "skillId": "P6S-01",
+     "familyId": "K600-P6S-01-01",
+     "level": "standard",
+     "gapId": "q2",
+     "stem": "",
+     "choices": {
+      "A": "However, that room will be closed for painting on Friday.",
+      "B": "The Large Training Hall has already been booked for another event.",
+      "C": "Everyone in the sales department prefers meeting on the second floor.",
+      "D": "The fourth floor will be closed for painting on Friday."
+     },
+     "key": "A"
+    },
+    {
+     "id": "K600-P6-0003",
+     "revision": 1,
+     "skillId": "P6C-01",
+     "familyId": "K600-P6C-01-01",
+     "level": "advanced",
+     "gapId": "q3",
+     "stem": "",
+     "choices": {
+      "A": "It",
+      "B": "This",
+      "C": "He",
+      "D": "They"
+     },
+     "key": "D"
+    },
+    {
+     "id": "K600-P6-0004",
+     "revision": 1,
+     "skillId": "P6V-01",
+     "familyId": "K600-P6V-01-01",
+     "level": "standard",
+     "gapId": "q4",
+     "stem": "",
+     "choices": {
+      "A": "invite",
+      "B": "follow",
+      "C": "contact",
+      "D": "thank"
+     },
+     "key": "C"
+    }
+   ]
+  },
+  {
+   "id": "K600-G6-0002",
+   "part": 6,
+   "documents": [
+    {
+     "id": "doc-K600-P6-0005",
+     "text": "Green Leaf Fitness Club — Autumn Membership Special\n\nAre you looking for a clean and friendly place to exercise near Central Station? Green Leaf Fitness Club is {{q1}} to announce our special autumn sign-up campaign for new members.\n\nDuring October, {{q2}} can join our club without paying a sign-up fee and receive two free sessions with a personal trainer. Our gym offers modern running machines, a warm swimming pool, and evening yoga classes.\n\n{{q3}} Therefore, we encourage you to reserve your spot online as soon as possible.\n\nOur staff is available to answer your questions {{q4}} 9:00 A.M. to 8:00 P.M. every day. Visit www.greenleaffitness.example today!"
+    }
+   ],
+   "items": [
+    {
+     "id": "K600-P6-0005",
+     "revision": 1,
+     "skillId": "P6V-06",
+     "familyId": "K600-P6V-06-01",
+     "level": "standard",
+     "gapId": "q1",
+     "stem": "",
+     "choices": {
+      "A": "sorry",
+      "B": "quiet",
+      "C": "closed",
+      "D": "pleased"
+     },
+     "key": "D"
+    },
+    {
+     "id": "K600-P6-0006",
+     "revision": 1,
+     "skillId": "P6C-06",
+     "familyId": "K600-P6C-06-01",
+     "level": "standard",
+     "gapId": "q2",
+     "stem": "",
+     "choices": {
+      "A": "you",
+      "B": "we",
+      "C": "us",
+      "D": "she"
+     },
+     "key": "A"
+    },
+    {
+     "id": "K600-P6-0007",
+     "revision": 1,
+     "skillId": "P6S-02",
+     "familyId": "K600-P6S-02-01",
+     "level": "basic",
+     "gapId": "q3",
+     "stem": "",
+     "choices": {
+      "A": "Registration for the autumn campaign will remain open until December.",
+      "B": "Space in our autumn program is limited to fifty new members.",
+      "C": "Online reservations are not required for current club members.",
+      "D": "Most evening yoga classes have plenty of open spots this month."
+     },
+     "key": "B"
+    },
+    {
+     "id": "K600-P6-0008",
+     "revision": 1,
+     "skillId": "P6G-06",
+     "familyId": "K600-P6G-06-01",
+     "level": "basic",
+     "gapId": "q4",
+     "stem": "",
+     "choices": {
+      "A": "at",
+      "B": "on",
+      "C": "from",
+      "D": "with"
+     },
+     "key": "C"
+    }
+   ]
+  },
+  {
+   "id": "K600-G6-0003",
+   "part": 6,
+   "documents": [
+    {
+     "id": "doc-K600-P6-0009",
+     "text": "To: Warehouse and Delivery Teams\nFrom: Logistics Management\nDate: November 3\nSubject: New Same-Day Local Delivery Service\n\nStarting next Monday, November 10, our company will {{q1}} a same-day delivery service for customers within the city center. Under this new plan, orders placed before noon must be packed and labeled by 2:00 P.M.\n\n{{q2}}, the delivery driver will scan the barcode on each box before loading it onto the van. This step helps our office track every package in real time.\n\n{{q3}} For this reason, all afternoon drivers should check traffic updates on their tablets before leaving the warehouse.\n\nPlease speak with your team leader {{q4}} any problems with the new barcode scanners."
+    }
+   ],
+   "items": [
+    {
+     "id": "K600-P6-0009",
+     "revision": 1,
+     "skillId": "P6V-01",
+     "familyId": "K600-P6V-01-01",
+     "level": "standard",
+     "gapId": "q1",
+     "stem": "",
+     "choices": {
+      "A": "delay",
+      "B": "cancel",
+      "C": "launch",
+      "D": "reduce"
+     },
+     "key": "C"
+    },
+    {
+     "id": "K600-P6-0010",
+     "revision": 1,
+     "skillId": "P6C-04",
+     "familyId": "K600-P6C-04-01",
+     "level": "basic",
+     "gapId": "q2",
+     "stem": "",
+     "choices": {
+      "A": "Yesterday",
+      "B": "Otherwise",
+      "C": "Instead",
+      "D": "Next"
+     },
+     "key": "D"
+    },
+    {
+     "id": "K600-P6-0011",
+     "revision": 1,
+     "skillId": "P6S-02",
+     "familyId": "K600-P6S-02-01",
+     "level": "advanced",
+     "gapId": "q3",
+     "stem": "",
+     "choices": {
+      "A": "Delivery vans usually return to the warehouse before five o'clock.",
+      "B": "Afternoon traffic on main city roads has become much heavier this month.",
+      "C": "The new tablets will replace paper delivery forms next year.",
+      "D": "Morning deliveries rarely face any delays along the city center routes."
+     },
+     "key": "B"
+    },
+    {
+     "id": "K600-P6-0012",
+     "revision": 1,
+     "skillId": "P6G-06",
+     "familyId": "K600-P6G-06-01",
+     "level": "basic",
+     "gapId": "q4",
+     "stem": "",
+     "choices": {
+      "A": "about",
+      "B": "between",
+      "C": "into",
+      "D": "behind"
+     },
+     "key": "A"
+    }
+   ]
+  },
+  {
+   "id": "K600-G6-0004",
+   "part": 6,
+   "documents": [
+    {
+     "id": "doc-K600-P6-0013",
+     "text": "City Bus Company Asks Passengers for Route Ideas\n\nMay 15 — Central Bus Line plans to {{q1}} three new express bus routes in the northern suburbs this autumn. Earlier this year, local residents asked for faster connections to the main train station and the city hospital.\n\nCurrently, a short survey {{q2}} on the company's website to collect opinions from daily riders. The survey takes less than five minutes to finish.\n\n{{q3}}, the planning team will read all comments and select the final bus stops in July. The new timetable will be shared in August before service begins in September.\n\n{{q4}} For example, riders can suggest morning departure times and preferred transfer points near shopping centers."
+    }
+   ],
+   "items": [
+    {
+     "id": "K600-P6-0013",
+     "revision": 1,
+     "skillId": "P6V-01",
+     "familyId": "K600-P6V-01-01",
+     "level": "basic",
+     "gapId": "q1",
+     "stem": "",
+     "choices": {
+      "A": "cancel",
+      "B": "add",
+      "C": "close",
+      "D": "repeat"
+     },
+     "key": "B"
+    },
+    {
+     "id": "K600-P6-0014",
+     "revision": 1,
+     "skillId": "P6G-04",
+     "familyId": "K600-P6G-04-01",
+     "level": "standard",
+     "gapId": "q2",
+     "stem": "",
+     "choices": {
+      "A": "posts",
+      "B": "posted",
+      "C": "is posted",
+      "D": "is posting"
+     },
+     "key": "C"
+    },
+    {
+     "id": "K600-P6-0015",
+     "revision": 1,
+     "skillId": "P6C-04",
+     "familyId": "K600-P6C-04-01",
+     "level": "basic",
+     "gapId": "q3",
+     "stem": "",
+     "choices": {
+      "A": "Afterward",
+      "B": "However",
+      "C": "Although",
+      "D": "Before"
+     },
+     "key": "A"
+    },
+    {
+     "id": "K600-P6-0016",
+     "revision": 1,
+     "skillId": "P6S-05",
+     "familyId": "K600-P6S-05-01",
+     "level": "basic",
+     "gapId": "q4",
+     "stem": "",
+     "choices": {
+      "A": "The printed timetable will list every bus stop along the northern routes.",
+      "B": "The survey only asks riders to rate the cleanliness of current buses.",
+      "C": "Passengers will not be able to change bus routes after September.",
+      "D": "The online form includes several open questions about daily travel needs."
+     },
+     "key": "D"
+    }
+   ]
+  }
+ ],
+ "feedback": [
+  {
+   "id": "P5-POS-0101",
+   "summary": "記録を最新に保つので、keep の目的格補語に形容詞 current を置く。",
+   "steps": [
+    {
+     "focus": "keep all client contact records",
+     "why": "keep の後で「何を」に当たるのは records まで。記録をどんな状態に保つか、保管の仕方を述べるかを比べる。"
+    },
+    {
+     "focus": "as {{gap}} as possible",
+     "why": "毎日変更を入力する目的は、記録をできるだけ最新に保つこと。records are current の関係が成り立つ。"
+    }
+   ],
+   "transfer": "as … as possible には副詞も入る。目的語の状態を保つなら形容詞、動作の速さや頻度を示すなら副詞を選ぶ。",
+   "wrong": {
+    "B": "currently は「現在」という時点を示す副詞。「できるだけ現在に」と程度を比べられず、記録の新しさも表せない。",
+    "C": "currency は「通貨」のほか「通用していること」を指す名詞。as と as の間で記録がどれほど新しいかを示せない。",
+    "D": "currents は水流や電流などを表す複数名詞。記録の状態を説明できず、as many currents as のような数量比較の形でもない。"
+   }
+  },
+  {
+   "id": "P5-POS-0063",
+   "summary": "An と of の間に、開始時刻のある一件の検査を指す名詞 inspection を置く。",
+   "steps": [
+    {
+     "focus": "will begin",
+     "why": "何が始まるかを探す。施設名は of の後にあるため、施設そのものを主語の中心と読まないようにする。"
+    },
+    {
+     "focus": "An {{gap}} of the bottling facility",
+     "why": "An で一件と数え、of で対象を続ける形。施設を調べる行為を一つの予定として表す名詞が入る。"
+    }
+   ],
+   "transfer": "冠詞と of に挟まれたら、中心名詞の有無を見る。動名詞も候補なら、行為を一件と数える自然な名詞があるか比べる。",
+   "wrong": {
+    "A": "inspect は動詞の原形。inspect the facility なら施設を直接目的語に取るが、An inspect of という名詞句は作れない。",
+    "B": "inspected は過去形・過去分詞。an inspected facility なら検査済みの施設を指せるが、of の前に必要な名詞が残らない。",
+    "C": "inspecting は inspecting the facility なら動名詞として使える。予定された一回の検査を an と of で表すには inspection が自然。"
+   }
+  },
+  {
+   "id": "P5-POS-0097",
+   "summary": "購入手続きが速く便利になるので、convenient と並ぶ形容詞 quick を選ぶ。",
+   "steps": [
+    {
+     "focus": "make future online purchases",
+     "why": "make の後にある purchases が目的語。住所を保存した結果、購入手続きがどう変わるかを読む。"
+    },
+    {
+     "focus": "{{gap}} and convenient",
+     "why": "and の右側は購入手続きの性質を示す形容詞。左側も purchases are … と言える形なら、二つの結果が並ぶ。"
+    }
+   ],
+   "transfer": "make の後で and が出たら、両側の語を一つずつ目的語と結ぶ。同じ対象の状態を二つ述べるなら形容詞を並べる。",
+   "wrong": {
+    "B": "quickly は「素早く」と動作を修飾する副詞。make purchases quickly だけなら読めても、後ろの convenient と同じ役割にならない。",
+    "C": "quickness は「速さ」という名詞。購入手続きそのものが速さだという関係になり、便利だという評価と並べられない。",
+    "D": "quicken は「速くなる・速める」という動詞。make の後に原形を置く構文でも、and の後の convenient が動詞と並ばない。"
+   }
+  },
+  {
+   "id": "P5-POS-0120",
+   "summary": "圧縮機は返送される物なので、have＋目的語＋過去分詞の returned を使う。",
+   "steps": [
+    {
+     "focus": "had the broken compressor",
+     "why": "had の後に物がある。誰かに動作をさせたのか、その物に処置をしてもらったのか、動作の向きを確かめる。"
+    },
+    {
+     "focus": "{{gap}} to the manufacturer",
+     "why": "メーカーは返送先で、故障した圧縮機は送られる物。担当者が返送を手配したと読める過去分詞を選ぶ。"
+    }
+   ],
+   "transfer": "have の目的語を主語に戻し、自ら行うなら原形、処置を受けるなら過去分詞、進行中の動作なら現在分詞を検討する。",
+   "wrong": {
+    "A": "return は had a clerk return the compressor なら使える。ここでは圧縮機自体が自力でメーカーに戻る読みになり、返送の手配を示せない。",
+    "B": "returning は圧縮機が戻りつつある様子を描く形。点検のために担当者が圧縮機を返送してもらうという処置を示せない。",
+    "C": "returns は動詞なら現在の三人称単数形。had の目的語の後に独立した現在形の述語は置けず、返送される関係も表せない。"
+   }
+  },
+  {
+   "id": "P5-POS-0091",
+   "summary": "箱の優劣を述べるので、become の補語に preferable を置き、to で比較対象を示す。",
+   "steps": [
+    {
+     "focus": "double-walled cartons have become",
+     "why": "become の後で主語がどう変わったかを探す。箱が何かを好むのか、箱そのものが評価されるのかを区別する。"
+    },
+    {
+     "focus": "to single-walled ones",
+     "why": "ones は比較相手の一重の箱。保護性能が高いので二重の箱の方が望ましい、という評価を表す形容詞が合う。"
+    }
+   ],
+   "transfer": "比較相手が to で続くときは、誰かが選ぶ prefer A to B と、物の優劣を述べる A is preferable to B を区別する。",
+   "wrong": {
+    "A": "prefer は「〜を好む」という動詞。選ぶ人を主語にして prefer A to B とする形で、have become の直後には置けない。",
+    "B": "preferably は「できれば」という副詞。希望条件を添えられるが、箱がどう評価されるようになったかを示す補語がなくなる。",
+    "D": "preference は「好み」という名詞。箱自体が好みになったという意味になり、二種類の箱の優劣を to で示す形にならない。"
+   }
+  },
+  {
+   "id": "P5-POS-0030",
+   "summary": "棚の状態は empty が表すため、その程度を「ほぼ」と限定する副詞 nearly が入る。",
+   "steps": [
+    {
+     "focus": "Warehouse shelves became",
+     "why": "became の後は変化後の状態を示す補語を探す。直後の空所だけで判断せず、その次の語まで読む。"
+    },
+    {
+     "focus": "{{gap}} empty",
+     "why": "empty だけで「空になった」と言える。セール後にどこまで空に近づいたかを示すため、形容詞を副詞で修飾する。"
+    }
+   ],
+   "transfer": "変化を表す動詞の後に形容詞があれば、まずそれだけで補語になるかを試す。到達度を足すなら程度の副詞を探す。",
+   "wrong": {
+    "A": "nearing は「〜に近づいている」という分詞。nearing capacity のように目標を名詞で続ける形で、形容詞 empty の程度は示せない。",
+    "C": "nearness は「近さ」という名詞。nearness to … なら近さを名づけられるが、empty の前で「ほとんど」とは言えない。",
+    "D": "neared は「近づいた」という過去形。became がすでに変化を表す述語で、後ろにもう一つ過去形を直接続けられない。"
+   }
+  },
+  {
+   "id": "P5-POS-0149",
+   "summary": "both と and が同じ対象の二つの性質を結ぶため、resistant と並ぶ secure が入る。",
+   "steps": [
+    {
+     "focus": "keep online banking sessions",
+     "why": "keep の目的語は sessions。認証が何をどう保つのかを考え、動作の仕方とセッションの状態を区別する。"
+    },
+    {
+     "focus": "both {{gap}} and resistant to unauthorized access",
+     "why": "resistant は「不正アクセスに強い」という形容詞。both の直後にも sessions are … と言える性質を置く。"
+    }
+   ],
+   "transfer": "both A and B の片側に長い説明が付いていたら、中心語だけを取り出す。両側が同じ対象の補語になるかを確認する。",
+   "wrong": {
+    "B": "securely は「安全に」と動作の仕方を表す副詞。keep を修飾する読みでは、both の相手の形容詞 resistant と役割がそろわない。",
+    "C": "security は「安全性」という名詞。sessions are security ではセッションが安全だという意味にならず、resistant とも並ばない。",
+    "D": "securing は「確保している」という分詞。セッションが何かを確保する読みになり、守られている状態を示せない。"
+   }
+  },
+  {
+   "id": "K600-P5-0001",
+   "summary": "比較するのは別の週の複数の notes。名詞の繰り返しを避ける those が合う。",
+   "steps": [
+    {
+     "focus": "The meeting notes from Monday",
+     "why": "比較の左側で中心の名詞と数を確かめる。Monday は日付を限定する語で、明確さを比べる対象は複数の議事録。"
+    },
+    {
+     "focus": "than {{gap}} from last week",
+     "why": "後ろの from が別の週を指定する。先ほどの議事録そのものを指し直さず、同種の別のものを表す複数形を選ぶ。"
+    }
+   ],
+   "transfer": "比較の両側に異なる限定語があれば、共通の名詞を復元する。単数・不可算なら that、複数なら those を試す。",
+   "wrong": {
+    "A": "that は単数名詞や不可算名詞を受ける比較の代用語。ここで省かれている notes は複数なので数が合わない。",
+    "C": "it は単数の同じ物を指す代名詞。複数の notes と数が違い、先週分という別の組も示せない。",
+    "D": "them は既に特定された複数の物を指す目的格。先週分はまだ特定されておらず、from 以下で別の組を指定するには those を使う。"
+   }
+  },
+  {
+   "id": "K600-P5-0002",
+   "summary": "ホテルに知らせる到着予定時刻なので、arrival time に expected を付ける。",
+   "steps": [
+    {
+     "focus": "confirm your {{gap}} arrival time",
+     "why": "候補はすべて形容詞なので、品詞だけでは決まらない。電話で時刻について何を確認するのかを考える。"
+    },
+    {
+     "focus": "call the hotel front desk",
+     "why": "フロントが知りたいのは宿泊客が何時に着く見込みか。到着前の見積もりを表す語なら連絡の目的に合う。"
+    }
+   ],
+   "transfer": "形容詞が並んだら、相手がその情報を何に使うかを考える。到着や納品の見込みなら予定を表す語を試す。",
+   "wrong": {
+    "B": "comfortable は「快適な」。部屋や座席の居心地は表せるが、フロントに伝える到着見込みを指す表現にはならない。",
+    "C": "helpful は「役に立つ」。到着時刻を知ることは有用でも、時刻自体を helpful と呼んで予定を確認するのは不自然。",
+    "D": "frequent は「頻繁な」。繰り返す到着なら frequent arrivals と言えるが、一人の客が伝える一つの到着時刻の頻度は示せない。"
+   }
+  },
+  {
+   "id": "K600-P5-0003",
+   "summary": "to の目的語として佐藤さんと話し手が並ぶため、目的格 me を使う。",
+   "steps": [
+    {
+     "focus": "handed the delivery list to",
+     "why": "手渡した物は list で、to の後は受け取った人。空所が動作主か受け手かを先に区別する。"
+    },
+    {
+     "focus": "Ms. Sato and {{gap}}",
+     "why": "二人が同じ to に続く。Ms. Sato and を一度外すと handed the list to … となり、目的格が必要だとわかる。"
+    }
+   ],
+   "transfer": "人名と代名詞が and で並んだら、人名を外して読む。残った代名詞が主語なら主格、動詞や前置詞の目的語なら目的格にする。",
+   "wrong": {
+    "A": "I は主格。Ms. Sato and I received … なら二人が主語だが、ここでは前置詞 to の後にある。",
+    "B": "my は「私の」と後ろの名詞を限定する形。直後は場所を示す at なので、my が説明する名詞がない。",
+    "D": "mine は「私のもの」を指す所有代名詞。佐藤さんと並ぶ受け手として、話し手本人を指すことはできない。"
+   }
+  },
+  {
+   "id": "K600-P5-0004",
+   "summary": "住所が複数でも主語の中心は単数の list。状態を表す be 動詞は is。",
+   "steps": [
+    {
+     "focus": "The list of shipping addresses",
+     "why": "動詞の直前に複数名詞があるので、of が何をまとめているかを見る。住所はリストの内容で、主語の中心は一つのリスト。"
+    },
+    {
+     "focus": "{{gap}} ready on the manager's desk",
+     "why": "of 以下を外すと The list … ready が残る。ready は状態を述べる形容詞なので、単数主語に合う定形の be 動詞を補う。"
+    }
+   ],
+   "transfer": "主語に of や with の句が付いたら、いったんその句を外す。残った中心名詞の数に述語を合わせる。",
+   "wrong": {
+    "A": "are は複数主語なら使える。addresses は of の目的語なので、リストの数を複数にはしない。",
+    "C": "were は通常の過去の叙述なら複数主語に使う形。単数の list について過去を述べる場合は was が必要。",
+    "D": "be は原形。助動詞や不定詞の to がなく、平叙文で単数主語の後にそのまま置いて述語にはできない。"
+   }
+  },
+  {
+   "id": "K600-P5-0005",
+   "summary": "look forward to の to は前置詞。会うことを表す動名詞 meeting を続ける。",
+   "steps": [
+    {
+     "focus": "is looking forward to",
+     "why": "to だけで原形と決めず、直前の表現とまとめて読む。look forward to the visit のように名詞を続けられる。"
+    },
+    {
+     "focus": "{{gap}} the new client",
+     "why": "client は会う相手で、動詞の目的語。会う行為全体を前置詞の目的語にするので、目的語を取れる動名詞にする。"
+    }
+   ],
+   "transfer": "to の前までを熟語として確認し、同じ意味で to の後に名詞を置けるなら前置詞を疑う。行為を続ける場合は動名詞を試す。",
+   "wrong": {
+    "A": "meet は不定詞なら to meet とできる。ここは look forward to で一つの表現になり、前置詞の後なので原形は続かない。",
+    "B": "meets は三人称単数現在形。主節の述語は is looking forward でそろい、to の後で別の現在形を使う構造ではない。",
+    "D": "met は過去形・過去分詞。明日の面会を楽しみにしている文で、前置詞の目的語となる能動の行為を表せない。"
+   }
+  },
+  {
+   "id": "K600-P5-0006",
+   "summary": "食堂が提供する果物の鮮度を示すので、fruit と自然に結びつく fresh を選ぶ。",
+   "steps": [
+    {
+     "focus": "offers {{gap}} fruit and cold drinks",
+     "why": "and の両側に提供品が並ぶ。cold が飲み物の状態を表すように、空所は果物のどんな特徴を伝えるかを見る。"
+    },
+    {
+     "focus": "The office cafeteria",
+     "why": "食堂の品ぞろえを紹介している。音や混雑ではなく、食品の状態を表す「新鮮な」が果物に合う。"
+    }
+   ],
+   "transfer": "どれも形容詞なら、修飾する名詞を一つに絞る。店や客に当てはまる性質と、商品そのものの性質を区別する。",
+   "wrong": {
+    "B": "quiet は「静かな」。食堂の雰囲気なら quiet cafeteria と言えるが、提供する果物に音の静かさを当てるのは不自然。",
+    "C": "helpful は「役に立つ」。特定の効能や用途が示されておらず、食堂の品目として helpful fruit とは通常言わない。",
+    "D": "crowded は「混雑した」。客の多い食堂なら使えるが、fruit は混み合う場所や人の集まりを指していない。"
+   }
+  },
+  {
+   "id": "K600-P5-0007",
+   "summary": "the で特定された冬物ジャケットの大部分を表すため、Most of とする。",
+   "steps": [
+    {
+     "focus": "the winter jackets on the second floor",
+     "why": "the と売り場の説明で、対象は二階のジャケットに限定されている。一般の冬物全体との違いを見る。"
+    },
+    {
+     "focus": "Most {{gap}} the winter jackets",
+     "why": "特定の集団の中から大部分を取り出す形。Most winter jackets と違って the が残るので、間に of が必要。"
+    }
+   ],
+   "transfer": "most の次に名詞だけが来るか、the・所有格・代名詞が来るかを確認する。特定の集団の一部を示すなら most of を使う。",
+   "wrong": {
+    "A": "from は出所を表す。from the second floor なら出所を示せるが、Most と対象集団をつないで割合は表せない。",
+    "C": "to は方向や到達点を表す。二階の冬物のうちどれだけかを示す部分と全体の関係には使えない。",
+    "D": "at は場所や時点を示す。ここで直後にあるのは売り場ではなく商品群なので、Most と結んで割合を表せない。"
+   }
+  },
+  {
+   "id": "K600-P5-0008",
+   "summary": "案内書は配られる物。is と過去分詞 given で受け身を作る。",
+   "steps": [
+    {
+     "focus": "A printed safety guide",
+     "why": "主語が何をするかを考える。印刷された案内書は人に何かを渡す側か、渡される物かを区別する。"
+    },
+    {
+     "focus": "is {{gap}} to every new staff member",
+     "why": "to 以下が受け手を示す。誰かが案内書を新人に渡すので、案内書を主語にした文では be 動詞に過去分詞を続ける。"
+    }
+   ],
+   "transfer": "授受の動詞では渡す人・渡す物・受け手を特定する。物が主語で受け手が to に続くなら受け身を検討する。",
+   "wrong": {
+    "A": "give は原形。能動なら staff give a guide のように使えるが、is の後に原形を置いて受け身にはできない。",
+    "B": "gives は三人称単数現在形。is と現在形を直接並べられず、案内書が配られるという向きにもならない。",
+    "C": "giving は is giving で能動の進行形。案内書自身が何かを渡していることになり、渡す物も示されていない。"
+   }
+  },
+  {
+   "id": "K600-P5-0009",
+   "summary": "500席のうち2席だけ空いているので、almost full（ほぼ満席）。",
+   "steps": [
+    {
+     "focus": "{{gap}} full",
+     "why": "full は「満席の」。どの程度埋まったのかを判断するため、前半の数字を見ます。"
+    },
+    {
+     "focus": "only two of its 500 seats still available",
+     "why": "500席のうち空席は2席。満席に近いものの、まだ満席には達していないので almost が合います。"
+    }
+   ],
+   "wrong": {
+    "B": "rarely full は「めったに満席にならない」。今の空席数だけでは、普段どれくらいの頻度で満席になるかはわかりません。",
+    "C": "politely は「礼儀正しく」。人の振る舞いを表す語で、座席の埋まり具合には使えません。",
+    "D": "briefly full は「短時間だけ満席だった」。ここではその時点でまだ2席空いています。"
+   },
+   "transfer": "数値が手掛かりなら、基準にどれだけ近いか、何回起きたか、何分続いたかを区別する。"
+  },
+  {
+   "id": "K600-P5-0010",
+   "summary": "経費明細に添付する乗車の支払い証明なので、taxi receipt が合う。",
+   "steps": [
+    {
+     "focus": "attach your taxi {{gap}}",
+     "why": "attach の目的語なので、添付できる物を探す。書類にできる候補が複数あるため、何に添付するかまで読む。"
+    },
+    {
+     "focus": "to the travel expense sheet",
+     "why": "旅費の精算に必要なのは、実際の乗車料金を支払った証拠。支出予定や契約内容と区別する。"
+    }
+   ],
+   "transfer": "書類名を選ぶときは、提出先と手続きを確認する。事前の見積もり、利用の取り決め、支払い後の証明を分ける。",
+   "wrong": {
+    "A": "budget は予算。乗車前に使う予定額を示せても、実際の運賃を支払った証明として精算票に添える物には合わない。",
+    "B": "salary は給与。運転手が受け取る賃金と、乗客が旅費として精算する運賃とではお金の受け手や目的が違う。",
+    "C": "contract は契約書。配車サービスの利用条件を示せても、個々の乗車に対する支払いを証明する通常の添付書類ではない。"
+   }
+  },
+  {
+   "id": "K600-P5-0011",
+   "summary": "修理中という支障があっても階段は使える。still と呼応する譲歩の Although が合う。",
+   "steps": [
+    {
+     "focus": "guests can still use the east stairs",
+     "why": "still は何かが変わっても利用可能だという合図。何が変わったのか、前半に戻って二つの事実を比べる。"
+    },
+    {
+     "focus": "the main elevator is under repair",
+     "why": "修理は移動の支障だが、階段は引き続き使える。階段が使える理由や利用期限を述べるより、支障と残る手段の対比が自然。"
+    }
+   ],
+   "transfer": "still があるときは前半が後半への障害かを確かめる。「それでも」と言い換えられれば譲歩、結果を生む事情なら理由を選ぶ。",
+   "wrong": {
+    "A": "Because は理由を導く。修理が階段の利用を勧める理由にはなっても、階段が引き続き利用可能であること自体の原因とは読み取りにくい。",
+    "B": "Unless は「修理中でない限り」。修理中には階段が使えないという例外を設ける読みになり、代替手段を案内する流れに合わない。",
+    "D": "Until は修理中になる時を利用の終点にする。修理完了までなら until repairs are complete などが必要で、is under repair は完了を表さない。"
+   }
+  },
+  {
+   "id": "K600-P5-0012",
+   "summary": "応募者自身が応募するので、Candidates を現在分詞 applying で限定する。",
+   "steps": [
+    {
+     "focus": "must speak",
+     "why": "文の中心となる述語が後ろにある。Candidates と must speak の間は、どの候補者に語学力が必要かを絞る部分。"
+    },
+    {
+     "focus": "Candidates {{gap}} for the reception job",
+     "why": "候補者を主語に戻すと candidates apply for the job という能動関係。who are applying の意味を分詞で表せる。"
+    }
+   ],
+   "transfer": "名詞と述語の間に動詞の候補があれば、関係節を復元する。その名詞が動作を行い、関係代名詞がなければ現在分詞を試す。",
+   "wrong": {
+    "A": "apply は複数主語の述語にはなれるが、後ろに must speak がある。二つをつなぐには Candidates who apply などの形が必要。",
+    "C": "applied は過去形なら must speak と述語が重なる。過去分詞で候補者が応募されると読んでも、応募する人と対象が逆になる。",
+    "D": "applies は三人称単数現在形で複数の Candidates と一致しない。さらに後ろの must speak とつなぐ関係代名詞もない。"
+   }
+  },
+  {
+   "id": "K600-P5-0013",
+   "summary": "avoid は避ける行為を動名詞で受けるため、leaving large bags とする。",
+   "steps": [
+    {
+     "focus": "should avoid",
+     "why": "should が要求する原形はすでに avoid。次の動詞の形は、直前の avoid が何を目的語に取るかで決める。"
+    },
+    {
+     "focus": "{{gap}} large bags near the boarding gate doors",
+     "why": "避けるのは「大きな荷物を扉の近くに置いておくこと」。荷物を目的語に取りながら行為全体を名詞扱いできる形を選ぶ。"
+    }
+   ],
+   "transfer": "助動詞があればまず直後の原形と組にする。さらに動詞が続く場合は、先の動詞が動名詞と不定詞のどちらを取るか確認する。",
+   "wrong": {
+    "A": "leave は原形。should leave なら使えるが、ここで should が直接支配するのは avoid で、その後に原形は続けられない。",
+    "B": "to leave は目的を表す不定詞などに使えるが、avoid は避けたい行為を avoid doing の形で取り、avoid to do とはしない。",
+    "D": "left は過去形・過去分詞。left bags では荷物を置く行為を avoid の目的語にできず、過去形としても接続がない。"
+   }
+  },
+  {
+   "id": "K600-P5-0014",
+   "summary": "候補は二台のうちの一台。単数形 needs と一致する one of them を選ぶ。",
+   "steps": [
+    {
+     "focus": "two printers",
+     "why": "them が指すのは二台。両方をまとめて指すのか、一台だけを取り出すのかを判定するため、後ろの動詞を見る。"
+    },
+    {
+     "focus": "{{gap}} of them needs",
+     "why": "needs は三人称単数形。of の後の them は集合全体で、主語の数はその前で何台を選ぶかによって決まる。"
+    }
+   ],
+   "transfer": "数量語＋of＋代名詞では、代名詞が指す集合の大きさと、実際に選んだ数を分ける。最後に述語の単複と照合する。",
+   "wrong": {
+    "A": "both は二台ともという意味で台数には合うが、both of them は複数主語。述語は needs ではなく need になる。",
+    "B": "all は複数のプリンターすべてを指すため、ここでは all of them need とする。単数形 needs と一致しない。",
+    "C": "many は多数を表し、二台しかない文脈に合わない。many of them が主語なら動詞も複数扱いの need になる。"
+   }
+  },
+  {
+   "id": "K600-P5-0015",
+   "summary": "図書カードを使う学生が本を借りるので、利用者側の動詞 borrow を選ぶ。",
+   "steps": [
+    {
+     "focus": "Students may {{gap}}",
+     "why": "may の後は原形で全候補が入る。主語が学生なので、本を受け取る側か提供する側かを確かめる。"
+    },
+    {
+     "focus": "up to five books at one time with a library card",
+     "why": "図書カードを使って一度に扱える冊数の案内。図書館から学生へ本が一時的に渡るので、学生側の動詞を選ぶ。"
+    }
+   ],
+   "transfer": "貸し借りでは物の移動方向を決める。主語が一時的に受け取るなら borrow、相手に渡すなら lend を使う。",
+   "wrong": {
+    "B": "lend は「貸す」。図書館が学生に本を渡す側なら使えるが、図書カードで受け取る学生を主語にすると方向が逆になる。",
+    "C": "print は印刷すること。図書館での印刷なら通常はページ数や印刷料金が手がかりで、本を一度に何冊借りられるかという案内に合わない。",
+    "D": "sell は売ること。学生が販売者として代金を受け取ることになり、図書カードで一度に利用する冊数の制限とは結びつかない。"
+   }
+  },
+  {
+   "id": "K600-P5-0016",
+   "summary": "吹雪で道路が塞がれたことが早じまいの理由なので、because で原因を導く。",
+   "steps": [
+    {
+     "focus": "closed early today",
+     "why": "まず前半だけで起きたことを特定する。予定より早く閉店したので、その事情が後ろで説明されるかを見る。"
+    },
+    {
+     "focus": "the heavy snowstorm blocked the road",
+     "why": "主語と過去形があり、通行不能は実際に起きた事実。閉店を促す事情なので、条件や期限より理由としてつながる。"
+    }
+   ],
+   "transfer": "両側が節なら、後半が前半を引き起こすか、逆の結果を予想させるかを比べる。前者なら理由、後者なら譲歩を試す。",
+   "wrong": {
+    "B": "although は「〜にもかかわらず」。通行不能なら早じまいは予想しやすく、逆に営業を続けた場合のような意外性がない。",
+    "C": "unless は「〜でない限り」。道路が塞がれなければ早く閉めるという条件になり、吹雪で閉店したという因果が逆になる。",
+    "D": "until は継続の終点を示す。道路が塞がれるまで営業したなら stayed open until で、closed early はその時点まで続く営業を示さない。"
+   }
+  },
+  {
+   "id": "K600-P5-0017",
+   "summary": "増員することを決めたので、decide の後に不定詞 to hire を続ける。",
+   "steps": [
+    {
+     "focus": "The factory manager decided",
+     "why": "決めた人は工場長。空所以下が決定した行動そのものか、決定を受けた別の人の動作かを確認する。"
+    },
+    {
+     "focus": "{{gap}} ten more workers",
+     "why": "ten more workers は採用される人で、採用するのは工場長側。自分が行うと決めた行動は decide to do で表す。"
+    }
+   ],
+   "transfer": "決定や計画の動詞の後は、行動の主体と動詞の語法を確認する。decide なら to do、on を挟むなら名詞や動名詞を試す。",
+   "wrong": {
+    "A": "hire は原形。decided は助動詞ではなく、採用することを決めたという内容を原形だけで直接続けられない。",
+    "B": "hiring は動名詞。decided on hiring なら採用に決めたと表せるが、ここには on がなく、decided hiring とはしない。",
+    "C": "hired は過去形なら decided と述語が重なる。分詞で hired workers とすると「雇われた労働者」となり、採用する決定を表せない。"
+   }
+  },
+  {
+   "id": "K600-P5-0018",
+   "summary": "発車までの残り時間は量として扱うので、不可算名詞に付く a little が合う。",
+   "steps": [
+    {
+     "focus": "time before the morning commuter train leaves",
+     "why": "time は時間の長さと回数で数え方が変わる。発車までという終点があるので、ここで測るのは残りの長さ。"
+    },
+    {
+     "focus": "still have {{gap}} time",
+     "why": "still have はまだ残っているという意味。数えない時間が少しあるので、不可算名詞に使える肯定的な少量表現を選ぶ。"
+    }
+   ],
+   "transfer": "time が出たら、回数なら times、経過や余裕なら time と読み分ける。単位を数えるのか量を測るのかで数量語を絞る。",
+   "wrong": {
+    "A": "many は数えられる複数名詞に付く。many times は何度もという回数で、発車までの時間の長さには使えない。",
+    "B": "few は few minutes なら数えられる分数に使える。ここには単位がなく、不可算の time を直接限定できない。",
+    "D": "several は「いくつかの」と複数のものを数える。several times は数回の意味になり、まだ残っている時間の量とは異なる。"
+   }
+  },
+  {
+   "id": "K600-P5-0019",
+   "summary": "both が二種類の商品を割引対象に含めるため、対応する and を置く。",
+   "steps": [
+    {
+     "focus": "both winter coats",
+     "why": "both が一つの複数名詞を指すのか、二つのまとまりを導くのかを確認するため、空所の後も読む。"
+    },
+    {
+     "focus": "{{gap}} leather boots",
+     "why": "コートとブーツはともに on の対象。二種類とも割引になるので、同じ役割の名詞句を both A and B で結ぶ。"
+    }
+   ],
+   "transfer": "空所の左に both・either・neither があれば、右側と並ぶ範囲を探す。両方を含めるなら both … and を使う。",
+   "wrong": {
+    "A": "or は either A or B ならどちらかを示せる。両方を含める both と組にして二つの割引対象を結ぶ形にはならない。",
+    "C": "nor は neither A nor B と組んで両方を否定する。ここは割引が両方にあるという肯定の both で始まっている。",
+    "D": "but は対比や not only A but also B で用いる。二つの商品を同じ条件で含める both の相手にはならない。"
+   }
+  },
+  {
+   "id": "K600-P5-0020",
+   "summary": "食事を一時間遅らせた理由は満席だったこと。full を強める completely が合う。",
+   "steps": [
+    {
+     "focus": "so we asked the staff for a table an hour later",
+     "why": "so の後は客が取った行動。今の席を頼まず一時間後にした理由から、どのくらい混んでいたかを逆算する。"
+    },
+    {
+     "focus": "was {{gap}} full",
+     "why": "full は食堂の混み具合を示す。今は空席が一つもないと読めば、時間をずらした理由が説明できる。"
+    }
+   ],
+   "transfer": "程度や頻度の副詞で迷ったら、結果を表す節を読む。一度の行動の理由なら、その時点の状態を説明できる語を優先する。",
+   "wrong": {
+    "B": "slightly は「わずかに」。少し席が埋まった程度なら、今は座れず一時間待つ理由にならず、満席を表す full ともなじみにくい。",
+    "C": "rarely は「めったに〜ない」と普段の頻度を表す。めったに満席にならないという情報だけでは、今回の予約を遅らせた理由にならない。",
+    "D": "politely は人が礼儀正しく行動する様子を示す。客が頼む動作なら修飾できても、食堂の満席の度合いは示せない。"
+   }
+  },
+  {
+   "id": "K600-P5-0021",
+   "summary": "出張という名詞句が日程変更の理由なので、前置詞句 because of を使う。",
+   "steps": [
+    {
+     "focus": "the director's business trip",
+     "why": "director's は所有格で、中心は trip。出張するという意味を含んでいても、文法上は主語と述語がそろった節ではない。"
+    },
+    {
+     "focus": "was moved to Friday",
+     "why": "会議が金曜へ変更された事情を出張が説明する。理由を表し、直後に名詞句を取れる形まで絞る。"
+    }
+   ],
+   "transfer": "理由を付けるときは空所の後に時制を持つ動詞があるかを見る。主語と述語があれば because、名詞句だけなら because of を使う。",
+   "wrong": {
+    "A": "because は理由を表す点では合うが、because the director was away のような節が必要。business trip で終わるため述語がない。",
+    "B": "although は譲歩を導く接続詞。出張という名詞句だけでは何が起きたかを述べる節にならず、日程変更への逆接も示されていない。",
+    "C": "while は「〜する間」なら while the director was away のように続ける。出張という名詞だけを時間表現として直接導けない。"
+   }
+  },
+  {
+   "id": "K600-P5-0022",
+   "summary": "担当業務がホテルの予約なので、responsible for の後に行為を続ける。",
+   "steps": [
+    {
+     "focus": "Ms. Lee is responsible",
+     "why": "responsible の後では、責任を負う相手か、担当する仕事かで前置詞が変わる。まず空所の後のまとまりを読む。"
+    },
+    {
+     "focus": "booking hotel rooms",
+     "why": "booking が rooms を目的語に取り、部屋を予約する業務を示す。責任の対象となる仕事は for でつなぐ。"
+    }
+   ],
+   "transfer": "形容詞の直後は後続語の役割を確認する。responsible for は担当内容、responsible to は報告や責任を負う相手を示す。",
+   "wrong": {
+    "A": "at は good at booking のように得意な作業を示せる。responsible と組んで何を担当するかを示す前置詞ではない。",
+    "B": "to は responsible to the manager なら責任を負う相手を示す。booking hotel rooms は上司や組織ではなく業務の内容。",
+    "D": "with は responsible with money ならお金を慎重に扱うことを示す。予約が担当業務であることを表す組み合わせにはならない。"
+   }
+  },
+  {
+   "id": "K600-P5-0023",
+   "summary": "今夜これから行う施錠を忘れないよう頼むので、remember to lock を使う。",
+   "steps": [
+    {
+     "focus": "after the final delivery truck leaves tonight",
+     "why": "最後のトラックが出た後という指定がある。思い出す対象がすでにしたことか、これからすることかを時間順に考える。"
+    },
+    {
+     "focus": "Please remember {{gap}} the back gate",
+     "why": "今依頼し、後で門を閉めてもらう順序。過去の記憶を呼び起こす意味と区別し、忘れずに実行する形を選ぶ。"
+    }
+   ],
+   "transfer": "remember は行為の前に覚えておくなら to do、行為の後で記憶を振り返るなら doing。時の表現で前後関係を確認する。",
+   "wrong": {
+    "A": "lock は Lock the gate という直接の命令なら使える。ここで命令形なのは remember で、次の動詞を原形のまま並べられない。",
+    "C": "locking は remember locking で「鍵をかけた記憶がある」。今夜の配送後に実行してほしいという依頼と時間の向きが逆になる。",
+    "D": "locked は過去形・過去分詞。施錠済みの門なら the locked gate と言えるが、remember の後で今後の作業を表せない。"
+   }
+  },
+  {
+   "id": "K600-P5-0024",
+   "summary": "依頼を受けた運転手が箱を置くので、ask＋人＋to place の形を使う。",
+   "steps": [
+    {
+     "focus": "asked the new driver",
+     "why": "asked の直後は依頼相手。質問した内容を尋ねる文か、相手にある動作を頼む文かを後ろで確かめる。"
+    },
+    {
+     "focus": "{{gap}} the boxes on the wooden shelf",
+     "why": "箱が動作の対象、棚が置き場所なので、運転手が実行する作業を表す。ask 人 to do で依頼内容を示す。"
+    }
+   ],
+   "transfer": "動詞の後に人と動作が続いたら、その人が動作主か確認する。依頼の ask なら人の後に to 不定詞を置く。",
+   "wrong": {
+    "B": "place は原形。let the driver place なら使えるが、依頼の ask は人の後に to を伴って行為を示す。",
+    "C": "placing は the driver placing … で箱を置いている運転手を限定できても、その読みでは何を依頼したかが示されない。",
+    "D": "placed は過去形なら asked の後で質問を導く whether などが必要。分詞なら運転手が置かれる側になり、箱を置く指示にならない。"
+   }
+  },
+  {
+   "id": "K600-P5-0025",
+   "summary": "売り切れの商品に代わる一つの候補なので、単数の option に another を付ける。",
+   "steps": [
+    {
+     "focus": "This laptop model is sold out",
+     "why": "元の商品が売り切れたので、これから紹介するのは別の商品。残りの全商品を特定できる情報があるかにも注目する。"
+    },
+    {
+     "focus": "{{gap}} option in the same price range",
+     "why": "option は単数の可算名詞。価格帯は同じでも候補は未特定の一つなので、「別の一つ」を表す限定詞を使う。"
+    }
+   ],
+   "transfer": "別の候補を指すときは、直後に名詞があるかとその数を見る。未特定の一つなら another＋単数、複数なら other＋複数を試す。",
+   "wrong": {
+    "A": "other は other options なら複数の候補に使える。単数の可算名詞 option には the other option など限定詞が別に必要。",
+    "B": "others は「ほかのもの」を表す複数の代名詞。すでに名詞の役割を含むため、直後に option を付けて限定できない。",
+    "C": "the others は特定の残り全部を指す複数代名詞。後ろの単数名詞 option を修飾できず、残りの集合も示されていない。"
+   }
+  },
+  {
+   "id": "K600-P5-0026",
+   "summary": "faster はすでに比較級。レジ増設前との速度差を強める much を置く。",
+   "steps": [
+    {
+     "focus": "a second register",
+     "why": "二台目のレジができた前後が比較対象。than がなくても、以前に比べて列の進み方がどう変化したかを読む。"
+    },
+    {
+     "focus": "moved {{gap}} faster",
+     "why": "faster 自体が「より速く」と動作を説明する。空所は速さそのものより、以前との差がどれほど大きいかを表す。"
+    }
+   ],
+   "transfer": "程度の副詞を選ぶ前に、直後が原級か比較級かを見る。大きな差なら much faster、小さな差なら a little faster を試す。",
+   "wrong": {
+    "A": "very は very fast なら速さを強調できる。すでに比較級の faster が示す差を very 単独で強めることはできない。",
+    "C": "so は so fast なら使えるが、比較の差を強めるには so much faster のように much が必要。",
+    "D": "too は too fast で「速すぎる」。比較級の faster に直接付けられず、速さが過剰で困るという内容も示されていない。"
+   }
+  },
+  {
+   "id": "K600-P5-0027",
+   "summary": "客が代金を支払う対象を for で示すので、pay for groceries とする。",
+   "steps": [
+    {
+     "focus": "Customers can {{gap}} for their groceries",
+     "why": "can の後はどれも原形。客が主語で商品が for の後に来るため、動詞が商品を直接取るか前置詞を使うかを見る。"
+    },
+    {
+     "focus": "by cash or credit card",
+     "why": "現金とカードは支払い手段。金額を直接述べず、代金を支払う対象の商品を for で続ける形が合う。"
+    }
+   ],
+   "transfer": "購入の動詞は直後の語で区別する。商品を直接続けるなら buy、for の後に商品なら pay、金額を先に出すなら spend … on を試す。",
+   "wrong": {
+    "A": "buy は buy their groceries と商品を直接目的語に取る。buy groceries for someone の for は受益者を示し、ここには買う物の直接目的語がない。",
+    "B": "spend は spend money on groceries のように、使う金額などを目的語に取る。for their groceries だけでは何を費やすかが欠ける。",
+    "D": "cost は商品やサービスを主語にして「費用がかかる」と述べる。支払う客が主語で、商品を for で導く形には合わない。"
+   }
+  },
+  {
+   "id": "K600-P5-0028",
+   "summary": "新版と旧版を比較するので、differs from で比較相手を示す。",
+   "steps": [
+    {
+     "focus": "The revised training manual differs greatly",
+     "why": "主語は新版。greatly は違いの大きさを示すだけなので、いったん外し、何と違うかを示す語を探す。"
+    },
+    {
+     "focus": "the older edition in several ways",
+     "why": "旧版が比較相手で、in several ways が違う点を示す。比較相手と相違点をそれぞれ別の前置詞で導く。"
+    }
+   ],
+   "transfer": "differ の後は何と違うかなら from、どの点で違うかなら in を試す。間の程度副詞を外すと対応が見えやすい。",
+   "wrong": {
+    "B": "through は経路や手段を表せる。旧版は新版が何かを行う手段ではなく、違いを比べるもう一方の版なので合わない。",
+    "C": "at は地点や時点を示す。旧版は違いが生じた場所ではなく比較対象で、differ at the older edition とは言わない。",
+    "D": "against は check A against B なら照合の基準を示せる。違っている状態を述べる differ では比較相手に from を使う。"
+   }
+  },
+  {
+   "id": "K600-P5-0029",
+   "summary": "雨という逆条件を名詞句で示すため、譲歩の前置詞 Despite を選ぶ。",
+   "steps": [
+    {
+     "focus": "the rainy weather",
+     "why": "rainy は weather を説明する形容詞。コンマまでに動詞がないので、後ろに節が必要な語をまず外せる。"
+    },
+    {
+     "focus": "more than five hundred people visited the outdoor booth",
+     "why": "雨なら屋外の来場者は減りそうだが、実際は五百人を超えた。予想に反する結果なので譲歩の意味が合う。"
+    }
+   ],
+   "transfer": "逆接の候補が複数なら、コンマまでに主語と述語があるかを確認する。名詞句なら despite、節なら although などを試す。",
+   "wrong": {
+    "A": "Although は譲歩の意味は合うが、Although it was rainy のような節を取る。the rainy weather だけでは述語がない。",
+    "B": "Because は理由を導く接続詞で、名詞句だけは続けられない。雨が大勢の屋外来場をもたらしたという理由も本文にない。",
+    "D": "Even though は強い譲歩を示すが、Even though it rained のように節を続ける。ここは天候を指す名詞句だけでコンマになる。"
+   }
+  },
+  {
+   "id": "K600-P5-0030",
+   "summary": "yesterday afternoon が完結した過去の時点を示すため、過去形 reviewed を使う。",
+   "steps": [
+    {
+     "focus": "yesterday afternoon",
+     "why": "報告書名の monthly は発行周期を示す。今回の確認作業がいつ行われたかは、文末の時を表す語句で判断する。"
+    },
+    {
+     "focus": "Our accounting office {{gap}} the monthly budget report",
+     "why": "経理部門が報告書を確認する能動の文。助動詞がないので、空所の動詞自体に昨日の出来事だと示す形が必要。"
+    }
+   ],
+   "transfer": "日付と頻度が同じ文にあれば、どちらが動作にかかるかを確認する。終了した過去の時点の出来事なら過去形を試す。",
+   "wrong": {
+    "A": "review は原形または現在形。過去を示す did などがなく、単独では昨日の確認作業を表せない。",
+    "B": "will review はこれから確認するという未来の形。すでに過ぎた昨日の午後を実行時点に指定する文とは時間が合わない。",
+    "C": "is reviewing は現在進行中の作業や予定を表す。昨日の午後に進行中だったと言うなら was reviewing が必要になる。"
+   }
+  },
+  {
+   "id": "K600-P6-0001",
+   "summary": "Originally が示すのは変更前の計画。すでに会場を移したので過去形 planned が合う。",
+   "steps": [
+    {
+     "focus": "Originally, we {{q1}} the meeting",
+     "why": "会議の開催日と、会場を決めた時点を区別する。Originally は当初の計画を示すので、今もその案が有効かだけ確認する。"
+    },
+    {
+     "focus": "we have moved our gathering",
+     "why": "後ろで会場変更がすでに完了している。会議自体はこれからでも、旧会場を予定した行為は変更より前に済んでいる。"
+    }
+   ],
+   "transfer": "予定変更の案内では開催日だけで時制を決めず、当初の決定・変更・実施の順に並べ、空所の動作がどれかを見る。",
+   "wrong": {
+    "A": "plan は現在の計画や習慣を表す。すでに会場が変更された一回の会議について、旧会場を今の計画として示すのは合わない。",
+    "C": "will plan は今後計画を立てる意味。変更済みの会場について、当初の計画をこれから立てるという順序になってしまう。",
+    "D": "are planning は今まさに計画している形。すでに別の会場へ移したと述べているので、旧会場での計画が進行中とは読めない。"
+   }
+  },
+  {
+   "id": "K600-P6-0002",
+   "summary": "A の that room は旧会場を指す。金曜の塗装閉鎖が移転の理由になる。",
+   "steps": [
+    {
+     "focus": "Conference Room B on the second floor",
+     "why": "挿入直前で元の会場を押さえる。that room のような指示語があれば、どの部屋を指すかをここで確定できる。"
+    },
+    {
+     "focus": "As a result, we have moved our gathering to the Large Training Hall on the fourth floor.",
+     "why": "結果は四階への移転。金曜に使えないのが二階の旧会場なら、開催日を変えずに別室へ移す理由が通る。"
+    }
+   ],
+   "transfer": "As a result の直前は結果の原因を探す。変更案内なら元の場所と移転先を分け、どちらに支障が生じると移転するかを照合する。",
+   "wrong": {
+    "B": "別の行事で予約済みなのは移転先の大研修室。そこが使えない事情は、そこへ移したという直後の結果に逆行する。",
+    "C": "全員が二階を好むなら、元の会場に残る理由にはなる。好みに反して四階へ移す事情が示されず、As a result につながらない。",
+    "D": "塗装という理由は合いそうだが、閉鎖されるのが移転先の四階。会議当日に使えない階へ移すことになり、場所が逆になる。"
+   }
+  },
+  {
+   "id": "K600-P6-0003",
+   "summary": "持参する複数の charts が確認されるので、次の文の主語は They。",
+   "steps": [
+    {
+     "focus": "{{q3}} will be reviewed",
+     "why": "受け身なので、確認する人ではなく確認される物を探す。助動詞 will だけでは単複がわからないため、直前の文に戻る。"
+    },
+    {
+     "focus": "your third-quarter sales charts",
+     "why": "持参を求められたのは売上グラフ。third-quarter は期間の説明で、中心の charts は複数なので複数の主格で受ける。"
+    }
+   ],
+   "transfer": "代名詞が受け身の主語なら、動作を受ける物を直前から探す。修飾語を除いた中心名詞の数と代名詞の格を照合する。",
+   "wrong": {
+    "A": "It は単数の物や事柄を指す。確認される資料は charts と複数で示されており、一つの図表としては受けられない。",
+    "B": "This は直前の依頼全体を指すこともできるが、会議前半で検討するのは持参の依頼自体より複数の売上グラフと読むのが自然。",
+    "C": "He は男性一人を指す。直前に紹介された確認対象は資料で、会議前半に審査される男性の話は出ていない。"
+   }
+  },
+  {
+   "id": "K600-P6-0004",
+   "summary": "新会場について質問がある人への連絡先案内なので、contact で担当者を続ける。",
+   "steps": [
+    {
+     "focus": "If you have any questions about the new location",
+     "why": "条件節だけで相手の目的がわかる。会議の内容に戻らず、疑問があるときに求められる行動を考える。"
+    },
+    {
+     "focus": "please {{q4}} my assistant, Ms. Ito, before Thursday afternoon",
+     "why": "担当者の名前と期限があるので、木曜午後より前に本人へ連絡する指示。人を直接目的語に取る動詞が合う。"
+    }
+   ],
+   "transfer": "案内の末尾では、条件・人名・期限をまとめて読む。質問が条件で人名が続くなら、問い合わせ先を指定する動詞を試す。",
+   "wrong": {
+    "A": "invite は人を行事に招くこと。会場について質問がある人に、担当者を招待させる理由はなく、連絡先の案内にならない。",
+    "B": "follow は人について行くこと。会場への誘導なら使えるが、会議前の木曜までに疑問を解決するための問い合わせにはならない。",
+    "D": "thank は人に感謝すること。質問があるという条件だけでは、まだ回答を受けていない担当者に礼を言う理由にならない。"
+   }
+  },
+  {
+   "id": "K600-P6-0005",
+   "summary": "新規入会の特典を知らせる前向きな告知なので、is pleased to announce が合う。",
+   "steps": [
+    {
+     "focus": "is {{q1}} to announce",
+     "why": "発表する側の気持ちを示す位置。喜びとおわびの両方が文法上可能なので、発表内容に利点と不利益のどちらがあるかを読む。"
+    },
+    {
+     "focus": "without paying a sign-up fee",
+     "why": "次の文に入会金免除という利点がある。新規会員を募る前向きな発表なので、喜んで知らせる定型表現が合う。"
+    }
+   ],
+   "transfer": "告知の冒頭で感情語に迷ったら、最初の具体的な変更点まで読む。特典なら喜び、中止や負担増なら遺憾を表す語を検討する。",
+   "wrong": {
+    "A": "sorry は残念な発表なら自然だが、入会金免除と無料指導を勧める広告で、おわびを要する不利益は示されていない。",
+    "B": "quiet は静かな状態を表す。施設の雰囲気には使えても、quiet to announce で発表を喜ぶ気持ちや姿勢は表せない。",
+    "C": "closed は休業中や閉鎖中という状態。これから募集する特典を紹介する場面で、closed to announce は発表の気持ちを示さない。"
+   }
+  },
+  {
+   "id": "K600-P6-0006",
+   "summary": "広告の読者が入会するので、冒頭の呼びかけと同じ you を主語にする。",
+   "steps": [
+    {
+     "focus": "{{q2}} can join our club",
+     "why": "can の前には主語が必要。our club と言う運営側と、新たに入会する側を分けて考える。"
+    },
+    {
+     "focus": "Are you looking for a clean and friendly place to exercise",
+     "why": "冒頭で運動場所を探す読者に直接呼びかけている。新しい人物は紹介されていないので、その読者を引き続き主語にする。"
+    }
+   ],
+   "transfer": "広告で代名詞に迷ったら、our が示す提供者とサービスを受ける読者を分ける。呼びかけの相手が変わったかも確認する。",
+   "wrong": {
+    "B": "we はクラブ側を含む「私たち」。we can join our club では運営側が自分たちのクラブに新規入会する意味になる。",
+    "C": "us は目的格なので can join の主語には置けない。運営側を指す点でも、入会する読者を表す役割に合わない。",
+    "D": "she は特定の女性を指す主格。前の文にはその人物の紹介がなく、不特定の読者への直接の呼びかけから突然視点が変わる。"
+   }
+  },
+  {
+   "id": "K600-P6-0007",
+   "summary": "B の limited to fifty new members が早期予約を勧める理由になる。",
+   "steps": [
+    {
+     "focus": "Therefore, we encourage you to reserve your spot online as soon as possible.",
+     "why": "Therefore の後を先に読む。結論は単なる予約の案内ではなく、できるだけ早く席を確保してほしいという勧め。"
+    },
+    {
+     "focus": "our special autumn sign-up campaign for new members",
+     "why": "対象は秋の新規入会者。募集が五十名限定なら、遅れると定員に達するため、早く予約する理由を説明できる。"
+    }
+   ],
+   "transfer": "結論に「すぐに」があれば、行動の理由と急ぐ理由を分ける。人数制限や締切が同じ対象にかかっているかを確かめる。",
+   "wrong": {
+    "A": "十二月まで登録できるという情報は受付期間の説明。十月の特典と登録期間は両立し得るが、それだけでは今すぐ予約する理由が弱い。",
+    "C": "予約不要とされるのは既存会員。案内の対象は新規入会者であり、既存会員の扱いから新規の読者が急ぐ理由は導けない。",
+    "D": "ヨガに空きが多いという情報は、急いで枠を確保する必要性を弱める。個別のクラスと入会キャンペーンの対象も異なる。"
+   }
+  },
+  {
+   "id": "K600-P6-0008",
+   "summary": "受付時間の始点と終点が to で結ばれるので、始点の前に from を置く。",
+   "steps": [
+    {
+     "focus": "9:00 A.M. to 8:00 P.M.",
+     "why": "この文だけで判断できる。時刻が二つあり、後ろの to が終点を示すので、一時点と時間帯を区別する。"
+    },
+    {
+     "focus": "available to answer your questions",
+     "why": "スタッフが対応できる時間帯の案内。午前九時から午後八時までという範囲を from A to B でまとめる。"
+    }
+   ],
+   "transfer": "時刻や日付が二つあれば間の語を先に見る。to で範囲を示すなら from、and で両端を示すなら between を試す。",
+   "wrong": {
+    "A": "at は at 9:00 なら一時点を示せるが、ここでは to 8:00 P.M. まで続くため、時間帯の始点を示す語が要る。",
+    "B": "on は曜日や特定の日付に使う。直後は午前九時という時刻で、終点の to と組んで時間帯を示すこともできない。",
+    "D": "with は同伴や付帯を示す。二つの時刻を with A to B とつないで勤務時間の始まりと終わりを表すことはできない。"
+   }
+  },
+  {
+   "id": "K600-P6-0009",
+   "summary": "新しい当日配送を来週から開始する案内なので、サービス開始を表す launch が合う。",
+   "steps": [
+    {
+     "focus": "Starting next Monday, November 10",
+     "why": "未来の開始日はわかるが、何を始めるかは日付だけでは決まらない。次の文で新しい運用が実際に示されるかを見る。"
+    },
+    {
+     "focus": "Under this new plan",
+     "why": "新計画に沿って梱包とラベル貼りの期限が指定されている。新サービスを実施するための手順なので、導入を表す語を選ぶ。"
+    }
+   ],
+   "transfer": "開始日と変更内容が並ぶ案内では、次の文の実務指示を見る。新たな運用の説明か、既存の運用を止める説明かで絞る。",
+   "wrong": {
+    "A": "delay は開始を遅らせること。延期前の日程や新たな延期先はなく、来週から新計画を実施するための作業期限が示されている。",
+    "B": "cancel は取りやめること。直後で当日配送の対象注文と作業期限を定めており、中止したサービスの扱いとしてはつながらない。",
+    "D": "reduce は既存の規模や頻度を減らすこと。縮小前の運用や削減対象が示されず、新しい計画の導入手順が説明されている。"
+   }
+  },
+  {
+   "id": "K600-P6-0010",
+   "summary": "梱包・ラベル貼りの次に読み取る手順なので、順序を示す Next が合う。",
+   "steps": [
+    {
+     "focus": "must be packed and labeled by 2:00 P.M.",
+     "why": "直前の文末で、箱がどの状態まで準備されるかを見る。続く作業が代替手段か、準備後の工程かを判別する。"
+    },
+    {
+     "focus": "scan the barcode on each box before loading it onto the van",
+     "why": "ラベルを付けた箱を、積み込む前に読み取る。先の作業を済ませてから次へ進むため、時間順に結ぶ。"
+    }
+   ],
+   "transfer": "手順書では前の工程の成果物が次に使われるかを見る。続けて行うなら Next、前の作業をやめて置き換えるなら Instead を試す。",
+   "wrong": {
+    "A": "Yesterday は昨日の出来事を導く。直後は will scan とこれから行う手順を述べており、過去の一点を示す語と合わない。",
+    "B": "Otherwise は「そうしなければ」。ラベルを付けなかった場合だけ読み取るという条件になり、通常の配送手順としてつながらない。",
+    "C": "Instead は「その代わりに」。読み取りは梱包やラベル貼りを省く代案ではなく、準備した箱に対して追加で行う作業。"
+   }
+  },
+  {
+   "id": "K600-P6-0011",
+   "summary": "B の午後の渋滞悪化が、出発前に交通情報を確認する理由になる。",
+   "steps": [
+    {
+     "focus": "For this reason, all afternoon drivers should check traffic updates",
+     "why": "理由を求める表現の後で、誰が何をするかを抜き出す。午後の運転手が交通情報を見る必要を説明できる文を探す。"
+    },
+    {
+     "focus": "before leaving the warehouse",
+     "why": "確認するのは出発前。午後の市内幹線道路が混み始めたなら、出発前に経路を判断するために最新情報が役立つ。"
+    }
+   ],
+   "transfer": "理由を補う文挿入では、結果側の対象者・時間帯・行動を拾う。共通の単語があっても、行動を必要にする事情かを確認する。",
+   "wrong": {
+    "A": "通常の帰庫時刻が五時前というだけでは、午後の道路にどんな問題があり、出発前に交通情報を見る必要があるのか説明できない。",
+    "C": "タブレットは後文にも出るが、来年の伝票電子化は端末の別用途。今、出発前に交通状況を確認する理由とはならない。",
+    "D": "午前の配送に遅れが少ないという情報。午後との対比は想像できても、午後の道路事情や遅延リスクまでは示されていない。"
+   }
+  },
+  {
+   "id": "K600-P6-0012",
+   "summary": "相談相手は with、話題は about で導く。スキャナーの不具合が相談内容になる。",
+   "steps": [
+    {
+     "focus": "Please speak with your team leader",
+     "why": "まず with の後を読む。話す相手はすでに班長と決まっているので、空所の後が相手なのか話題なのかを確認する。"
+    },
+    {
+     "focus": "any problems with the new barcode scanners",
+     "why": "新しい機器の不具合は相談の話題。後ろの with は problems と機器を結び、空所は話す内容全体を導く。"
+    }
+   ],
+   "transfer": "同じ文に前置詞が複数あれば、動詞に近い順に相手と話題を分ける。speak with 人 about 事柄の形に戻して確認する。",
+   "wrong": {
+    "B": "between は二者の間の関係を表す。不具合は二者を結ぶものではなく、班長に伝える相談の内容なので合わない。",
+    "C": "into は speak into a microphone なら声を向ける機器を示せる。problems は話しかける装置ではなく、話題そのものを指す。",
+    "D": "behind は位置や背後の事情を示す。問題が生じた理由なら the reason behind … と言えるが、speak の話題を直接導けない。"
+   }
+  },
+  {
+   "id": "K600-P6-0013",
+   "summary": "速い交通手段を求める声に応じて三路線を追加するので、add が合う。",
+   "steps": [
+    {
+     "focus": "three new express bus routes",
+     "why": "新しい三路線が計画の対象。開設なのか計画の取り消しなのかを区別するため、直後に示される住民の要望を読む。"
+    },
+    {
+     "focus": "local residents asked for faster connections",
+     "why": "駅や病院へもっと速く行きたいという要望がある。急行路線を増やすとその要望に応えられるので、追加を表す語が合う。"
+    }
+   ],
+   "transfer": "計画の動詞で迷ったら、対象が新規か既存かを見て、近くの要望と照合する。計画がどの課題を解決するかで方向を決める。",
+   "wrong": {
+    "A": "cancel は計画済みの路線を取りやめること。高速化の要望に反し、後段で九月の運行開始を予告している点とも合わない。",
+    "C": "close は営業中の路線を閉鎖する意味。対象は今秋の新路線で、これから停留所を決めて運行を始める流れに反する。",
+    "D": "repeat は同じことを繰り返す意味。既存の運行を再度行う話ではなく、新たな三路線を設ける計画なので対象と合わない。"
+   }
+  },
+  {
+   "id": "K600-P6-0014",
+   "summary": "アンケートは現在サイトに掲載されている側。現在の受け身 is posted を使う。",
+   "steps": [
+    {
+     "focus": "Currently, a short survey",
+     "why": "現在の状況を述べる文で、主語は単数の調査票。調査票が何かを投稿するのか、会社が調査票を載せるのかを考える。"
+    },
+    {
+     "focus": "on the company's website to collect opinions",
+     "why": "サイトは掲載場所で、目的は意見収集。会社が調査票を載せる関係なので、調査票を主語にすると be 動詞と過去分詞が要る。"
+    }
+   ],
+   "transfer": "告知で物が主語なら、運営者を主語にした能動文に戻す。元の目的語が主語なら受け身にし、時の副詞に合わせて be の形を決める。",
+   "wrong": {
+    "A": "posts は単数主語には一致するが能動形。調査票が何かを投稿する意味になり、掲載される物を主語にした文にならない。",
+    "B": "posted は過去形なら調査票が投稿した意味になる。分詞として survey を後ろから限定すると文全体の述語が残らず、受け身の be が必要。",
+    "D": "is posting は現在進行形の能動。Currently とは合わせられても、調査票自身が何かを投稿中になり、掲載する側とされる側が逆になる。"
+   }
+  },
+  {
+   "id": "K600-P6-0015",
+   "summary": "回答を集めてから七月に意見を読むため、後続の段階を示す Afterward を置く。",
+   "steps": [
+    {
+     "focus": "to collect opinions from daily riders",
+     "why": "直前の五分という長さだけでは次の時点が決まらない。一文戻り、調査で得るものが利用者の意見だと確かめる。"
+    },
+    {
+     "focus": "the planning team will read all comments and select the final bus stops in July",
+     "why": "意見を読むには先に回答が必要。収集から検討へ進むので、コンマの前で単独で使える順序の副詞を選ぶ。"
+    }
+   ],
+   "transfer": "文頭のつなぎ語は、前の作業で得たものを次の作業が使うかを見る。工程が続くなら順序、予想が覆るなら逆接を試す。",
+   "wrong": {
+    "B": "However は前の内容に反する展開を示す。意見を集めてから担当者が読むのは調査の目的に沿う流れで、逆接の理由がない。",
+    "C": "Although は譲歩の節を導くため、Although の直後をコンマで切って主節だけを続けられない。内容にも譲歩の関係がない。",
+    "D": "Before は以前の段階を指す副詞にもなるが、直前の調査より前に全意見を読むことになる。調査で得た意見を検討する手順と順序が逆になる。"
+   }
+  },
+  {
+   "id": "K600-P6-0016",
+   "summary": "D の自由回答の設問を、希望の出発時刻や乗換地点が具体化している。",
+   "steps": [
+    {
+     "focus": "For example, riders can suggest",
+     "why": "直後が例示なので、何の例なのかを逆向きに考える。利用者が提案できるという動作を含む上位の説明が必要。"
+    },
+    {
+     "focus": "morning departure times and preferred transfer points",
+     "why": "時刻と乗換地点はどちらも日常の移動に関する希望。自由に要望を書ける設問なら二つの例をまとめて説明できる。"
+    }
+   ],
+   "transfer": "For example の直前を補うときは、例の名詞だけでなく誰が何をするかも拾う。すべての例を同じ意味で含める説明を選ぶ。",
+   "wrong": {
+    "A": "時刻表の停留所一覧は会社が公表する情報。利用者が希望を提案する行為は、印刷物に何が載るかの具体例にならない。",
+    "B": "only が回答を清潔さの評価だけに限定する。出発時刻や乗換地点の希望も出せるという直後の例と直接矛盾する。",
+    "C": "九月以降に路線を変えられないという制約。利用者が今提案できる内容は、変更できないことの具体例にはならない。"
+   }
+  }
+ ]
+}
