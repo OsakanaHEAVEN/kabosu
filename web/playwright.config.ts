@@ -10,6 +10,7 @@ export default defineConfig({
   },
   webServer: [
     {
+      env: { VITE_EMPTY_TEST: "1" },
       command: "npm.cmd run dev -- --bypass-lock --port 5189",
       url: "http://127.0.0.1:5189",
     },
