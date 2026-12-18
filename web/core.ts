@@ -42,7 +42,7 @@ const schema = z.object({
   approval: z
     .object({
       editor: str,
-      reviewer: z.literal("Muse"),
+      reviewer: z.enum(["Muse", "ChatGPT"]),
       version: int,
       unique: z.literal(true),
       sourcesChecked: z.literal(true),
