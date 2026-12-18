@@ -68,3 +68,19 @@ test.each([6, 7])("part %i documents", (part) => {
     ];
   expect(parseBook(b, true).groups[0].items).toHaveLength(4);
 });
+
+import { catalog, mergeBooks } from "./bundled";
+test("published books install once without overwriting local work", () => {
+  const released = catalog();
+  expect(released.some(b => b.id === "kabosu-p5-pos-001")).toBe(true);
+  const installed = mergeBooks([], released, [], false);
+  expect(mergeBooks(installed, released, [], false)).toBe(installed);
+  const newer = structuredClone(installed[0]);
+  newer.version++;
+  expect(mergeBooks(installed, [newer], [], true)).toBe(installed);
+  const changed = mergeBooks(installed, [newer], [], false);
+  expect(mergeBooks(changed, installed, [], false)).toBe(changed);
+  expect(changed).toContain(newer);
+  const conflict = { ...newer, id: "another" };
+  expect(() => mergeBooks(installed, [conflict], [], false)).toThrow();
+});
