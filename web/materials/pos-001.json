@@ -1,0 +1,6023 @@
+{
+ "id": "kabosu-p5-pos-001",
+ "version": 1,
+ "status": "approved",
+ "approval": {
+  "editor": "ChatGPT",
+  "reviewer": "Muse",
+  "version": 1,
+  "unique": true,
+  "sourcesChecked": true,
+  "proofread": true
+ },
+ "groups": [
+  {
+   "id": "g-P5-POS-0001",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0001",
+     "revision": 1,
+     "skillId": "POS-01",
+     "familyId": "POS-01-F001",
+     "level": "basic",
+     "stem": "Maintenance staff {{gap}} check the cooling valves before every morning shift.",
+     "choices": {
+      "A": "regular",
+      "B": "regularity",
+      "C": "regularly",
+      "D": "regulate"
+     },
+     "key": "C"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0002",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0002",
+     "revision": 1,
+     "skillId": "POS-01",
+     "familyId": "POS-01-F001",
+     "level": "basic",
+     "stem": "Department heads {{gap}} share policy updates with their teams during weekly briefings.",
+     "choices": {
+      "A": "brief",
+      "B": "briefly",
+      "C": "brevity",
+      "D": "briefed"
+     },
+     "key": "B"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0003",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0003",
+     "revision": 1,
+     "skillId": "POS-01",
+     "familyId": "POS-01-F001",
+     "level": "basic",
+     "stem": "Our support agents {{gap}} respond to urgent billing inquiries within two hours.",
+     "choices": {
+      "A": "prompt",
+      "B": "promptness",
+      "C": "prompted",
+      "D": "promptly"
+     },
+     "key": "D"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0004",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0004",
+     "revision": 1,
+     "skillId": "POS-01",
+     "familyId": "POS-01-F001",
+     "level": "standard",
+     "stem": "The legal counsel reviewing the supplier agreement {{gap}} questioned two liability clauses.",
+     "choices": {
+      "A": "thoroughly",
+      "B": "thorough",
+      "C": "thoroughness",
+      "D": "more thorough"
+     },
+     "key": "A"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0005",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0005",
+     "revision": 2,
+     "skillId": "POS-01",
+     "familyId": "POS-01-F002",
+     "level": "basic",
+     "stem": "Drivers must {{gap}} transport fragile parcels to the regional hub.",
+     "choices": {
+      "A": "safe",
+      "B": "safety",
+      "C": "safely",
+      "D": "safer"
+     },
+     "key": "C"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0006",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0006",
+     "revision": 1,
+     "skillId": "POS-01",
+     "familyId": "POS-01-F002",
+     "level": "basic",
+     "stem": "The accounting database is {{gap}} backed up to an encrypted off-site server.",
+     "choices": {
+      "A": "automatic",
+      "B": "automate",
+      "C": "automation",
+      "D": "automatically"
+     },
+     "key": "D"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0007",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0007",
+     "revision": 1,
+     "skillId": "POS-01",
+     "familyId": "POS-01-F002",
+     "level": "basic",
+     "stem": "External auditors have {{gap}} examined the quarterly expense records for any discrepancies.",
+     "choices": {
+      "A": "systematically",
+      "B": "systematic",
+      "C": "systematize",
+      "D": "system"
+     },
+     "key": "A"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0008",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0008",
+     "revision": 2,
+     "skillId": "POS-01",
+     "familyId": "POS-01-F002",
+     "level": "standard",
+     "stem": "The monitoring system {{gap}} checks the temperature of the storage tanks.",
+     "choices": {
+      "A": "constant",
+      "B": "constancy",
+      "C": "constantly",
+      "D": "constants"
+     },
+     "key": "C"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0009",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0009",
+     "revision": 1,
+     "skillId": "POS-01",
+     "familyId": "POS-01-F003",
+     "level": "basic",
+     "stem": "Online orders for the seasonal catalog rose {{gap}} after the promotional newsletter launched.",
+     "choices": {
+      "A": "steady",
+      "B": "steadily",
+      "C": "steadiness",
+      "D": "steadied"
+     },
+     "key": "B"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0010",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0010",
+     "revision": 1,
+     "skillId": "POS-01",
+     "familyId": "POS-01-F003",
+     "level": "basic",
+     "stem": "The express commuter train departed {{gap}} from platform four despite the heavy rain.",
+     "choices": {
+      "A": "punctual",
+      "B": "punctuality",
+      "C": "punctually",
+      "D": "more punctual"
+     },
+     "key": "C"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0011",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0011",
+     "revision": 1,
+     "skillId": "POS-01",
+     "familyId": "POS-01-F003",
+     "level": "standard",
+     "stem": "The night crew sorted incoming freight {{gap}} to meet the early morning dispatch deadline.",
+     "choices": {
+      "A": "efficient",
+      "B": "efficiency",
+      "C": "efficiencies",
+      "D": "efficiently"
+     },
+     "key": "D"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0012",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0012",
+     "revision": 1,
+     "skillId": "POS-01",
+     "familyId": "POS-01-F003",
+     "level": "standard",
+     "stem": "Ms. Tanaka presented the quarterly sales figures {{gap}} during yesterday's board meeting.",
+     "choices": {
+      "A": "clear",
+      "B": "clearly",
+      "C": "clarity",
+      "D": "cleared"
+     },
+     "key": "B"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0013",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0013",
+     "revision": 1,
+     "skillId": "POS-01",
+     "familyId": "POS-01-F004",
+     "level": "basic",
+     "stem": "Registration fees must be paid {{gap}} via the online portal before Friday.",
+     "choices": {
+      "A": "electronically",
+      "B": "electronic",
+      "C": "electronics",
+      "D": "electron"
+     },
+     "key": "A"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0014",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0014",
+     "revision": 1,
+     "skillId": "POS-01",
+     "familyId": "POS-01-F004",
+     "level": "basic",
+     "stem": "All guest suites are cleaned {{gap}} prior to each new check-in.",
+     "choices": {
+      "A": "proper",
+      "B": "property",
+      "C": "properness",
+      "D": "properly"
+     },
+     "key": "D"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0015",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0015",
+     "revision": 1,
+     "skillId": "POS-01",
+     "familyId": "POS-01-F004",
+     "level": "standard",
+     "stem": "Every circuit board is tested {{gap}} by senior engineers before final packaging.",
+     "choices": {
+      "A": "individually",
+      "B": "individual",
+      "C": "individualize",
+      "D": "individuality"
+     },
+     "key": "A"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0016",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0016",
+     "revision": 2,
+     "skillId": "POS-01",
+     "familyId": "POS-01-F004",
+     "level": "standard",
+     "stem": "New hires are {{gap}} encouraged to participate in mentoring sessions.",
+     "choices": {
+      "A": "actively",
+      "B": "active",
+      "C": "activity",
+      "D": "activate"
+     },
+     "key": "A"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0017",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0017",
+     "revision": 1,
+     "skillId": "POS-01",
+     "familyId": "POS-01-F005",
+     "level": "standard",
+     "stem": "{{gap}}, the hiring committee shortlisted five candidates with extensive project management experience.",
+     "choices": {
+      "A": "Initial",
+      "B": "Initially",
+      "C": "Initiate",
+      "D": "Initiation"
+     },
+     "key": "B"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0018",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0018",
+     "revision": 1,
+     "skillId": "POS-01",
+     "familyId": "POS-01-F005",
+     "level": "standard",
+     "stem": "The facilities team completed the floor layout adjustment {{gap}} despite several supply delays.",
+     "choices": {
+      "A": "smooth",
+      "B": "smoothness",
+      "C": "smoothed",
+      "D": "smoothly"
+     },
+     "key": "D"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0019",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0019",
+     "revision": 1,
+     "skillId": "POS-01",
+     "familyId": "POS-01-F005",
+     "level": "advanced",
+     "stem": "The account director addressed the client's pricing concerns {{gap}} before opening the floor to questions.",
+     "choices": {
+      "A": "diplomacy",
+      "B": "diplomatic",
+      "C": "diplomatically",
+      "D": "diplomat"
+     },
+     "key": "C"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0020",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0020",
+     "revision": 1,
+     "skillId": "POS-01",
+     "familyId": "POS-01-F005",
+     "level": "advanced",
+     "stem": "The finance committee reviewed the proposal from the logistics division {{gap}} last Tuesday.",
+     "choices": {
+      "A": "critically",
+      "B": "critical",
+      "C": "criticism",
+      "D": "criticize"
+     },
+     "key": "A"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0021",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0021",
+     "revision": 1,
+     "skillId": "POS-02",
+     "familyId": "POS-02-F001",
+     "level": "basic",
+     "stem": "Guests reported that the new lobby lounge is {{gap}} comfortable for remote work.",
+     "choices": {
+      "A": "remarkable",
+      "B": "remarkably",
+      "C": "remark",
+      "D": "remarked"
+     },
+     "key": "B"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0022",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0022",
+     "revision": 1,
+     "skillId": "POS-02",
+     "familyId": "POS-02-F001",
+     "level": "basic",
+     "stem": "The updated troubleshooting guide is {{gap}} helpful for resolving common printer errors.",
+     "choices": {
+      "A": "extreme",
+      "B": "extremity",
+      "C": "extremes",
+      "D": "extremely"
+     },
+     "key": "D"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0023",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0023",
+     "revision": 1,
+     "skillId": "POS-02",
+     "familyId": "POS-02-F001",
+     "level": "basic",
+     "stem": "Evening shuttle buses to the airport terminal are {{gap}} reliable on weekdays.",
+     "choices": {
+      "A": "surprise",
+      "B": "surprising",
+      "C": "surprisingly",
+      "D": "surprised"
+     },
+     "key": "C"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0024",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0024",
+     "revision": 1,
+     "skillId": "POS-02",
+     "familyId": "POS-02-F001",
+     "level": "basic",
+     "stem": "The renovated flagship store is {{gap}} spacious compared with the previous downtown location.",
+     "choices": {
+      "A": "noticeably",
+      "B": "noticeable",
+      "C": "notice",
+      "D": "noticed"
+     },
+     "key": "A"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0025",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0025",
+     "revision": 1,
+     "skillId": "POS-02",
+     "familyId": "POS-02-F002",
+     "level": "basic",
+     "stem": "The agency designed a {{gap}} effective campaign to attract younger subscribers.",
+     "choices": {
+      "A": "high",
+      "B": "height",
+      "C": "heighten",
+      "D": "highly"
+     },
+     "key": "D"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0026",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0026",
+     "revision": 2,
+     "skillId": "POS-02",
+     "familyId": "POS-02-F002",
+     "level": "basic",
+     "stem": "The keynote speaker delivered an {{gap}} engaging presentation on renewable energy.",
+     "choices": {
+      "A": "exceptions",
+      "B": "exceptionally",
+      "C": "exception",
+      "D": "excepted"
+     },
+     "key": "B"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0027",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0027",
+     "revision": 2,
+     "skillId": "POS-02",
+     "familyId": "POS-02-F002",
+     "level": "standard",
+     "stem": "Interviewers noted that the applicant’s analytical skills were {{gap}} strong across all three assessments.",
+     "choices": {
+      "A": "consistent",
+      "B": "consistency",
+      "C": "consistently",
+      "D": "consist"
+     },
+     "key": "C"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0028",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0028",
+     "revision": 2,
+     "skillId": "POS-02",
+     "familyId": "POS-02-F002",
+     "level": "standard",
+     "stem": "The transfer was not {{gap}} secure until the encryption settings were updated.",
+     "choices": {
+      "A": "completely",
+      "B": "complete",
+      "C": "completion",
+      "D": "completed"
+     },
+     "key": "A"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0029",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0029",
+     "revision": 1,
+     "skillId": "POS-02",
+     "familyId": "POS-02-F003",
+     "level": "basic",
+     "stem": "Despite the holiday rush, the kitchen staff remained {{gap}} calm throughout the evening.",
+     "choices": {
+      "A": "impress",
+      "B": "impressive",
+      "C": "impression",
+      "D": "impressively"
+     },
+     "key": "D"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0031",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0031",
+     "revision": 1,
+     "skillId": "POS-02",
+     "familyId": "POS-02-F003",
+     "level": "standard",
+     "stem": "The redesigned dashboard makes daily expense tracking {{gap}} simple for non-accounting staff.",
+     "choices": {
+      "A": "unexpected",
+      "B": "expect",
+      "C": "unexpectedly",
+      "D": "expectation"
+     },
+     "key": "C"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0032",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0032",
+     "revision": 1,
+     "skillId": "POS-02",
+     "familyId": "POS-02-F003",
+     "level": "standard",
+     "stem": "Direct flights to Frankfurt are {{gap}} more expensive during the autumn trade fair.",
+     "choices": {
+      "A": "considerable",
+      "B": "consider",
+      "C": "consideration",
+      "D": "considerably"
+     },
+     "key": "D"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0033",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0033",
+     "revision": 2,
+     "skillId": "POS-02",
+     "familyId": "POS-02-F004",
+     "level": "standard",
+     "stem": "The assembly process is now only {{gap}} automated, so technicians still load the parts by hand.",
+     "choices": {
+      "A": "partially",
+      "B": "partial",
+      "C": "partiality",
+      "D": "parted"
+     },
+     "key": "A"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0034",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0034",
+     "revision": 1,
+     "skillId": "POS-02",
+     "familyId": "POS-02-F004",
+     "level": "advanced",
+     "stem": "The returned laptop appeared {{gap}} damaged along the hinge despite protective packaging.",
+     "choices": {
+      "A": "slight",
+      "B": "slightness",
+      "C": "slightly",
+      "D": "slighted"
+     },
+     "key": "C"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0035",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0035",
+     "revision": 2,
+     "skillId": "POS-02",
+     "familyId": "POS-02-F004",
+     "level": "advanced",
+     "stem": "The lids must be {{gap}} sealed before the containers leave the warehouse.",
+     "choices": {
+      "A": "secure",
+      "B": "security",
+      "C": "secured",
+      "D": "securely"
+     },
+     "key": "D"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0036",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0036",
+     "revision": 1,
+     "skillId": "POS-03",
+     "familyId": "POS-03-F001",
+     "level": "basic",
+     "stem": "Our regional couriers deliver medical supplies {{gap}} quickly even in severe winter weather.",
+     "choices": {
+      "A": "unusually",
+      "B": "unusual",
+      "C": "usual",
+      "D": "usualness"
+     },
+     "key": "A"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0037",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0037",
+     "revision": 1,
+     "skillId": "POS-03",
+     "familyId": "POS-03-F001",
+     "level": "basic",
+     "stem": "The technician fixed the jammed printer {{gap}} quickly in time for the afternoon briefing.",
+     "choices": {
+      "A": "relative",
+      "B": "relation",
+      "C": "relatively",
+      "D": "relate"
+     },
+     "key": "C"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0038",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0038",
+     "revision": 1,
+     "skillId": "POS-03",
+     "familyId": "POS-03-F001",
+     "level": "standard",
+     "stem": "The downtown branch performs {{gap}} consistently across all quarterly customer satisfaction surveys.",
+     "choices": {
+      "A": "fair",
+      "B": "fairly",
+      "C": "fairness",
+      "D": "fairer"
+     },
+     "key": "B"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0039",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0039",
+     "revision": 1,
+     "skillId": "POS-03",
+     "familyId": "POS-03-F002",
+     "level": "standard",
+     "stem": "The construction crew finished the structural inspection {{gap}} ahead of the revised schedule.",
+     "choices": {
+      "A": "well",
+      "B": "good",
+      "C": "better",
+      "D": "best"
+     },
+     "key": "A"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0040",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0040",
+     "revision": 1,
+     "skillId": "POS-03",
+     "familyId": "POS-03-F002",
+     "level": "advanced",
+     "stem": "The customer submitted her refund request {{gap}} after the thirty-day return window had closed.",
+     "choices": {
+      "A": "short",
+      "B": "shortly",
+      "C": "shortness",
+      "D": "shorten"
+     },
+     "key": "B"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0041",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0041",
+     "revision": 1,
+     "skillId": "POS-04",
+     "familyId": "POS-04-F001",
+     "level": "basic",
+     "stem": "The retail chain hired a {{gap}} contractor to redesign its flagship showroom.",
+     "choices": {
+      "A": "profession",
+      "B": "professionally",
+      "C": "professionalism",
+      "D": "professional"
+     },
+     "key": "D"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0042",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0042",
+     "revision": 2,
+     "skillId": "POS-04",
+     "familyId": "POS-04-F001",
+     "level": "basic",
+     "stem": "Board members praised the {{gap}} summary of the company's overseas expansion.",
+     "choices": {
+      "A": "concise",
+      "B": "concisely",
+      "C": "conciseness",
+      "D": "concision"
+     },
+     "key": "A"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0043",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0043",
+     "revision": 1,
+     "skillId": "POS-04",
+     "familyId": "POS-04-F001",
+     "level": "basic",
+     "stem": "Employees must review the updated handbook before submitting their {{gap}} leave requests.",
+     "choices": {
+      "A": "annually",
+      "B": "annuals",
+      "C": "annual",
+      "D": "annualize"
+     },
+     "key": "C"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0044",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0044",
+     "revision": 2,
+     "skillId": "POS-04",
+     "familyId": "POS-04-F001",
+     "level": "basic",
+     "stem": "The human resources department organized a highly {{gap}} workshop on workplace ergonomics.",
+     "choices": {
+      "A": "produce",
+      "B": "productive",
+      "C": "productively",
+      "D": "productivity"
+     },
+     "key": "B"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0045",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0045",
+     "revision": 2,
+     "skillId": "POS-04",
+     "familyId": "POS-04-F002",
+     "level": "basic",
+     "stem": "Several retailers offered especially {{gap}} suggestions for reducing packaging waste.",
+     "choices": {
+      "A": "value",
+      "B": "valuably",
+      "C": "valuation",
+      "D": "valuable"
+     },
+     "key": "D"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0046",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0046",
+     "revision": 1,
+     "skillId": "POS-04",
+     "familyId": "POS-04-F002",
+     "level": "basic",
+     "stem": "The engineering team published {{gap}} instructions for calibrating the new optical sensors.",
+     "choices": {
+      "A": "accurate",
+      "B": "accurately",
+      "C": "accuracy",
+      "D": "accuracies"
+     },
+     "key": "A"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0047",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0047",
+     "revision": 1,
+     "skillId": "POS-04",
+     "familyId": "POS-04-F002",
+     "level": "basic",
+     "stem": "{{gap}} servers will replace the aging hardware in the Tokyo data center next quarter.",
+     "choices": {
+      "A": "Rely",
+      "B": "Reliable",
+      "C": "Reliably",
+      "D": "Reliability"
+     },
+     "key": "B"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0048",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0048",
+     "revision": 1,
+     "skillId": "POS-04",
+     "familyId": "POS-04-F002",
+     "level": "standard",
+     "stem": "The wealth management division offers {{gap}} guidance to corporate pension clients.",
+     "choices": {
+      "A": "object",
+      "B": "objectively",
+      "C": "objectivity",
+      "D": "objective"
+     },
+     "key": "D"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0049",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0049",
+     "revision": 1,
+     "skillId": "POS-04",
+     "familyId": "POS-04-F003",
+     "level": "basic",
+     "stem": "Last month's newsletter featured a surprisingly {{gap}} interview with the incoming chief financial officer.",
+     "choices": {
+      "A": "inform",
+      "B": "informatively",
+      "C": "informative",
+      "D": "information"
+     },
+     "key": "C"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0050",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0050",
+     "revision": 1,
+     "skillId": "POS-04",
+     "familyId": "POS-04-F003",
+     "level": "basic",
+     "stem": "The city museum opened an unusually {{gap}} exhibit of nineteenth-century industrial tools.",
+     "choices": {
+      "A": "attract",
+      "B": "attractive",
+      "C": "attractively",
+      "D": "attraction"
+     },
+     "key": "B"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0051",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0051",
+     "revision": 1,
+     "skillId": "POS-04",
+     "familyId": "POS-04-F003",
+     "level": "basic",
+     "stem": "Resort guests appreciated the remarkably {{gap}} fitness center on the top floor.",
+     "choices": {
+      "A": "modern",
+      "B": "modernize",
+      "C": "modernity",
+      "D": "modernly"
+     },
+     "key": "A"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0052",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0052",
+     "revision": 1,
+     "skillId": "POS-04",
+     "familyId": "POS-04-F003",
+     "level": "standard",
+     "stem": "Our regional warehouses maintain consistently {{gap}} delivery times across rural routes.",
+     "choices": {
+      "A": "depend",
+      "B": "dependably",
+      "C": "dependence",
+      "D": "dependable"
+     },
+     "key": "D"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0053",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0053",
+     "revision": 2,
+     "skillId": "POS-04",
+     "familyId": "POS-04-F004",
+     "level": "standard",
+     "stem": "Both parties described the talks in Geneva as a series of highly {{gap}} discussions.",
+     "choices": {
+      "A": "construct",
+      "B": "constructively",
+      "C": "constructive",
+      "D": "construction"
+     },
+     "key": "C"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0054",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0054",
+     "revision": 1,
+     "skillId": "POS-04",
+     "familyId": "POS-04-F004",
+     "level": "standard",
+     "stem": "Staff members must attach receipts for all {{gap}} expenses incurred during business trips.",
+     "choices": {
+      "A": "necessity",
+      "B": "necessary",
+      "C": "necessarily",
+      "D": "necessitate"
+     },
+     "key": "B"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0055",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0055",
+     "revision": 1,
+     "skillId": "POS-04",
+     "familyId": "POS-04-F004",
+     "level": "standard",
+     "stem": "The marketing agency launched a campaign targeting {{gap}} consumers in suburban neighborhoods.",
+     "choices": {
+      "A": "local",
+      "B": "locally",
+      "C": "locate",
+      "D": "locality"
+     },
+     "key": "A"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0056",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0056",
+     "revision": 1,
+     "skillId": "POS-04",
+     "familyId": "POS-04-F004",
+     "level": "standard",
+     "stem": "The industrial design team created a lightweight and {{gap}} casing for the handheld scanner.",
+     "choices": {
+      "A": "durability",
+      "B": "durably",
+      "C": "endure",
+      "D": "durable"
+     },
+     "key": "D"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0057",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0057",
+     "revision": 1,
+     "skillId": "POS-04",
+     "familyId": "POS-04-F005",
+     "level": "standard",
+     "stem": "Please notify the security desk immediately if you observe anything {{gap}} in the server logs.",
+     "choices": {
+      "A": "irregular",
+      "B": "irregularly",
+      "C": "irregularity",
+      "D": "regularize"
+     },
+     "key": "A"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0058",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0058",
+     "revision": 1,
+     "skillId": "POS-04",
+     "familyId": "POS-04-F005",
+     "level": "standard",
+     "stem": "The external auditors requested {{gap}} documentation before signing the quarterly compliance statement.",
+     "choices": {
+      "A": "addition",
+      "B": "additionally",
+      "C": "additional",
+      "D": "add"
+     },
+     "key": "C"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0059",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0059",
+     "revision": 1,
+     "skillId": "POS-04",
+     "familyId": "POS-04-F005",
+     "level": "advanced",
+     "stem": "The downtown clinic opened a newly built {{gap}} wing to accommodate outpatient consultations.",
+     "choices": {
+      "A": "specialize",
+      "B": "specialized",
+      "C": "specialization",
+      "D": "specially"
+     },
+     "key": "B"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0060",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0060",
+     "revision": 2,
+     "skillId": "POS-04",
+     "familyId": "POS-04-F005",
+     "level": "advanced",
+     "stem": "The appraiser identified an {{gap}} signature on the original sales agreement.",
+     "choices": {
+      "A": "authentic",
+      "B": "authentically",
+      "C": "authenticates",
+      "D": "authenticate"
+     },
+     "key": "A"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0061",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0061",
+     "revision": 1,
+     "skillId": "POS-05",
+     "familyId": "POS-05-F001",
+     "level": "basic",
+     "stem": "The coordinator's {{gap}} of the seminar room saved our team from a scheduling conflict.",
+     "choices": {
+      "A": "select",
+      "B": "selective",
+      "C": "selection",
+      "D": "selectively"
+     },
+     "key": "C"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0062",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0062",
+     "revision": 1,
+     "skillId": "POS-05",
+     "familyId": "POS-05-F001",
+     "level": "basic",
+     "stem": "Please complete the {{gap}} within fourteen days of purchasing your new office equipment.",
+     "choices": {
+      "A": "apply",
+      "B": "application",
+      "C": "applicable",
+      "D": "applied"
+     },
+     "key": "B"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0064",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0064",
+     "revision": 1,
+     "skillId": "POS-05",
+     "familyId": "POS-05-F001",
+     "level": "basic",
+     "stem": "This {{gap}} reflects a promotional discount that was applied to your October statement.",
+     "choices": {
+      "A": "adjustment",
+      "B": "adjust",
+      "C": "adjustable",
+      "D": "adjusted"
+     },
+     "key": "A"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0065",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0065",
+     "revision": 1,
+     "skillId": "POS-05",
+     "familyId": "POS-05-F002",
+     "level": "basic",
+     "stem": "A direct {{gap}} between the airport terminal and the hotel operates every twenty minutes.",
+     "choices": {
+      "A": "connect",
+      "B": "connective",
+      "C": "connection",
+      "D": "connected"
+     },
+     "key": "C"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0066",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0066",
+     "revision": 1,
+     "skillId": "POS-05",
+     "familyId": "POS-05-F002",
+     "level": "basic",
+     "stem": "New staff members received a thorough {{gap}} to our workplace safety procedures.",
+     "choices": {
+      "A": "introduce",
+      "B": "introduction",
+      "C": "introductory",
+      "D": "introduced"
+     },
+     "key": "B"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0067",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0067",
+     "revision": 1,
+     "skillId": "POS-05",
+     "familyId": "POS-05-F002",
+     "level": "basic",
+     "stem": "A digital {{gap}} allows university alumni to download archived journals from home.",
+     "choices": {
+      "A": "subscribe",
+      "B": "subscribed",
+      "C": "subscribing",
+      "D": "subscription"
+     },
+     "key": "D"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0068",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0068",
+     "revision": 1,
+     "skillId": "POS-05",
+     "familyId": "POS-05-F002",
+     "level": "standard",
+     "stem": "The procurement officer drafted a formal {{gap}} outlining revised delivery penalties.",
+     "choices": {
+      "A": "agreement",
+      "B": "agree",
+      "C": "agreeable",
+      "D": "agreeably"
+     },
+     "key": "A"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0069",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0069",
+     "revision": 1,
+     "skillId": "POS-05",
+     "familyId": "POS-05-F003",
+     "level": "basic",
+     "stem": "The accounting desk issued {{gap}} for all canceled workshop tickets within five business days.",
+     "choices": {
+      "A": "reimburse",
+      "B": "reimbursable",
+      "C": "reimbursement",
+      "D": "reimbursed"
+     },
+     "key": "C"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0070",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0070",
+     "revision": 1,
+     "skillId": "POS-05",
+     "familyId": "POS-05-F003",
+     "level": "basic",
+     "stem": "The helpdesk team provides {{gap}} to remote employees experiencing network connection issues.",
+     "choices": {
+      "A": "assist",
+      "B": "assistance",
+      "C": "assistant",
+      "D": "assisting"
+     },
+     "key": "B"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0071",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0071",
+     "revision": 1,
+     "skillId": "POS-05",
+     "familyId": "POS-05-F003",
+     "level": "basic",
+     "stem": "The catering manager confirmed {{gap}} for sixty guests at Thursday's awards banquet.",
+     "choices": {
+      "A": "attend",
+      "B": "attendant",
+      "C": "attended",
+      "D": "attendance"
+     },
+     "key": "D"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0072",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0072",
+     "revision": 2,
+     "skillId": "POS-05",
+     "familyId": "POS-05-F003",
+     "level": "standard",
+     "stem": "Strong holiday demand led to considerable {{gap}} in the company’s fourth-quarter revenue.",
+     "choices": {
+      "A": "growth",
+      "B": "grow",
+      "C": "growing",
+      "D": "grown"
+     },
+     "key": "A"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0073",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0073",
+     "revision": 1,
+     "skillId": "POS-05",
+     "familyId": "POS-05-F004",
+     "level": "standard",
+     "stem": "Customers requesting an immediate {{gap}} for a defective appliance must attach a photo.",
+     "choices": {
+      "A": "replace",
+      "B": "replaceable",
+      "C": "replacement",
+      "D": "replacing"
+     },
+     "key": "C"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0074",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0074",
+     "revision": 1,
+     "skillId": "POS-05",
+     "familyId": "POS-05-F004",
+     "level": "standard",
+     "stem": "The board approved our recent {{gap}} to modernize the regional distribution center.",
+     "choices": {
+      "A": "propose",
+      "B": "proposal",
+      "C": "proposed",
+      "D": "proposing"
+     },
+     "key": "B"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0075",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0075",
+     "revision": 1,
+     "skillId": "POS-05",
+     "familyId": "POS-05-F004",
+     "level": "standard",
+     "stem": "Routine {{gap}} of the elevator cables ensures safe operation for all office tenants.",
+     "choices": {
+      "A": "maintain",
+      "B": "maintainable",
+      "C": "maintained",
+      "D": "maintenance"
+     },
+     "key": "D"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0076",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0076",
+     "revision": 1,
+     "skillId": "POS-05",
+     "familyId": "POS-05-F004",
+     "level": "standard",
+     "stem": "Customers will receive prompt {{gap}} of any weather-related delays to their parcel deliveries.",
+     "choices": {
+      "A": "notify",
+      "B": "notification",
+      "C": "notified",
+      "D": "notifying"
+     },
+     "key": "B"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0077",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0077",
+     "revision": 1,
+     "skillId": "POS-05",
+     "familyId": "POS-05-F005",
+     "level": "standard",
+     "stem": "Every {{gap}} for the senior analyst role must submit two professional references online.",
+     "choices": {
+      "A": "apply",
+      "B": "application",
+      "C": "applicant",
+      "D": "applicable"
+     },
+     "key": "C"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0078",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0078",
+     "revision": 2,
+     "skillId": "POS-05",
+     "familyId": "POS-05-F005",
+     "level": "standard",
+     "stem": "The warehouse shipped the requested office {{gap}} in three cartons, each containing a different type of stationery.",
+     "choices": {
+      "A": "supplies",
+      "B": "supplied",
+      "C": "supplier",
+      "D": "supplying"
+     },
+     "key": "A"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0079",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0079",
+     "revision": 1,
+     "skillId": "POS-05",
+     "familyId": "POS-05-F005",
+     "level": "advanced",
+     "stem": "Strict policy {{gap}} across all regional subsidiaries remains our top priority this fiscal year.",
+     "choices": {
+      "A": "enforce",
+      "B": "enforceable",
+      "C": "enforcing",
+      "D": "enforcement"
+     },
+     "key": "D"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0080",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0080",
+     "revision": 1,
+     "skillId": "POS-05",
+     "familyId": "POS-05-F005",
+     "level": "advanced",
+     "stem": "Every registered {{gap}} at Tuesday's compliance workshop will receive a printed certificate.",
+     "choices": {
+      "A": "attend",
+      "B": "attendance",
+      "C": "attendee",
+      "D": "attending"
+     },
+     "key": "C"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0081",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0081",
+     "revision": 1,
+     "skillId": "POS-06",
+     "familyId": "POS-06-F001",
+     "level": "basic",
+     "stem": "Customer service representatives are {{gap}} by telephone from eight in the morning until seven.",
+     "choices": {
+      "A": "avail",
+      "B": "available",
+      "C": "availability",
+      "D": "availably"
+     },
+     "key": "B"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0082",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0082",
+     "revision": 1,
+     "skillId": "POS-06",
+     "familyId": "POS-06-F001",
+     "level": "basic",
+     "stem": "Early-bird ticket discounts are {{gap}} for members who register before May fifteenth.",
+     "choices": {
+      "A": "valid",
+      "B": "validly",
+      "C": "validity",
+      "D": "validate"
+     },
+     "key": "A"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0083",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0083",
+     "revision": 1,
+     "skillId": "POS-06",
+     "familyId": "POS-06-F001",
+     "level": "basic",
+     "stem": "Protective eyewear is {{gap}} for anyone entering the chemical storage area.",
+     "choices": {
+      "A": "mandate",
+      "B": "mandatorily",
+      "C": "mandates",
+      "D": "mandatory"
+     },
+     "key": "D"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0084",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0084",
+     "revision": 1,
+     "skillId": "POS-06",
+     "familyId": "POS-06-F001",
+     "level": "basic",
+     "stem": "The new employee benefits portal is {{gap}} from both desktop computers and smartphones.",
+     "choices": {
+      "A": "access",
+      "B": "accessibility",
+      "C": "accessible",
+      "D": "accessibly"
+     },
+     "key": "C"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0085",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0085",
+     "revision": 1,
+     "skillId": "POS-06",
+     "familyId": "POS-06-F002",
+     "level": "basic",
+     "stem": "Popular winter coats remain {{gap}} at our outlet branches despite rising fabric costs.",
+     "choices": {
+      "A": "afford",
+      "B": "affordable",
+      "C": "affordably",
+      "D": "affordability"
+     },
+     "key": "B"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0086",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0086",
+     "revision": 1,
+     "skillId": "POS-06",
+     "familyId": "POS-06-F002",
+     "level": "basic",
+     "stem": "Flexible scheduling options have become {{gap}} among software developers in recent years.",
+     "choices": {
+      "A": "popular",
+      "B": "popularity",
+      "C": "popularly",
+      "D": "popularize"
+     },
+     "key": "A"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0087",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0087",
+     "revision": 1,
+     "skillId": "POS-06",
+     "familyId": "POS-06-F002",
+     "level": "basic",
+     "stem": "Express overnight shipping charges seemed {{gap}} to several small-business clients.",
+     "choices": {
+      "A": "reason",
+      "B": "reasonably",
+      "C": "reasonableness",
+      "D": "reasonable"
+     },
+     "key": "D"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0088",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0088",
+     "revision": 1,
+     "skillId": "POS-06",
+     "familyId": "POS-06-F002",
+     "level": "standard",
+     "stem": "The proposed travel budget appears {{gap}} to cover accommodation for all twelve delegates.",
+     "choices": {
+      "A": "suffice",
+      "B": "sufficiently",
+      "C": "sufficient",
+      "D": "sufficiency"
+     },
+     "key": "C"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0089",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0089",
+     "revision": 1,
+     "skillId": "POS-06",
+     "familyId": "POS-06-F003",
+     "level": "standard",
+     "stem": "Following the server upgrade, our cloud storage connections are remarkably {{gap}}.",
+     "choices": {
+      "A": "stability",
+      "B": "stable",
+      "C": "stably",
+      "D": "stabilize"
+     },
+     "key": "B"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0090",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0090",
+     "revision": 1,
+     "skillId": "POS-06",
+     "familyId": "POS-06-F003",
+     "level": "standard",
+     "stem": "Demand for compact electric forklifts remained surprisingly {{gap}} throughout the third quarter.",
+     "choices": {
+      "A": "strong",
+      "B": "strongly",
+      "C": "strength",
+      "D": "strengthen"
+     },
+     "key": "A"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0092",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0092",
+     "revision": 1,
+     "skillId": "POS-06",
+     "familyId": "POS-06-F003",
+     "level": "standard",
+     "stem": "The newly introduced orientation workshops proved highly {{gap}} for incoming sales associates.",
+     "choices": {
+      "A": "benefit",
+      "B": "beneficial",
+      "C": "beneficially",
+      "D": "benefits"
+     },
+     "key": "B"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0093",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0093",
+     "revision": 1,
+     "skillId": "POS-06",
+     "familyId": "POS-06-F004",
+     "level": "standard",
+     "stem": "Applications for employee parking permits submitted without a supervisor's signature are not {{gap}}.",
+     "choices": {
+      "A": "accept",
+      "B": "acceptably",
+      "C": "acceptance",
+      "D": "acceptable"
+     },
+     "key": "D"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0094",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0094",
+     "revision": 1,
+     "skillId": "POS-06",
+     "familyId": "POS-06-F004",
+     "level": "advanced",
+     "stem": "Discounts that were issued during the summer promotion are no longer {{gap}} to annual renewals.",
+     "choices": {
+      "A": "applicable",
+      "B": "apply",
+      "C": "applicability",
+      "D": "applicably"
+     },
+     "key": "A"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0095",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0095",
+     "revision": 1,
+     "skillId": "POS-06",
+     "familyId": "POS-06-F004",
+     "level": "advanced",
+     "stem": "The procurement committee's criteria for selecting local suppliers were surprisingly {{gap}} despite tight deadlines.",
+     "choices": {
+      "A": "flex",
+      "B": "flexibly",
+      "C": "flexible",
+      "D": "flexibility"
+     },
+     "key": "C"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0096",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0096",
+     "revision": 1,
+     "skillId": "POS-07",
+     "familyId": "POS-07-F001",
+     "level": "basic",
+     "stem": "Bright overhead banners made the registration desk {{gap}} from across the main lobby.",
+     "choices": {
+      "A": "vision",
+      "B": "visible",
+      "C": "visibly",
+      "D": "visibility"
+     },
+     "key": "B"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0098",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0098",
+     "revision": 1,
+     "skillId": "POS-07",
+     "familyId": "POS-07-F001",
+     "level": "basic",
+     "stem": "Installing motion sensors made the warehouse hallways {{gap}} for night-shift workers.",
+     "choices": {
+      "A": "safely",
+      "B": "safety",
+      "C": "safeness",
+      "D": "safe"
+     },
+     "key": "D"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0099",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0099",
+     "revision": 1,
+     "skillId": "POS-07",
+     "familyId": "POS-07-F001",
+     "level": "standard",
+     "stem": "Our corporate travel portal makes booking multi-city flights with hotel transfers {{gap}} for executives.",
+     "choices": {
+      "A": "manage",
+      "B": "management",
+      "C": "manageable",
+      "D": "manageably"
+     },
+     "key": "C"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0100",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0100",
+     "revision": 1,
+     "skillId": "POS-07",
+     "familyId": "POS-07-F002",
+     "level": "standard",
+     "stem": "Technicians must keep the emergency backup generators {{gap}} during the facility renovation.",
+     "choices": {
+      "A": "act",
+      "B": "active",
+      "C": "actively",
+      "D": "activity"
+     },
+     "key": "B"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0102",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0102",
+     "revision": 1,
+     "skillId": "POS-07",
+     "familyId": "POS-07-F002",
+     "level": "standard",
+     "stem": "The sudden power outage left the downtown showroom {{gap}} for nearly forty minutes.",
+     "choices": {
+      "A": "darkly",
+      "B": "darkness",
+      "C": "darken",
+      "D": "dark"
+     },
+     "key": "D"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0103",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0103",
+     "revision": 1,
+     "skillId": "POS-07",
+     "familyId": "POS-07-F003",
+     "level": "standard",
+     "stem": "New operators found the revised assembly manual {{gap}} even without prior technical experience.",
+     "choices": {
+      "A": "understand",
+      "B": "understandable",
+      "C": "understandably",
+      "D": "understanding"
+     },
+     "key": "B"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0104",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0104",
+     "revision": 1,
+     "skillId": "POS-07",
+     "familyId": "POS-07-F003",
+     "level": "advanced",
+     "stem": "Several senior shareholders considered the proposed terms of the regional merger {{gap}} to long-term growth.",
+     "choices": {
+      "A": "favor",
+      "B": "favorably",
+      "C": "favorable",
+      "D": "favoring"
+     },
+     "key": "C"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0105",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0105",
+     "revision": 1,
+     "skillId": "POS-07",
+     "familyId": "POS-07-F003",
+     "level": "advanced",
+     "stem": "Regional supervisors found it {{gap}} to verify every mileage receipt before approving monthly reimbursements.",
+     "choices": {
+      "A": "practical",
+      "B": "practice",
+      "C": "practically",
+      "D": "practicality"
+     },
+     "key": "A"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0106",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0106",
+     "revision": 1,
+     "skillId": "POS-08",
+     "familyId": "POS-08-F001",
+     "level": "basic",
+     "stem": "All {{gap}} exhibitors must set up their display tables before eight o'clock on Saturday morning.",
+     "choices": {
+      "A": "participate",
+      "B": "participating",
+      "C": "participated",
+      "D": "participation"
+     },
+     "key": "B"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0107",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0107",
+     "revision": 2,
+     "skillId": "POS-08",
+     "familyId": "POS-08-F001",
+     "level": "basic",
+     "stem": "Please store all contracts {{gap}} by both parties in the fireproof cabinet.",
+     "choices": {
+      "A": "sign",
+      "B": "signing",
+      "C": "signed",
+      "D": "signature"
+     },
+     "key": "C"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0108",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0108",
+     "revision": 2,
+     "skillId": "POS-08",
+     "familyId": "POS-08-F001",
+     "level": "basic",
+     "stem": "Technicians replaced the conveyor belt {{gap}} in yesterday’s power surge.",
+     "choices": {
+      "A": "damage",
+      "B": "damaging",
+      "C": "damages",
+      "D": "damaged"
+     },
+     "key": "D"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0109",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0109",
+     "revision": 2,
+     "skillId": "POS-08",
+     "familyId": "POS-08-F001",
+     "level": "basic",
+     "stem": "Warehouse staff placed the boxes {{gap}} with a red sticker on a separate pallet.",
+     "choices": {
+      "A": "labeled",
+      "B": "label",
+      "C": "labeling",
+      "D": "labels"
+     },
+     "key": "A"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0110",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0110",
+     "revision": 1,
+     "skillId": "POS-08",
+     "familyId": "POS-08-F002",
+     "level": "standard",
+     "stem": "Products {{gap}} through unauthorized online sellers are not covered by our manufacturer warranty.",
+     "choices": {
+      "A": "purchase",
+      "B": "purchasing",
+      "C": "purchased",
+      "D": "purchases"
+     },
+     "key": "C"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0111",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0111",
+     "revision": 1,
+     "skillId": "POS-08",
+     "familyId": "POS-08-F002",
+     "level": "standard",
+     "stem": "Passengers {{gap}} at gate twelve must present both a boarding pass and a valid passport.",
+     "choices": {
+      "A": "board",
+      "B": "boarding",
+      "C": "boarded",
+      "D": "boards"
+     },
+     "key": "B"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0112",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0112",
+     "revision": 2,
+     "skillId": "POS-08",
+     "familyId": "POS-08-F002",
+     "level": "standard",
+     "stem": "Any invoices {{gap}} by the regional manager before Thursday will be included in this week’s payment run.",
+     "choices": {
+      "A": "approve",
+      "B": "approving",
+      "C": "approval",
+      "D": "approved"
+     },
+     "key": "D"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0113",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0113",
+     "revision": 1,
+     "skillId": "POS-08",
+     "familyId": "POS-08-F002",
+     "level": "standard",
+     "stem": "The architectural firm {{gap}} the new research wing has won three national sustainability awards.",
+     "choices": {
+      "A": "designing",
+      "B": "design",
+      "C": "designed",
+      "D": "designs"
+     },
+     "key": "A"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0114",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0114",
+     "revision": 1,
+     "skillId": "POS-08",
+     "familyId": "POS-08-F003",
+     "level": "standard",
+     "stem": "First-time managers felt {{gap}} by the practical negotiation strategies shared during the seminar.",
+     "choices": {
+      "A": "encourage",
+      "B": "encouraging",
+      "C": "encouraged",
+      "D": "encouragement"
+     },
+     "key": "C"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0115",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0115",
+     "revision": 1,
+     "skillId": "POS-08",
+     "familyId": "POS-08-F003",
+     "level": "standard",
+     "stem": "Shareholders welcomed the {{gap}} revenue figures reported in this morning's financial briefing.",
+     "choices": {
+      "A": "please",
+      "B": "pleasing",
+      "C": "pleased",
+      "D": "pleasure"
+     },
+     "key": "B"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0116",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0116",
+     "revision": 1,
+     "skillId": "POS-08",
+     "familyId": "POS-08-F003",
+     "level": "standard",
+     "stem": "Local shoppers seemed {{gap}} with the wide selection of organic produce at the new market.",
+     "choices": {
+      "A": "satisfy",
+      "B": "satisfying",
+      "C": "satisfaction",
+      "D": "satisfied"
+     },
+     "key": "D"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0117",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0117",
+     "revision": 1,
+     "skillId": "POS-08",
+     "familyId": "POS-08-F003",
+     "level": "advanced",
+     "stem": "The live software demonstration left prospective enterprise clients visibly {{gap}} with its speed.",
+     "choices": {
+      "A": "impressed",
+      "B": "impress",
+      "C": "impressing",
+      "D": "impression"
+     },
+     "key": "A"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0118",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0118",
+     "revision": 1,
+     "skillId": "POS-08",
+     "familyId": "POS-08-F004",
+     "level": "advanced",
+     "stem": "{{gap}} from the street, the newly renovated brick warehouse resembles a modern art gallery.",
+     "choices": {
+      "A": "View",
+      "B": "Viewing",
+      "C": "Viewed",
+      "D": "Views"
+     },
+     "key": "C"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0119",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0119",
+     "revision": 1,
+     "skillId": "POS-08",
+     "familyId": "POS-08-F004",
+     "level": "advanced",
+     "stem": "{{gap}} strong demand in southern regions, the logistics firm decided to open a third hub.",
+     "choices": {
+      "A": "Anticipate",
+      "B": "Anticipating",
+      "C": "Anticipated",
+      "D": "Anticipation"
+     },
+     "key": "B"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0121",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0121",
+     "revision": 1,
+     "skillId": "POS-09",
+     "familyId": "POS-09-F001",
+     "level": "basic",
+     "stem": "All laboratory staff must wear insulated gloves for {{gap}} when handling hot glassware.",
+     "choices": {
+      "A": "protect",
+      "B": "protective",
+      "C": "protection",
+      "D": "protectively"
+     },
+     "key": "C"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0122",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0122",
+     "revision": 1,
+     "skillId": "POS-09",
+     "familyId": "POS-09-F001",
+     "level": "basic",
+     "stem": "Hotel reservations are finalized only upon {{gap}} of a valid credit card number.",
+     "choices": {
+      "A": "verify",
+      "B": "verification",
+      "C": "verified",
+      "D": "verifies"
+     },
+     "key": "B"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0123",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0123",
+     "revision": 1,
+     "skillId": "POS-09",
+     "familyId": "POS-09-F001",
+     "level": "basic",
+     "stem": "Customers may cancel custom furniture orders without {{gap}} within twenty-four hours of placement.",
+     "choices": {
+      "A": "penalize",
+      "B": "penalized",
+      "C": "penalizes",
+      "D": "penalty"
+     },
+     "key": "D"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0124",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0124",
+     "revision": 1,
+     "skillId": "POS-09",
+     "familyId": "POS-09-F001",
+     "level": "basic",
+     "stem": "New technicians gain hands-on experience through {{gap}} by senior plant engineers.",
+     "choices": {
+      "A": "supervision",
+      "B": "supervise",
+      "C": "supervised",
+      "D": "supervisory"
+     },
+     "key": "A"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0125",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0125",
+     "revision": 1,
+     "skillId": "POS-09",
+     "familyId": "POS-09-F002",
+     "level": "basic",
+     "stem": "Local merchants may apply for emergency {{gap}} following last month's severe storm.",
+     "choices": {
+      "A": "compensate",
+      "B": "compensatory",
+      "C": "compensation",
+      "D": "compensated"
+     },
+     "key": "C"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0126",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0126",
+     "revision": 1,
+     "skillId": "POS-09",
+     "familyId": "POS-09-F002",
+     "level": "basic",
+     "stem": "Visitors must stay inside the marked walkways for personal {{gap}} during the plant tour.",
+     "choices": {
+      "A": "safe",
+      "B": "safety",
+      "C": "safely",
+      "D": "safer"
+     },
+     "key": "B"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0127",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0127",
+     "revision": 1,
+     "skillId": "POS-09",
+     "familyId": "POS-09-F002",
+     "level": "standard",
+     "stem": "The media relations director spoke with clear {{gap}} about the company's upcoming restructuring.",
+     "choices": {
+      "A": "confident",
+      "B": "confidently",
+      "C": "confide",
+      "D": "confidence"
+     },
+     "key": "D"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0128",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0128",
+     "revision": 2,
+     "skillId": "POS-09",
+     "familyId": "POS-09-F003",
+     "level": "standard",
+     "stem": "The IT department scheduled the migration for Sunday night to minimize the risk of {{gap}} to daytime operations.",
+     "choices": {
+      "A": "disruption",
+      "B": "disrupt",
+      "C": "disruptive",
+      "D": "disrupted"
+     },
+     "key": "A"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0129",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0129",
+     "revision": 1,
+     "skillId": "POS-09",
+     "familyId": "POS-09-F003",
+     "level": "standard",
+     "stem": "Export shipments are subject to {{gap}} by customs officials at the port of entry.",
+     "choices": {
+      "A": "examine",
+      "B": "examined",
+      "C": "examination",
+      "D": "examines"
+     },
+     "key": "C"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0130",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0130",
+     "revision": 1,
+     "skillId": "POS-09",
+     "familyId": "POS-09-F003",
+     "level": "advanced",
+     "stem": "The legal department must review all licensing terms prior to {{gap}} of the five-year distribution deal.",
+     "choices": {
+      "A": "renew",
+      "B": "renewal",
+      "C": "renewed",
+      "D": "renews"
+     },
+     "key": "B"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0131",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0131",
+     "revision": 1,
+     "skillId": "POS-10",
+     "familyId": "POS-10-F001",
+     "level": "standard",
+     "stem": "The sales director announced an ambitious {{gap}} target for the third quarter.",
+     "choices": {
+      "A": "grow",
+      "B": "growing",
+      "C": "grown",
+      "D": "growth"
+     },
+     "key": "D"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0132",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0132",
+     "revision": 2,
+     "skillId": "POS-10",
+     "familyId": "POS-10-F001",
+     "level": "standard",
+     "stem": "The service desk keeps a record of each {{gap}} complaint, including the buyer’s name and order number.",
+     "choices": {
+      "A": "customer",
+      "B": "customize",
+      "C": "customizes",
+      "D": "customarily"
+     },
+     "key": "A"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0133",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0133",
+     "revision": 1,
+     "skillId": "POS-10",
+     "familyId": "POS-10-F001",
+     "level": "standard",
+     "stem": "The logistics team implemented a barcode tracking system to improve {{gap}} accuracy.",
+     "choices": {
+      "A": "invent",
+      "B": "inventive",
+      "C": "inventory",
+      "D": "invented"
+     },
+     "key": "C"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0134",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0134",
+     "revision": 1,
+     "skillId": "POS-10",
+     "familyId": "POS-10-F001",
+     "level": "standard",
+     "stem": "Employees traveling overseas must submit a detailed {{gap}} report within one week of returning.",
+     "choices": {
+      "A": "expend",
+      "B": "expense",
+      "C": "expensive",
+      "D": "expensively"
+     },
+     "key": "B"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0135",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0135",
+     "revision": 2,
+     "skillId": "POS-10",
+     "familyId": "POS-10-F002",
+     "level": "standard",
+     "stem": "A temporary {{gap}} badge lets visiting engineers unlock the laboratory door until noon.",
+     "choices": {
+      "A": "access",
+      "B": "accessible",
+      "C": "accessibly",
+      "D": "accessed"
+     },
+     "key": "A"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0136",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0136",
+     "revision": 1,
+     "skillId": "POS-10",
+     "familyId": "POS-10-F002",
+     "level": "standard",
+     "stem": "Attendees can pick up their printed programs at the main {{gap}} counter starting at eight.",
+     "choices": {
+      "A": "register",
+      "B": "registration",
+      "C": "registered",
+      "D": "registering"
+     },
+     "key": "B"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0137",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0137",
+     "revision": 1,
+     "skillId": "POS-10",
+     "familyId": "POS-10-F002",
+     "level": "advanced",
+     "stem": "Every newly manufactured medical device undergoes strict {{gap}} testing before hospital distribution.",
+     "choices": {
+      "A": "perform",
+      "B": "performative",
+      "C": "performance",
+      "D": "performed"
+     },
+     "key": "C"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0138",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0138",
+     "revision": 1,
+     "skillId": "POS-10",
+     "familyId": "POS-10-F003",
+     "level": "advanced",
+     "stem": "Travelers needing updated gate numbers should visit the {{gap}} booth beside terminal two.",
+     "choices": {
+      "A": "inform",
+      "B": "informative",
+      "C": "informed",
+      "D": "information"
+     },
+     "key": "D"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0139",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0139",
+     "revision": 1,
+     "skillId": "POS-10",
+     "familyId": "POS-10-F003",
+     "level": "advanced",
+     "stem": "Human resources revised the company's {{gap}} policy to clarify remote check-in rules.",
+     "choices": {
+      "A": "attendance",
+      "B": "attend",
+      "C": "attentive",
+      "D": "attended"
+     },
+     "key": "A"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0140",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0140",
+     "revision": 2,
+     "skillId": "POS-10",
+     "familyId": "POS-10-F003",
+     "level": "advanced",
+     "stem": "The insurer offers extended hardware {{gap}} against accidental damage to rented tablets.",
+     "choices": {
+      "A": "covers",
+      "B": "covered",
+      "C": "coverage",
+      "D": "coverings"
+     },
+     "key": "C"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0141",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0141",
+     "revision": 1,
+     "skillId": "POS-11",
+     "familyId": "POS-11-F001",
+     "level": "standard",
+     "stem": "Delays in customs clearance made the delivery schedule for perishable goods {{gap}} unpredictable.",
+     "choices": {
+      "A": "frustrate",
+      "B": "frustratingly",
+      "C": "frustrating",
+      "D": "frustration"
+     },
+     "key": "B"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0142",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0142",
+     "revision": 1,
+     "skillId": "POS-11",
+     "familyId": "POS-11-F001",
+     "level": "standard",
+     "stem": "The organizing committee thanked all volunteers for their dedication and {{gap}} support throughout the summit.",
+     "choices": {
+      "A": "continue",
+      "B": "continually",
+      "C": "continuation",
+      "D": "continual"
+     },
+     "key": "D"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0143",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0143",
+     "revision": 1,
+     "skillId": "POS-11",
+     "familyId": "POS-11-F001",
+     "level": "advanced",
+     "stem": "All ventilation ducts {{gap}} installed in the basement laboratory must pass an airflow inspection.",
+     "choices": {
+      "A": "recently",
+      "B": "recent",
+      "C": "recency",
+      "D": "more recent"
+     },
+     "key": "A"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0144",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0144",
+     "revision": 1,
+     "skillId": "POS-11",
+     "familyId": "POS-11-F001",
+     "level": "advanced",
+     "stem": "The enterprise software suite that our engineering division adopted last spring proved {{gap}} for cross-team collaboration.",
+     "choices": {
+      "A": "essence",
+      "B": "essentially",
+      "C": "essential",
+      "D": "essentials"
+     },
+     "key": "C"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0145",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0145",
+     "revision": 2,
+     "skillId": "POS-11",
+     "familyId": "POS-11-F002",
+     "level": "advanced",
+     "stem": "Updated tariff guidelines {{gap}} to agricultural machinery exports will take effect on October first.",
+     "choices": {
+      "A": "apply",
+      "B": "applying",
+      "C": "applies",
+      "D": "application"
+     },
+     "key": "B"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0146",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0146",
+     "revision": 1,
+     "skillId": "POS-11",
+     "familyId": "POS-11-F002",
+     "level": "advanced",
+     "stem": "Rarely have regional store managers seen such {{gap}} demand for energy-efficient kitchen appliances.",
+     "choices": {
+      "A": "sustain",
+      "B": "sustainably",
+      "C": "sustainability",
+      "D": "sustained"
+     },
+     "key": "D"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0147",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0147",
+     "revision": 2,
+     "skillId": "POS-11",
+     "familyId": "POS-11-F002",
+     "level": "advanced",
+     "stem": "Careful {{gap}} of departmental travel funds ensures that urgent client visits receive adequate support.",
+     "choices": {
+      "A": "allocation",
+      "B": "allocate",
+      "C": "allocated",
+      "D": "allocations"
+     },
+     "key": "A"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0148",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0148",
+     "revision": 1,
+     "skillId": "POS-11",
+     "familyId": "POS-11-F003",
+     "level": "advanced",
+     "stem": "The prototype cooling unit operated {{gap}} during the seventy-two-hour continuous stress test.",
+     "choices": {
+      "A": "quiet",
+      "B": "quietness",
+      "C": "quietly",
+      "D": "quieted"
+     },
+     "key": "C"
+    }
+   ]
+  },
+  {
+   "id": "g-P5-POS-0150",
+   "part": 5,
+   "documents": [],
+   "items": [
+    {
+     "id": "P5-POS-0150",
+     "revision": 2,
+     "skillId": "POS-11",
+     "familyId": "POS-11-F003",
+     "level": "advanced",
+     "stem": "Effective {{gap}} between engineering and marketing teams accelerated the launch of the compact projector.",
+     "choices": {
+      "A": "coordinate",
+      "B": "coordination",
+      "C": "coordinated",
+      "D": "coordinates"
+     },
+     "key": "B"
+    }
+   ]
+  }
+ ],
+ "feedback": [
+  {
+   "id": "P5-POS-0001",
+   "summary": "check の動作を「定期的に」と説明するので、副詞 regularly を使う。",
+   "steps": [
+    {
+     "focus": "Maintenance staff",
+     "why": "Maintenance staff が主語。空所を飛ばして後ろに述語があるかを見ると、もう一つ動詞を置けるかがわかる。"
+    },
+    {
+     "focus": "{{gap}} check",
+     "why": "check で述語が成立する。check の動作を「定期的に」と説明する語を選ぶ。"
+    }
+   ],
+   "wrong": {
+    "A": "regular は regular checks「定期点検」なら使える。ここで check を名詞にすると staff の述語がなくなり、後ろの the cooling valves もつながらない。",
+    "B": "regularity は名詞。「定期的に」と check を修飾する働きはなく、ここには名詞を受ける前置詞もない。",
+    "D": "regulate は動詞の原形。すでに check が述語を担い、もう一つの動詞を並べる接続詞もない。"
+   },
+   "transfer": "主語の後に動詞らしい語が続いたら、目的語や前置詞句まで読んで述語を確定し、動作を説明する位置なら副詞を試す。"
+  },
+  {
+   "id": "P5-POS-0002",
+   "summary": "share の動作を「手短に」と説明するので、副詞 briefly を使う。",
+   "steps": [
+    {
+     "focus": "Department heads",
+     "why": "Department heads が主語。空所を飛ばして後ろに述語があるかを見ると、もう一つ動詞を置けるかがわかる。"
+    },
+    {
+     "focus": "{{gap}} share",
+     "why": "share で述語が成立する。share の動作を「手短に」と説明する語を選ぶ。"
+    }
+   ],
+   "wrong": {
+    "A": "brief は「人に指示する・促す」意味の動詞にもなるが、直後の share は人を表す目的語ではない。形容詞でも動作を修飾できない。",
+    "C": "brevity は名詞。「手短に」と share を修飾する働きはなく、ここには名詞を受ける前置詞もない。",
+    "D": "briefed は「説明した」なら説明を受ける人を目的語に取る。briefed share と過去形と原形を並べても、情報を共有する仕方は表せない。"
+   },
+   "transfer": "主語の後に動詞らしい語が続いたら、目的語や前置詞句まで読んで述語を確定し、動作を説明する位置なら副詞を試す。"
+  },
+  {
+   "id": "P5-POS-0003",
+   "summary": "respond の動作を「迅速に」と説明するので、副詞 promptly を使う。",
+   "steps": [
+    {
+     "focus": "Our support agents",
+     "why": "Our support agents が主語。空所を飛ばして後ろに述語があるかを見ると、もう一つ動詞を置けるかがわかる。"
+    },
+    {
+     "focus": "{{gap}} respond",
+     "why": "respond で述語が成立する。respond の動作を「迅速に」と説明する語を選ぶ。"
+    }
+   ],
+   "wrong": {
+    "A": "prompt は「人に指示する・促す」意味の動詞にもなるが、直後の respond は人を表す目的語ではない。形容詞でも動作を修飾できない。",
+    "B": "promptness は名詞。「迅速に」と respond を修飾する働きはなく、ここには名詞を受ける前置詞もない。",
+    "C": "prompted は prompted someone to respond なら「人に返答を促した」。今回は人と to がなく、respond が主語の動作を直接表す。"
+   },
+   "transfer": "主語の後に動詞らしい語が続いたら、目的語や前置詞句まで読んで述語を確定し、動作を説明する位置なら副詞を試す。"
+  },
+  {
+   "id": "P5-POS-0004",
+   "summary": "questioned の動作を「徹底的に」と説明するので、副詞 thoroughly を使う。",
+   "steps": [
+    {
+     "focus": "The legal counsel",
+     "why": "reviewing 以下は「契約書を確認中の」と counsel を説明する部分。主語が長いので、まず文の中心の動詞を探す。"
+    },
+    {
+     "focus": "{{gap}} questioned",
+     "why": "questioned で述語が成立する。questioned の動作を「徹底的に」と説明する語を選ぶ。"
+    }
+   ],
+   "wrong": {
+    "B": "thorough は形容詞として名詞の性質を表せるが、この位置で questioned の動作を「徹底的に」とは説明できない。",
+    "C": "thoroughness は名詞。「徹底的に」と questioned を修飾する働きはなく、ここには名詞を受ける前置詞もない。",
+    "D": "more thorough は形容詞の比較級。「より〜な」と性質を比べる形で、questioned の仕方を比較するにも副詞の比較級が必要。"
+   },
+   "transfer": "主語の後に動詞らしい語が続いたら、目的語や前置詞句まで読んで述語を確定し、動作を説明する位置なら副詞を試す。"
+  },
+  {
+   "id": "P5-POS-0005",
+   "summary": "transport の動作を「安全に」と説明するので、副詞 safely を使う。",
+   "steps": [
+    {
+     "focus": "must",
+     "why": "must の後は動詞の形が決まる。空所の前後をつないで、動詞のまとまりがすでに完成するかを確かめる。"
+    },
+    {
+     "focus": "{{gap}} transport",
+     "why": "must transport で「運ばなければならない」。原形はすでにあり、荷物の運び方を「安全に」と示す副詞を挟む。"
+    }
+   ],
+   "wrong": {
+    "A": "safe は形容詞として名詞の性質を表せるが、この位置で transport の動作を「安全に」とは説明できない。",
+    "B": "safety は safety training のように名詞の種類を示せる。ここでは must の後の transport が動詞なので、運び方を説明できない。",
+    "D": "safer は形容詞の比較級。「より〜な」と性質を比べる形で、transport の仕方を比較するにも副詞の比較級が必要。"
+   },
+   "transfer": "助動詞や be、have を見たら、原形や分詞と組にして読む。動詞の形がそろっていれば、動作を修飾する副詞を検討する。"
+  },
+  {
+   "id": "P5-POS-0006",
+   "summary": "backed up の動作を「自動的に」と説明するので、副詞 automatically を使う。",
+   "steps": [
+    {
+     "focus": "is",
+     "why": "is の後は動詞の形が決まる。空所の前後をつないで、動詞のまとまりがすでに完成するかを確かめる。"
+    },
+    {
+     "focus": "{{gap}} backed up",
+     "why": "is backed up は「バックアップされる」という受け身。is だけを見て形容詞を選ぶと、後ろの分詞が取り残される。"
+    }
+   ],
+   "wrong": {
+    "A": "automatic は形容詞として名詞の性質を表せるが、この位置で backed up の動作を「自動的に」とは説明できない。",
+    "B": "automate は「自動化する」という原形。is automate では受け身にならず、後ろの backed up ともつながらない。",
+    "C": "automation は名詞。「自動的に」と backed up を修飾する働きはなく、ここには名詞を受ける前置詞もない。"
+   },
+   "transfer": "助動詞や be、have を見たら、原形や分詞と組にして読む。動詞の形がそろっていれば、動作を修飾する副詞を検討する。"
+  },
+  {
+   "id": "P5-POS-0007",
+   "summary": "examined の動作を「系統的に」と説明するので、副詞 systematically を使う。",
+   "steps": [
+    {
+     "focus": "have",
+     "why": "have の後は動詞の形が決まる。空所の前後をつないで、動詞のまとまりがすでに完成するかを確かめる。"
+    },
+    {
+     "focus": "{{gap}} examined",
+     "why": "have examined は現在完了。調べた対象は records で、空所は調べ方を「系統的に」と説明する。"
+    }
+   ],
+   "wrong": {
+    "B": "systematic は形容詞として名詞の性質を表せるが、この位置で examined の動作を「系統的に」とは説明できない。",
+    "C": "systematize は「体系化する」という原形。現在完了の have の後で examined の前に別の動詞の原形は挟めない。",
+    "D": "system は名詞。「系統的に」と examined を修飾する働きはなく、ここには名詞を受ける前置詞もない。"
+   },
+   "transfer": "助動詞や be、have を見たら、原形や分詞と組にして読む。動詞の形がそろっていれば、動作を修飾する副詞を検討する。"
+  },
+  {
+   "id": "P5-POS-0008",
+   "summary": "checks の動作を「絶えず」と説明するので、副詞 constantly を使う。",
+   "steps": [
+    {
+     "focus": "The monitoring system",
+     "why": "The monitoring system が主語。空所を飛ばして後ろに述語があるかを見ると、もう一つ動詞を置けるかがわかる。"
+    },
+    {
+     "focus": "{{gap}} checks",
+     "why": "checks で述語が成立する。checks の動作を「絶えず」と説明する語を選ぶ。"
+    }
+   ],
+   "wrong": {
+    "A": "constant は constant checks「絶え間ない点検」なら使えるが、ここで checks を名詞にすると system に対応する述語がなくなる。",
+    "B": "constancy は名詞。「絶えず」と checks を修飾する働きはなく、ここには名詞を受ける前置詞もない。",
+    "D": "constants は名詞の形。checks に「絶えず」という意味を加える副詞の位置に、ものや概念を指す名詞は置けない。"
+   },
+   "transfer": "主語の後に動詞らしい語が続いたら、目的語や前置詞句まで読んで述語を確定し、動作を説明する位置なら副詞を試す。"
+  },
+  {
+   "id": "P5-POS-0009",
+   "summary": "rose の動作を「着実に」と説明するので、副詞 steadily を使う。",
+   "steps": [
+    {
+     "focus": "Online orders",
+     "why": "Online orders を主語として、動詞の後に主語の状態を表す補語が要るかを見る。後続の前置詞句はいったん外して読める。"
+    },
+    {
+     "focus": "rose {{gap}}",
+     "why": "rose で述語が成立する。rose の動作を「着実に」と説明する語を選ぶ。"
+    }
+   ],
+   "wrong": {
+    "A": "steady は a steady rise「着実な上昇」なら使える。ここは rise の過去形 rose が動きを表すので、上がり方を副詞で示す。",
+    "C": "steadiness は名詞。「着実に」と rose を修飾する働きはなく、ここには名詞を受ける前置詞もない。",
+    "D": "steadied は過去形・過去分詞。rose と動詞を並べる構造も、受け身を作る be もなく、動作の仕方を表せない。"
+   },
+   "transfer": "動詞の後では主語の性質を述べる形容詞と、動き方を述べる副詞を区別する。変化の程度や動作の時刻なら副詞を試す。"
+  },
+  {
+   "id": "P5-POS-0010",
+   "summary": "departed の動作を「定刻に」と説明するので、副詞 punctually を使う。",
+   "steps": [
+    {
+     "focus": "The express commuter train",
+     "why": "The express commuter train を主語として、動詞の後に主語の状態を表す補語が要るかを見る。後続の前置詞句はいったん外して読める。"
+    },
+    {
+     "focus": "departed {{gap}}",
+     "why": "departed で述語が成立する。departed の動作を「定刻に」と説明する語を選ぶ。"
+    }
+   ],
+   "wrong": {
+    "A": "punctual は形容詞として名詞の性質を表せるが、この位置で departed の動作を「定刻に」とは説明できない。",
+    "B": "punctuality は名詞。「定刻に」と departed を修飾する働きはなく、ここには名詞を受ける前置詞もない。",
+    "D": "more punctual は形容詞の比較級。「より〜な」と性質を比べる形で、departed の仕方を比較するにも副詞の比較級が必要。"
+   },
+   "transfer": "動詞の後では主語の性質を述べる形容詞と、動き方を述べる副詞を区別する。変化の程度や動作の時刻なら副詞を試す。"
+  },
+  {
+   "id": "P5-POS-0011",
+   "summary": "sorted の動作を「効率よく」と説明するので、副詞 efficiently を使う。",
+   "steps": [
+    {
+     "focus": "incoming freight",
+     "why": "incoming freight が「何を」に当たる。空所が目的語の後なので、それ自体の状態と動作の仕方のどちらを伝えるかを比べる。"
+    },
+    {
+     "focus": "sorted incoming freight {{gap}}",
+     "why": "sorted で述語が成立する。sorted の動作を「効率よく」と説明する語を選ぶ。"
+    }
+   ],
+   "wrong": {
+    "A": "efficient は形容詞として名詞の性質を表せるが、この位置で sorted の動作を「効率よく」とは説明できない。",
+    "B": "efficiency は名詞。「効率よく」と sorted を修飾する働きはなく、ここには名詞を受ける前置詞もない。",
+    "C": "efficiencies は名詞の形。sorted に「効率よく」という意味を加える副詞の位置に、ものや概念を指す名詞は置けない。"
+   },
+   "transfer": "目的語の後では「何をどんな状態にしたか」と「どう行ったか」を比べる。結果の状態を表さず動作の仕方を述べるなら副詞を使う。"
+  },
+  {
+   "id": "P5-POS-0012",
+   "summary": "presented の動作を「わかりやすく」と説明するので、副詞 clearly を使う。",
+   "steps": [
+    {
+     "focus": "the quarterly sales figures",
+     "why": "the quarterly sales figures が「何を」に当たる。空所が目的語の後なので、それ自体の状態と動作の仕方のどちらを伝えるかを比べる。"
+    },
+    {
+     "focus": "presented the quarterly sales figures {{gap}}",
+     "why": "売上の数字を明瞭な状態に変えたのではなく、数字をどう発表したかを述べる。説明の仕方を表す副詞が合う。"
+    }
+   ],
+   "wrong": {
+    "A": "clear は make the figures clear なら数字が明瞭になった結果を表せる。presented はここでは発表する動作なので、伝え方は clearly で示す。",
+    "C": "clarity は名詞。「わかりやすく」と presented を修飾する働きはなく、ここには名詞を受ける前置詞もない。",
+    "D": "cleared は過去形・過去分詞。presented と動詞を並べる構造も、受け身を作る be もなく、動作の仕方を表せない。"
+   },
+   "transfer": "目的語の後では「何をどんな状態にしたか」と「どう行ったか」を比べる。結果の状態を表さず動作の仕方を述べるなら副詞を使う。"
+  },
+  {
+   "id": "P5-POS-0013",
+   "summary": "paid の動作を「電子的に」と説明するので、副詞 electronically を使う。",
+   "steps": [
+    {
+     "focus": "must be",
+     "why": "must be の後は動詞の形が決まる。空所の前後をつないで、動詞のまとまりがすでに完成するかを確かめる。"
+    },
+    {
+     "focus": "paid {{gap}}",
+     "why": "must be paid で述語が成立する。paid の動作を「電子的に」と説明する語を選ぶ。"
+    }
+   ],
+   "wrong": {
+    "B": "electronic は形容詞として名詞の性質を表せるが、この位置で paid の動作を「電子的に」とは説明できない。",
+    "C": "electronics は電子機器や電子工学を指す名詞。決済手段を「電子的に」と示す副詞にはならない。",
+    "D": "electron は物理の「電子」を指す単数名詞。支払い方法を表す語にはならず、単独で paid を修飾できない。"
+   },
+   "transfer": "助動詞や be、have を見たら、原形や分詞と組にして読む。動詞の形がそろっていれば、動作を修飾する副詞を検討する。"
+  },
+  {
+   "id": "P5-POS-0014",
+   "summary": "cleaned の動作を「適切に」と説明するので、副詞 properly を使う。",
+   "steps": [
+    {
+     "focus": "are",
+     "why": "are の後は動詞の形が決まる。空所の前後をつないで、動詞のまとまりがすでに完成するかを確かめる。"
+    },
+    {
+     "focus": "cleaned {{gap}}",
+     "why": "are cleaned で述語が成立する。cleaned の動作を「適切に」と説明する語を選ぶ。"
+    }
+   ],
+   "wrong": {
+    "A": "proper は形容詞として名詞の性質を表せるが、この位置で cleaned の動作を「適切に」とは説明できない。",
+    "B": "property は「財産・物件」を指す名詞。are cleaned はすでに受け身で、後ろに清掃対象の目的語を追加することはできない。",
+    "C": "properness は名詞。「適切に」と cleaned を修飾する働きはなく、ここには名詞を受ける前置詞もない。"
+   },
+   "transfer": "助動詞や be、have を見たら、原形や分詞と組にして読む。動詞の形がそろっていれば、動作を修飾する副詞を検討する。"
+  },
+  {
+   "id": "P5-POS-0015",
+   "summary": "tested の動作を「個別に」と説明するので、副詞 individually を使う。",
+   "steps": [
+    {
+     "focus": "is",
+     "why": "is の後は動詞の形が決まる。空所の前後をつないで、動詞のまとまりがすでに完成するかを確かめる。"
+    },
+    {
+     "focus": "tested {{gap}}",
+     "why": "is tested で述語が成立する。tested の動作を「個別に」と説明する語を選ぶ。"
+    }
+   ],
+   "wrong": {
+    "B": "individual は形容詞として名詞の性質を表せるが、この位置で tested の動作を「個別に」とは説明できない。",
+    "C": "individualize は動詞の原形。すでに is tested が述語を担い、もう一つの動詞を並べる接続詞もない。",
+    "D": "individuality は名詞。「個別に」と tested を修飾する働きはなく、ここには名詞を受ける前置詞もない。"
+   },
+   "transfer": "助動詞や be、have を見たら、原形や分詞と組にして読む。動詞の形がそろっていれば、動作を修飾する副詞を検討する。"
+  },
+  {
+   "id": "P5-POS-0016",
+   "summary": "encouraged を「積極的に」と説明する副詞 actively を選ぶ。",
+   "steps": [
+    {
+     "focus": "are",
+     "why": "are の後には形容詞も過去分詞も置ける。空所の後にすでに受け身を作る分詞があるかを見る。"
+    },
+    {
+     "focus": "encouraged",
+     "why": "are encouraged で受け身が完成する。新人の性質ではなく、参加を勧める側の働きかけ方を示す。"
+    }
+   ],
+   "wrong": {
+    "B": "active は形容詞。名詞の性質は表せても、ここで encouraged に「積極的に」という意味を加える修飾語にはならない。",
+    "C": "activity は名詞。encouraged に「積極的に」と説明を添える位置で、名詞を導く前置詞や名詞同士の関係がない。",
+    "D": "activate は「作動させる」という動詞の原形。are encouraged という受け身の途中に別の動詞の原形は入らない。"
+   },
+   "transfer": "空所を除いて主語・動詞・必要な目的語がそろうなら、時や方法を補う副詞を試す。長い名詞句は末尾までひとまとめにする。"
+  },
+  {
+   "id": "P5-POS-0017",
+   "summary": "委員会が候補者を絞った段階を文頭で示すので、時の副詞 Initially を選ぶ。",
+   "steps": [
+    {
+     "focus": "the hiring committee",
+     "why": "文頭のコンマに注目する。後ろだけで主語と述語がそろえば、空所は文全体に時や順序を添える候補になる。"
+    },
+    {
+     "focus": "shortlisted",
+     "why": "主語と動詞がそろった節がコンマの後に続く。候補者を絞ったのがどの段階かを文全体に添える。"
+    }
+   ],
+   "wrong": {
+    "A": "Initial は形容詞。名詞の性質は表せても、ここで shortlisted に「当初は」という意味を加える修飾語にはならない。",
+    "C": "Initiate は動詞の原形。the hiring committee を含む文にはすでに述語があり、新たな動作をつなぐ接続詞も不定詞の to もない。",
+    "D": "Initiation は名詞。shortlisted に「当初は」と説明を添える位置で、名詞を導く前置詞や名詞同士の関係がない。"
+   },
+   "transfer": "文頭の空所の直後にコンマがあれば、後続の節だけで文が成立するかを確認する。出来事の順序を添えるなら時の副詞を試す。"
+  },
+  {
+   "id": "P5-POS-0018",
+   "summary": "completed を「円滑に」と説明する副詞 smoothly を選ぶ。",
+   "steps": [
+    {
+     "focus": "the floor layout adjustment",
+     "why": "completed の目的語は adjustment まで。despite 以下は逆風を示すので、その中で作業がどう進んだかを考える。"
+    },
+    {
+     "focus": "completed",
+     "why": "調整自体の表面の状態ではなく、遅れがあっても作業がどう進んだかを示す。"
+    }
+   ],
+   "wrong": {
+    "A": "smooth は形容詞。名詞の性質は表せても、ここで completed に「円滑に」という意味を加える修飾語にはならない。",
+    "B": "smoothness は名詞。completed に「円滑に」と説明を添える位置で、名詞を導く前置詞や名詞同士の関係がない。",
+    "C": "smoothed は過去形・過去分詞。ここで completed に「円滑に」という意味を添えるには、過去の動作や結果を示す形は使えない。"
+   },
+   "transfer": "空所を除いて主語・動詞・必要な目的語がそろうなら、時や方法を補う副詞を試す。長い名詞句は末尾までひとまとめにする。"
+  },
+  {
+   "id": "P5-POS-0019",
+   "summary": "addressed を「相手に配慮して」と説明する副詞 diplomatically を選ぶ。",
+   "steps": [
+    {
+     "focus": "pricing concerns",
+     "why": "addressed の目的語は concerns まで。直後の before 以下は時を示すので、空所は対応の仕方を説明できる。"
+    },
+    {
+     "focus": "addressed",
+     "why": "懸念が外交的なのではなく、責任者が懸念にどう対応したかを述べる。"
+    }
+   ],
+   "wrong": {
+    "A": "diplomacy は「外交・交渉術」。方法を名詞で表すなら with diplomacy とし、concerns の後に直接は置かない。",
+    "B": "diplomatic は形容詞。名詞の性質は表せても、ここで addressed に「相手に配慮して」という意味を加える修飾語にはならない。",
+    "D": "diplomat は外交官を指す可算名詞。対応した人物はすでに director であり、目的語の後で人名詞を加えても対応の仕方にならない。"
+   },
+   "transfer": "空所を除いて主語・動詞・必要な目的語がそろうなら、時や方法を補う副詞を試す。長い名詞句は末尾までひとまとめにする。"
+  },
+  {
+   "id": "P5-POS-0020",
+   "summary": "reviewed を「批判的に」と説明する副詞 critically を選ぶ。",
+   "steps": [
+    {
+     "focus": "the proposal from the logistics division",
+     "why": "from 以下をいったん外し、審査したものと審査の仕方を区別する。時を示す last Tuesday まで読めば骨格が見える。"
+    },
+    {
+     "focus": "reviewed",
+     "why": "from 以下は提案の出所を示す。last Tuesday は時を表し、空所は審査の仕方を示す。"
+    }
+   ],
+   "wrong": {
+    "B": "critical は形容詞。名詞の性質は表せても、ここで reviewed に「批判的に」という意味を加える修飾語にはならない。",
+    "C": "criticism は名詞。reviewed に「批判的に」と説明を添える位置で、名詞を導く前置詞や名詞同士の関係がない。",
+    "D": "criticize は動詞の原形。the proposal from the logistics division を含む文にはすでに述語があり、新たな動作をつなぐ接続詞も不定詞の to もない。"
+   },
+   "transfer": "空所を除いて主語・動詞・必要な目的語がそろうなら、時や方法を補う副詞を試す。長い名詞句は末尾までひとまとめにする。"
+  },
+  {
+   "id": "P5-POS-0021",
+   "summary": "comfortable を「驚くほど」と説明する副詞 remarkably を選ぶ。",
+   "steps": [
+    {
+     "focus": "is {{gap}}",
+     "why": "is _ に続く語の役割を調べる。空所のすぐ後の comfortable がすでに性質を表していれば、何がその性質を持つかを確認する。"
+    },
+    {
+     "focus": "{{gap}} comfortable",
+     "why": "comfortable が性質を表す形容詞。空所は「驚くほど」とその程度や評価を添えるので、副詞で形容詞を修飾する。"
+    }
+   ],
+   "wrong": {
+    "A": "remarkable は形容詞。名詞の性質は表せても、ここで comfortable に「驚くほど」という意味を加える修飾語にはならない。",
+    "C": "remark は名詞。comfortable に「驚くほど」と説明を添える位置で、名詞を導く前置詞や名詞同士の関係がない。",
+    "D": "remarked は過去形・過去分詞。ここで comfortable に「驚くほど」という意味を添えるには、過去の動作や結果を示す形は使えない。"
+   },
+   "transfer": "形容詞の前では、二つの性質を並べるのか、一方が他方の程度を示すのかを比べる。「どれほど」に答えるなら副詞を選ぶ。"
+  },
+  {
+   "id": "P5-POS-0022",
+   "summary": "helpful を「極めて」と説明する副詞 extremely を選ぶ。",
+   "steps": [
+    {
+     "focus": "guide is",
+     "why": "guide is に続く語の役割を調べる。空所のすぐ後の helpful がすでに性質を表していれば、何がその性質を持つかを確認する。"
+    },
+    {
+     "focus": "{{gap}} helpful",
+     "why": "helpful が性質を表す形容詞。空所は「極めて」とその程度や評価を添えるので、副詞で形容詞を修飾する。"
+    }
+   ],
+   "wrong": {
+    "A": "extreme は形容詞。名詞の性質は表せても、ここで helpful に「極めて」という意味を加える修飾語にはならない。",
+    "B": "extremity は名詞。helpful に「極めて」と説明を添える位置で、名詞を導く前置詞や名詞同士の関係がない。",
+    "C": "extremes は名詞。helpful に「極めて」と説明を添える位置で、名詞を導く前置詞や名詞同士の関係がない。"
+   },
+   "transfer": "形容詞の前では、二つの性質を並べるのか、一方が他方の程度を示すのかを比べる。「どれほど」に答えるなら副詞を選ぶ。"
+  },
+  {
+   "id": "P5-POS-0023",
+   "summary": "reliable を「意外なほど」と説明する副詞 surprisingly を選ぶ。",
+   "steps": [
+    {
+     "focus": "are {{gap}}",
+     "why": "are _ に続く語の役割を調べる。空所のすぐ後の reliable がすでに性質を表していれば、何がその性質を持つかを確認する。"
+    },
+    {
+     "focus": "{{gap}} reliable",
+     "why": "reliable が性質を表す形容詞。空所は「意外なほど」とその程度や評価を添えるので、副詞で形容詞を修飾する。"
+    }
+   ],
+   "wrong": {
+    "A": "surprise は名詞。reliable に「意外なほど」と説明を添える位置で、名詞を導く前置詞や名詞同士の関係がない。",
+    "B": "surprising は形容詞。名詞の性質は表せても、ここで reliable に「意外なほど」という意味を加える修飾語にはならない。",
+    "D": "surprised は驚きを感じた側の状態を表す。バスが驚いているという読みになり、信頼性が予想を上回るという評価を示せない。"
+   },
+   "transfer": "形容詞の前では、二つの性質を並べるのか、一方が他方の程度を示すのかを比べる。「どれほど」に答えるなら副詞を選ぶ。"
+  },
+  {
+   "id": "P5-POS-0024",
+   "summary": "spacious を「目に見えて」と説明する副詞 noticeably を選ぶ。",
+   "steps": [
+    {
+     "focus": "store is",
+     "why": "store is に続く語の役割を調べる。空所のすぐ後の spacious がすでに性質を表していれば、何がその性質を持つかを確認する。"
+    },
+    {
+     "focus": "{{gap}} spacious",
+     "why": "spacious が性質を表す形容詞。空所は「目に見えて」とその程度や評価を添えるので、副詞で形容詞を修飾する。"
+    }
+   ],
+   "wrong": {
+    "B": "noticeable は形容詞。名詞の性質は表せても、ここで spacious に「目に見えて」という意味を加える修飾語にはならない。",
+    "C": "notice は名詞。spacious に「目に見えて」と説明を添える位置で、名詞を導く前置詞や名詞同士の関係がない。",
+    "D": "noticed は過去形・過去分詞。ここで spacious に「目に見えて」という意味を添えるには、過去の動作や結果を示す形は使えない。"
+   },
+   "transfer": "形容詞の前では、二つの性質を並べるのか、一方が他方の程度を示すのかを比べる。「どれほど」に答えるなら副詞を選ぶ。"
+  },
+  {
+   "id": "P5-POS-0025",
+   "summary": "effective を「非常に」と説明する副詞 highly を選ぶ。",
+   "steps": [
+    {
+     "focus": "designed a",
+     "why": "冠詞の直後だけで品詞を決めず、後ろの名詞まで読む。_ effective が名詞を説明しているので、その強さを表す語を探す。"
+    },
+    {
+     "focus": "{{gap}} effective",
+     "why": "effective が性質を表す形容詞。空所は「非常に」とその程度や評価を添えるので、副詞で形容詞を修飾する。"
+    }
+   ],
+   "wrong": {
+    "A": "high は high quality のように名詞の性質を示せるが、effective は形容詞。飛ぶ高さを表す副詞 high でも効果の程度は示せない。",
+    "B": "height は名詞。effective に「非常に」と説明を添える位置で、名詞を導く前置詞や名詞同士の関係がない。",
+    "C": "heighten は動詞の原形。designed a を含む文にはすでに述語があり、新たな動作をつなぐ接続詞も不定詞の to もない。"
+   },
+   "transfer": "形容詞の前では、二つの性質を並べるのか、一方が他方の程度を示すのかを比べる。「どれほど」に答えるなら副詞を選ぶ。"
+  },
+  {
+   "id": "P5-POS-0026",
+   "summary": "engaging を「並外れて」と説明する副詞 exceptionally を選ぶ。",
+   "steps": [
+    {
+     "focus": "delivered an",
+     "why": "冠詞の直後だけで品詞を決めず、後ろの名詞まで読む。_ engaging が名詞を説明しているので、その強さを表す語を探す。"
+    },
+    {
+     "focus": "{{gap}} engaging",
+     "why": "engaging が性質を表す形容詞。空所は「並外れて」とその程度や評価を添えるので、副詞で形容詞を修飾する。"
+    }
+   ],
+   "wrong": {
+    "A": "exceptions は「例外」の複数形。an の直後で単数名詞としても使えず、engaging の度合いを強められない。",
+    "C": "exception は「例外」。an exception だけなら名詞句になるが、その後の engaging presentation との関係を作れない。",
+    "D": "excepted は過去形・過去分詞。ここで engaging に「並外れて」という意味を添えるには、過去の動作や結果を示す形は使えない。"
+   },
+   "transfer": "形容詞の前では、二つの性質を並べるのか、一方が他方の程度を示すのかを比べる。「どれほど」に答えるなら副詞を選ぶ。"
+  },
+  {
+   "id": "P5-POS-0027",
+   "summary": "strong を「一貫して」と説明する副詞 consistently を選ぶ。",
+   "steps": [
+    {
+     "focus": "skills were",
+     "why": "skills were に続く語の役割を調べる。空所のすぐ後の strong がすでに性質を表していれば、何がその性質を持つかを確認する。"
+    },
+    {
+     "focus": "{{gap}} strong",
+     "why": "strong が性質を表す形容詞。空所は「一貫して」とその程度や評価を添えるので、副詞で形容詞を修飾する。"
+    }
+   ],
+   "wrong": {
+    "A": "consistent は形容詞。名詞の性質は表せても、ここで strong に「一貫して」という意味を加える修飾語にはならない。",
+    "B": "consistency は名詞。strong に「一貫して」と説明を添える位置で、名詞を導く前置詞や名詞同士の関係がない。",
+    "D": "consist は consist of で構成を表す動詞。were と strong の間に置いて三回の評価の一貫性を表すことはできない。"
+   },
+   "transfer": "形容詞の前では、二つの性質を並べるのか、一方が他方の程度を示すのかを比べる。「どれほど」に答えるなら副詞を選ぶ。"
+  },
+  {
+   "id": "P5-POS-0028",
+   "summary": "secure を「完全に」と説明する副詞 completely を選ぶ。",
+   "steps": [
+    {
+     "focus": "was not",
+     "why": "was not に続く語の役割を調べる。空所のすぐ後の secure がすでに性質を表していれば、何がその性質を持つかを確認する。"
+    },
+    {
+     "focus": "{{gap}} secure",
+     "why": "secure が送金の安全性を表す。not は「完全に安全とはいえない」と程度を否定するので、間に程度の副詞を入れる。"
+    }
+   ],
+   "wrong": {
+    "B": "complete は形容詞で「完全な」。secure も形容詞なので、二つを直接並べても安全性の程度を表せない。",
+    "C": "completion は名詞。secure に「完全に」と説明を添える位置で、名詞を導く前置詞や名詞同士の関係がない。",
+    "D": "completed は過去形・過去分詞。ここで secure に「完全に」という意味を添えるには、過去の動作や結果を示す形は使えない。"
+   },
+   "transfer": "形容詞の前では、二つの性質を並べるのか、一方が他方の程度を示すのかを比べる。「どれほど」に答えるなら副詞を選ぶ。"
+  },
+  {
+   "id": "P5-POS-0029",
+   "summary": "calm を「感心するほど」と説明する副詞 impressively を選ぶ。",
+   "steps": [
+    {
+     "focus": "staff remained",
+     "why": "remained は「ある状態のままだった」。スタッフがどんな状態を保ったのかを表す補語を先に見つける。"
+    },
+    {
+     "focus": "{{gap}} calm",
+     "why": "calm が性質を表す形容詞。空所は「感心するほど」とその程度や評価を添えるので、副詞で形容詞を修飾する。"
+    }
+   ],
+   "wrong": {
+    "A": "impress は人に感銘を与える動詞。remained の後に原形は続かず、calm の程度も示せない。",
+    "B": "impressive は形容詞。名詞の性質は表せても、ここで calm に「感心するほど」という意味を加える修飾語にはならない。",
+    "C": "impression は名詞。calm に「感心するほど」と説明を添える位置で、名詞を導く前置詞や名詞同士の関係がない。"
+   },
+   "transfer": "形容詞の前では、二つの性質を並べるのか、一方が他方の程度を示すのかを比べる。「どれほど」に答えるなら副詞を選ぶ。"
+  },
+  {
+   "id": "P5-POS-0031",
+   "summary": "simple を「予想外に」と説明する副詞 unexpectedly を選ぶ。",
+   "steps": [
+    {
+     "focus": "makes daily expense tracking",
+     "why": "makes の後で「何を」に当たるのは tracking まで。次に、その作業がどんな状態になるかを表す補語を探す。"
+    },
+    {
+     "focus": "{{gap}} simple",
+     "why": "simple が性質を表す形容詞。空所は「予想外に」とその程度や評価を添えるので、副詞で形容詞を修飾する。"
+    }
+   ],
+   "wrong": {
+    "A": "unexpected は形容詞。名詞の性質は表せても、ここで simple に「予想外に」という意味を加える修飾語にはならない。",
+    "B": "expect は「予想する」という原形。makes の後で原形を使うなら目的語がその動作を行うが、記録作業自体が予想するわけではない。",
+    "D": "expectation は名詞。simple に「予想外に」と説明を添える位置で、名詞を導く前置詞や名詞同士の関係がない。"
+   },
+   "transfer": "形容詞の前では、二つの性質を並べるのか、一方が他方の程度を示すのかを比べる。「どれほど」に答えるなら副詞を選ぶ。"
+  },
+  {
+   "id": "P5-POS-0032",
+   "summary": "more expensive を「かなり」と修飾するので副詞 considerably が合う。",
+   "steps": [
+    {
+     "focus": "are",
+     "why": "more expensive だけで「より高額だ」という比較ができる。空所は比較の差を示すのか、新たな性質を足すのかを考える。"
+    },
+    {
+     "focus": "{{gap}} more expensive",
+     "why": "more expensive に「かなり」と程度を加える。性質や動作をもう一つ並べる位置ではないので、副詞を使う。"
+    }
+   ],
+   "wrong": {
+    "A": "considerable は形容詞。名詞の性質を示す形なので、more expensive に「かなり」と程度を添える位置には合わない。",
+    "B": "consider は動詞の原形。ここには新しい述語や不定詞を作る手がかりがなく、more expensive に「かなり」と程度を添えることもできない。",
+    "C": "consideration は名詞。名詞同士で種類を示すことはあるが、ここで求めるのは more expensive に「かなり」と程度を添える働きで、意味が合わない。"
+   },
+   "transfer": "形容詞・分詞・副詞や時を表す句の直前では、どの程度かを補う読みを試す。意味が通ればその表現を修飾できる副詞を選ぶ。"
+  },
+  {
+   "id": "P5-POS-0033",
+   "summary": "automated を「部分的に」と修飾するので副詞 partially が合う。",
+   "steps": [
+    {
+     "focus": "only",
+     "why": "後半に手作業が残るとある。自動化の有無と、自動化がどこまで進んだかを区別する。"
+    },
+    {
+     "focus": "{{gap}} automated",
+     "why": "automated に「部分的に」と程度を加える。性質や動作をもう一つ並べる位置ではないので、副詞を使う。"
+    }
+   ],
+   "wrong": {
+    "B": "partial は形容詞。名詞の性質を示す形なので、automated に「部分的に」と程度を添える位置には合わない。",
+    "C": "partiality は「偏愛・ひいき」を表す名詞で、自動化された範囲を示す語ではない。",
+    "D": "parted は過去形・過去分詞。動作やその結果を表す形で、automated に「部分的に」と程度を添える修飾語にはならない。"
+   },
+   "transfer": "形容詞・分詞・副詞や時を表す句の直前では、どの程度かを補う読みを試す。意味が通ればその表現を修飾できる副詞を選ぶ。"
+  },
+  {
+   "id": "P5-POS-0034",
+   "summary": "damaged を「わずかに」と修飾するので副詞 slightly が合う。",
+   "steps": [
+    {
+     "focus": "appeared",
+     "why": "appeared の後では見た目を表す補語を探す。damaged がすでに損傷した状態を示すので、その程度を補える。"
+    },
+    {
+     "focus": "{{gap}} damaged",
+     "why": "damaged に「わずかに」と程度を加える。性質や動作をもう一つ並べる位置ではないので、副詞を使う。"
+    }
+   ],
+   "wrong": {
+    "A": "slight は形容詞。名詞の性質を示す形なので、damaged に「わずかに」と程度を添える位置には合わない。",
+    "B": "slightness は名詞。名詞同士で種類を示すことはあるが、ここで求めるのは damaged に「わずかに」と程度を添える働きで、意味が合わない。",
+    "D": "slighted は過去形・過去分詞。動作やその結果を表す形で、damaged に「わずかに」と程度を添える修飾語にはならない。"
+   },
+   "transfer": "形容詞・分詞・副詞や時を表す句の直前では、どの程度かを補う読みを試す。意味が通ればその表現を修飾できる副詞を選ぶ。"
+  },
+  {
+   "id": "P5-POS-0035",
+   "summary": "sealed を「しっかりと」と修飾するので副詞 securely が合う。",
+   "steps": [
+    {
+     "focus": "must be",
+     "why": "must be の後には形容詞も過去分詞も続けられる。ふたに対して行う動作を示す sealed まで読む。"
+    },
+    {
+     "focus": "{{gap}} sealed",
+     "why": "be sealed で「密封される」。どれほど確実に閉じるかを表すため、分詞を副詞で修飾する。"
+    }
+   ],
+   "wrong": {
+    "A": "secure は形容詞。名詞の性質を示す形なので、sealed に「しっかりと」と程度を添える位置には合わない。",
+    "B": "security は名詞。名詞同士で種類を示すことはあるが、ここで求めるのは sealed に「しっかりと」と程度を添える働きで、意味が合わない。",
+    "C": "secured は「固定された」という過去分詞。secured and sealed なら二つの処置を示せるが、ここには and がなく、密封の仕方を表せない。"
+   },
+   "transfer": "受け身の be と過去分詞を先に読む。その動作の方法を加えるなら副詞を試す。"
+  },
+  {
+   "id": "P5-POS-0036",
+   "summary": "quickly を「並外れて」と修飾するので副詞 unusually が合う。",
+   "steps": [
+    {
+     "focus": "deliver medical supplies",
+     "why": "deliver の方法は quickly がすでに表す。厳冬でも速いという文脈から、普通と比べた速さをどう示すか考える。"
+    },
+    {
+     "focus": "{{gap}} quickly",
+     "why": "quickly に「並外れて」と程度を加える。性質や動作をもう一つ並べる位置ではないので、副詞を使う。"
+    }
+   ],
+   "wrong": {
+    "B": "unusual は「普通でない」という形容詞。unusual speed なら使えるが、quickly は副詞なので直接は修飾できない。",
+    "C": "usual は「いつもの」という形容詞。quickly の程度を表せず、悪天候でも並外れて速いという意味にもならない。",
+    "D": "usualness は名詞。名詞同士で種類を示すことはあるが、ここで求めるのは quickly に「並外れて」と程度を添える働きで、意味が合わない。"
+   },
+   "transfer": "形容詞・分詞・副詞や時を表す句の直前では、どの程度かを補う読みを試す。意味が通ればその表現を修飾できる副詞を選ぶ。"
+  },
+  {
+   "id": "P5-POS-0037",
+   "summary": "quickly を「比較的」と修飾するので副詞 relatively が合う。",
+   "steps": [
+    {
+     "focus": "fixed the jammed printer",
+     "why": "修理対象は printer までで、速さは quickly が示す。空所が対象の性質を示すのか、速さを限定するのかを比べる。"
+    },
+    {
+     "focus": "{{gap}} quickly",
+     "why": "quickly に「比較的」と程度を加える。性質や動作をもう一つ並べる位置ではないので、副詞を使う。"
+    }
+   ],
+   "wrong": {
+    "A": "relative は形容詞。名詞の性質を示す形なので、quickly に「比較的」と程度を添える位置には合わない。",
+    "B": "relation は名詞。名詞同士で種類を示すことはあるが、ここで求めるのは quickly に「比較的」と程度を添える働きで、意味が合わない。",
+    "D": "relate は動詞の原形。ここには新しい述語や不定詞を作る手がかりがなく、quickly に「比較的」と程度を添えることもできない。"
+   },
+   "transfer": "形容詞・分詞・副詞や時を表す句の直前では、どの程度かを補う読みを試す。意味が通ればその表現を修飾できる副詞を選ぶ。"
+  },
+  {
+   "id": "P5-POS-0038",
+   "summary": "consistently を「かなり」と修飾するので副詞 fairly が合う。",
+   "steps": [
+    {
+     "focus": "performs",
+     "why": "performs の後で何を説明するかを見る。空所を抜いて読み、直後の表現がすでに文中でどんな役割を果たしているかを確かめる。"
+    },
+    {
+     "focus": "{{gap}} consistently",
+     "why": "consistently に「かなり」と程度を加える。性質や動作をもう一つ並べる位置ではないので、副詞を使う。"
+    }
+   ],
+   "wrong": {
+    "A": "fair は play fair などで「公平に」と動作を説明できるが、consistently の度合いを「かなり」と強めるには fairly が必要。",
+    "C": "fairness は名詞。名詞同士で種類を示すことはあるが、ここで求めるのは consistently に「かなり」と程度を添える働きで、意味が合わない。",
+    "D": "fairer は形容詞の比較級で「より公平な」などの意味。安定度を表す consistently の程度を示せない。"
+   },
+   "transfer": "形容詞・分詞・副詞や時を表す句の直前では、どの程度かを補う読みを試す。意味が通ればその表現を修飾できる副詞を選ぶ。"
+  },
+  {
+   "id": "P5-POS-0039",
+   "summary": "ahead of を「大幅に」と修飾するので副詞 well が合う。",
+   "steps": [
+    {
+     "focus": "finished the structural inspection",
+     "why": "ahead of the revised schedule で予定より早いとわかる。検査の出来と、予定からの時間差を区別する。"
+    },
+    {
+     "focus": "{{gap}} ahead of",
+     "why": "ahead of に「大幅に」と程度を加える。性質や動作をもう一つ並べる位置ではないので、副詞を使う。"
+    }
+   ],
+   "wrong": {
+    "B": "good は形容詞。名詞の性質を示す形なので、ahead of に「大幅に」と程度を添える位置には合わない。",
+    "C": "better は「よりよく」と作業の出来を比べる形。予定よりどれだけ早いかを示す ahead of の強調には使わない。",
+    "D": "best は「最もうまく」と出来を比べる形で、予定との時間差の大きさを表さない。"
+   },
+   "transfer": "時を示す語句の前に空所があれば、どれだけ早いか、どれほど後かを表す組み合わせを確認する。"
+  },
+  {
+   "id": "P5-POS-0040",
+   "summary": "返品期限から申請までの間隔が短いことを shortly after「〜の直後に」で表す。",
+   "steps": [
+    {
+     "focus": "refund request",
+     "why": "after 以下は返品期間が終了した時点を示す。申請の内容ではなく、その時点から申請までの間隔を読む。"
+    },
+    {
+     "focus": "{{gap}} after",
+     "why": "shortly after は「〜のすぐ後に」。after が前後関係を、shortly が間隔の短さを表す。"
+    }
+   ],
+   "wrong": {
+    "A": "short は stop short などでは副詞だが、時間の「直後」を表すときは shortly after とする。",
+    "C": "shortness は名詞。名詞同士で種類を示すことはあるが、ここで求めるのは after に「すぐ」と程度を添える働きで、意味が合わない。",
+    "D": "shorten は動詞の原形。ここには新しい述語や不定詞を作る手がかりがなく、after に「すぐ」と程度を添えることもできない。"
+   },
+   "transfer": "時を示す語句の前に空所があれば、どれだけ早いか、どれほど後かを表す組み合わせを確認する。"
+  },
+  {
+   "id": "P5-POS-0041",
+   "summary": "contractor の特徴を「専門の」と表す形容詞 professional を置く。",
+   "steps": [
+    {
+     "focus": "hired a",
+     "why": "hired a の後に続く名詞句の範囲を確認する。空所の後に中心となる名詞があれば、空所自体を名詞と決める必要はない。"
+    },
+    {
+     "focus": "contractor",
+     "why": "contractor が名詞句の中心。「専門の」とその特徴を直接示す形容詞を置けば、どんな contractor かが伝わる。"
+    }
+   ],
+   "wrong": {
+    "A": "profession は「職業」。職業そのものに関する分類では、改装を任せる業者の専門性を示せない。",
+    "B": "professionally は副詞。動詞や形容詞を修飾する形で、名詞 contractor の前に置いてその性質を直接説明することはできない。",
+    "C": "professionalism は「プロ意識」という抽象名詞。業者がその性質を備えることを表すには professional を使う。"
+   },
+   "transfer": "名詞の前では種類を表す名詞と性質を表す形容詞を比べる。動作の仕方ではなく「どんなものか」を表すなら形容詞を試す。"
+  },
+  {
+   "id": "P5-POS-0042",
+   "summary": "summary の特徴を「簡潔な」と表す形容詞 concise を置く。",
+   "steps": [
+    {
+     "focus": "praised the",
+     "why": "praised the の後に続く名詞句の範囲を確認する。空所の後に中心となる名詞があれば、空所自体を名詞と決める必要はない。"
+    },
+    {
+     "focus": "summary",
+     "why": "summary が名詞句の中心。「簡潔な」とその特徴を直接示す形容詞を置けば、どんな summary かが伝わる。"
+    }
+   ],
+   "wrong": {
+    "B": "concisely は副詞。動詞や形容詞を修飾する形で、名詞 summary の前に置いてその性質を直接説明することはできない。",
+    "C": "conciseness は「簡潔さ」という性質の名称。the conciseness of the summary なら使えるが、要約自体を簡潔だとは形容できない。",
+    "D": "concision も「簡潔さ」を指す名詞。要約が簡潔だと述べるには、summary に直接かかる形容詞が必要になる。"
+   },
+   "transfer": "名詞の前では種類を表す名詞と性質を表す形容詞を比べる。動作の仕方ではなく「どんなものか」を表すなら形容詞を試す。"
+  },
+  {
+   "id": "P5-POS-0043",
+   "summary": "annual leave「年次休暇」に requests が続き、年次休暇の申請を指す。",
+   "steps": [
+    {
+     "focus": "their {{gap}}",
+     "why": "their の後に続く名詞句の範囲を確認する。空所の後に中心となる名詞があれば、空所自体を名詞と決める必要はない。"
+    },
+    {
+     "focus": "leave requests",
+     "why": "annual leave は「年次休暇」。leave requests をまとめて読み、どの休暇の申請かを形容詞で指定する。"
+    }
+   ],
+   "wrong": {
+    "A": "annually は副詞。動詞や形容詞を修飾する形で、名詞 leave requests の前に置いてその性質を直接説明することはできない。",
+    "B": "annuals は一年生植物や年刊物を指す複数名詞。休暇の種類を「年次の」とは指定できない。",
+    "D": "annualize は動詞の原形。ここには新しい述語や不定詞を作る手がかりがなく、leave requests の特徴を「年次の」と直接表すこともできない。"
+   },
+   "transfer": "名詞の前では種類を表す名詞と性質を表す形容詞を比べる。動作の仕方ではなく「どんなものか」を表すなら形容詞を試す。"
+  },
+  {
+   "id": "P5-POS-0044",
+   "summary": "workshop の特徴を「実りある」と表す形容詞 productive を置く。",
+   "steps": [
+    {
+     "focus": "a highly",
+     "why": "highly は程度を強める副詞。直後に強められる語が必要で、その語は同時に workshop の特徴も示す。"
+    },
+    {
+     "focus": "workshop",
+     "why": "highly productive で「実りある」という特徴を強調し、まとまり全体で workshop を説明する。"
+    }
+   ],
+   "wrong": {
+    "A": "produce は動詞の原形。ここには新しい述語や不定詞を作る手がかりがなく、workshop の特徴を「実りある」と直接表すこともできない。",
+    "C": "productively は副詞。動詞や形容詞を修飾する形で、名詞 workshop の前に置いてその性質を直接説明することはできない。",
+    "D": "productivity は名詞。名詞同士で種類を示すことはあるが、ここで求めるのは workshop の特徴を「実りある」と直接表す働きで、意味が合わない。"
+   },
+   "transfer": "highly のような副詞と名詞に挟まれたら、副詞が強められる語を探す。その語が後ろの名詞の性質を示すなら形容詞を選ぶ。"
+  },
+  {
+   "id": "P5-POS-0045",
+   "summary": "suggestions の特徴を「価値のある」と表す形容詞 valuable を置く。",
+   "steps": [
+    {
+     "focus": "especially",
+     "why": "especially が「特に」と強める対象を探す。後ろの suggestions にどんな評価を与えるかが手がかりになる。"
+    },
+    {
+     "focus": "suggestions",
+     "why": "especially valuable で「価値のある」という特徴を強調し、まとまり全体で suggestions を説明する。"
+    }
+   ],
+   "wrong": {
+    "A": "value は名詞。名詞同士で種類を示すことはあるが、ここで求めるのは suggestions の特徴を「価値のある」と直接表す働きで、意味が合わない。",
+    "B": "valuably は副詞。動詞や形容詞を修飾する形で、名詞 suggestions の前に置いてその性質を直接説明することはできない。",
+    "C": "valuation は名詞。名詞同士で種類を示すことはあるが、ここで求めるのは suggestions の特徴を「価値のある」と直接表す働きで、意味が合わない。"
+   },
+   "transfer": "especially のような副詞と名詞に挟まれたら、副詞が強められる語を探す。その語が後ろの名詞の性質を示すなら形容詞を選ぶ。"
+  },
+  {
+   "id": "P5-POS-0046",
+   "summary": "instructions の特徴を「正確な」と表す形容詞 accurate を置く。",
+   "steps": [
+    {
+     "focus": "published",
+     "why": "published の後に続く名詞句の範囲を確認する。空所の後に中心となる名詞があれば、空所自体を名詞と決める必要はない。"
+    },
+    {
+     "focus": "instructions",
+     "why": "instructions が名詞句の中心。「正確な」とその特徴を直接示す形容詞を置けば、どんな instructions かが伝わる。"
+    }
+   ],
+   "wrong": {
+    "B": "accurately は副詞。動詞や形容詞を修飾する形で、名詞 instructions の前に置いてその性質を直接説明することはできない。",
+    "C": "accuracy は名詞。名詞同士で種類を示すことはあるが、ここで求めるのは instructions の特徴を「正確な」と直接表す働きで、意味が合わない。",
+    "D": "accuracies は複数名詞。複数のものを指す形では、instructions の特徴を「正確な」と直接表すという役割を果たせない。"
+   },
+   "transfer": "名詞の前では種類を表す名詞と性質を表す形容詞を比べる。動作の仕方ではなく「どんなものか」を表すなら形容詞を試す。"
+  },
+  {
+   "id": "P5-POS-0047",
+   "summary": "servers の特徴を「信頼できる」と表す形容詞 Reliable を置く。",
+   "steps": [
+    {
+     "focus": "will replace",
+     "why": "will replace が述語なので、その前全体が主語になる。文頭の空所を動詞と考える前に servers の役割を確かめる。"
+    },
+    {
+     "focus": "servers",
+     "why": "servers が主語の中心で、will replace が述語。交換用サーバーの性質を「信頼できる」と示す形容詞が合う。"
+    }
+   ],
+   "wrong": {
+    "A": "Rely は動詞の原形。ここには新しい述語や不定詞を作る手がかりがなく、servers の特徴を「信頼できる」と直接表すこともできない。",
+    "C": "Reliably は副詞。動詞や形容詞を修飾する形で、名詞 servers の前に置いてその性質を直接説明することはできない。",
+    "D": "Reliability は「信頼性」という名詞。信頼性を扱うサーバーという分類より、古い機器に代わるサーバーの性能を述べる読みが自然。"
+   },
+   "transfer": "名詞の前では種類を表す名詞と性質を表す形容詞を比べる。動作の仕方ではなく「どんなものか」を表すなら形容詞を試す。"
+  },
+  {
+   "id": "P5-POS-0048",
+   "summary": "guidance の特徴を「客観的な」と表す形容詞 objective を置く。",
+   "steps": [
+    {
+     "focus": "offers",
+     "why": "offers の後に続く名詞句の範囲を確認する。空所の後に中心となる名詞があれば、空所自体を名詞と決める必要はない。"
+    },
+    {
+     "focus": "guidance",
+     "why": "guidance が名詞句の中心。「客観的な」とその特徴を直接示す形容詞を置けば、どんな guidance かが伝わる。"
+    }
+   ],
+   "wrong": {
+    "A": "object は「物体・目的」を指す名詞にもなるが、年金の助言が偏りのないものだという性質は示せない。",
+    "B": "objectively は副詞。動詞や形容詞を修飾する形で、名詞 guidance の前に置いてその性質を直接説明することはできない。",
+    "C": "objectivity は名詞。名詞同士で種類を示すことはあるが、ここで求めるのは guidance の特徴を「客観的な」と直接表す働きで、意味が合わない。"
+   },
+   "transfer": "名詞の前では種類を表す名詞と性質を表す形容詞を比べる。動作の仕方ではなく「どんなものか」を表すなら形容詞を試す。"
+  },
+  {
+   "id": "P5-POS-0049",
+   "summary": "interview の特徴を「有益な」と表す形容詞 informative を置く。",
+   "steps": [
+    {
+     "focus": "a surprisingly",
+     "why": "surprisingly は「驚くほど」と程度を強める。interview のどんな性質を強めるのか考える。"
+    },
+    {
+     "focus": "interview",
+     "why": "surprisingly informative で「有益な」という特徴を強調し、まとまり全体で interview を説明する。"
+    }
+   ],
+   "wrong": {
+    "A": "inform は動詞の原形。ここには新しい述語や不定詞を作る手がかりがなく、interview の特徴を「有益な」と直接表すこともできない。",
+    "B": "informatively は副詞。動詞や形容詞を修飾する形で、名詞 interview の前に置いてその性質を直接説明することはできない。",
+    "D": "information は名詞。名詞同士で種類を示すことはあるが、ここで求めるのは interview の特徴を「有益な」と直接表す働きで、意味が合わない。"
+   },
+   "transfer": "surprisingly のような副詞と名詞に挟まれたら、副詞が強められる語を探す。その語が後ろの名詞の性質を示すなら形容詞を選ぶ。"
+  },
+  {
+   "id": "P5-POS-0050",
+   "summary": "exhibit の特徴を「魅力的な」と表す形容詞 attractive を置く。",
+   "steps": [
+    {
+     "focus": "an unusually",
+     "why": "unusually の強調先が必要になる。exhibit は an と組んで展示を指すので、その特徴を表す語を探す。"
+    },
+    {
+     "focus": "exhibit",
+     "why": "unusually attractive で「魅力的な」という特徴を強調し、まとまり全体で exhibit を説明する。"
+    }
+   ],
+   "wrong": {
+    "A": "attract は動詞の原形。ここには新しい述語や不定詞を作る手がかりがなく、exhibit の特徴を「魅力的な」と直接表すこともできない。",
+    "C": "attractively は副詞。動詞や形容詞を修飾する形で、名詞 exhibit の前に置いてその性質を直接説明することはできない。",
+    "D": "attraction は名詞。名詞同士で種類を示すことはあるが、ここで求めるのは exhibit の特徴を「魅力的な」と直接表す働きで、意味が合わない。"
+   },
+   "transfer": "unusually のような副詞と名詞に挟まれたら、副詞が強められる語を探す。その語が後ろの名詞の性質を示すなら形容詞を選ぶ。"
+  },
+  {
+   "id": "P5-POS-0051",
+   "summary": "fitness center の特徴を「近代的な」と表す形容詞 modern を置く。",
+   "steps": [
+    {
+     "focus": "remarkably",
+     "why": "fitness center は二語で一つの施設名。remarkably が施設のどんな特徴を強めているかを見る。"
+    },
+    {
+     "focus": "fitness center",
+     "why": "remarkably modern で「近代的な」という特徴を強調し、まとまり全体で fitness center を説明する。"
+    }
+   ],
+   "wrong": {
+    "B": "modernize は動詞の原形。ここには新しい述語や不定詞を作る手がかりがなく、fitness center の特徴を「近代的な」と直接表すこともできない。",
+    "C": "modernity は名詞。名詞同士で種類を示すことはあるが、ここで求めるのは fitness center の特徴を「近代的な」と直接表す働きで、意味が合わない。",
+    "D": "modernly は副詞。動詞や形容詞を修飾する形で、名詞 fitness center の前に置いてその性質を直接説明することはできない。"
+   },
+   "transfer": "remarkably のような副詞と名詞に挟まれたら、副詞が強められる語を探す。その語が後ろの名詞の性質を示すなら形容詞を選ぶ。"
+  },
+  {
+   "id": "P5-POS-0052",
+   "summary": "delivery times の特徴を「信頼できる」と表す形容詞 dependable を置く。",
+   "steps": [
+    {
+     "focus": "consistently",
+     "why": "delivery times は配送にかかる時間を指す。consistently が「常に」と強める性質を探す。"
+    },
+    {
+     "focus": "delivery times",
+     "why": "consistently dependable で「信頼できる」という特徴を強調し、まとまり全体で delivery times を説明する。"
+    }
+   ],
+   "wrong": {
+    "A": "depend は動詞の原形。ここには新しい述語や不定詞を作る手がかりがなく、delivery times の特徴を「信頼できる」と直接表すこともできない。",
+    "B": "dependably は副詞。動詞や形容詞を修飾する形で、名詞 delivery times の前に置いてその性質を直接説明することはできない。",
+    "C": "dependence は名詞。名詞同士で種類を示すことはあるが、ここで求めるのは delivery times の特徴を「信頼できる」と直接表す働きで、意味が合わない。"
+   },
+   "transfer": "consistently のような副詞と名詞に挟まれたら、副詞が強められる語を探す。その語が後ろの名詞の性質を示すなら形容詞を選ぶ。"
+  },
+  {
+   "id": "P5-POS-0053",
+   "summary": "discussions の特徴を「建設的な」と表す形容詞 constructive を置く。",
+   "steps": [
+    {
+     "focus": "highly",
+     "why": "highly の後なので、議論の分野を示す名詞と、程度を強められる性質を区別する。"
+    },
+    {
+     "focus": "discussions",
+     "why": "highly constructive で「建設的な」という特徴を強調し、まとまり全体で discussions を説明する。"
+    }
+   ],
+   "wrong": {
+    "A": "construct は動詞の原形。ここには新しい述語や不定詞を作る手がかりがなく、discussions の特徴を「建設的な」と直接表すこともできない。",
+    "B": "constructively は副詞。動詞や形容詞を修飾する形で、名詞 discussions の前に置いてその性質を直接説明することはできない。",
+    "D": "construction は construction discussions なら「建設に関する議論」だが、分野名の construction を highly で程度強調することはできない。"
+   },
+   "transfer": "highly のような副詞と名詞に挟まれたら、副詞が強められる語を探す。その語が後ろの名詞の性質を示すなら形容詞を選ぶ。"
+  },
+  {
+   "id": "P5-POS-0054",
+   "summary": "expenses の特徴を「必要な」と表す形容詞 necessary を置く。",
+   "steps": [
+    {
+     "focus": "for all",
+     "why": "for all の後に続く名詞句の範囲を確認する。空所の後に中心となる名詞があれば、空所自体を名詞と決める必要はない。"
+    },
+    {
+     "focus": "expenses",
+     "why": "expenses が名詞句の中心。「必要な」とその特徴を直接示す形容詞を置けば、どんな expenses かが伝わる。"
+    }
+   ],
+   "wrong": {
+    "A": "necessity は「必要性」。the necessity of … なら使えるが、経費そのものが必要だと示すには necessary を使う。",
+    "C": "necessarily は副詞。動詞や形容詞を修飾する形で、名詞 expenses の前に置いてその性質を直接説明することはできない。",
+    "D": "necessitate は動詞の原形。ここには新しい述語や不定詞を作る手がかりがなく、expenses の特徴を「必要な」と直接表すこともできない。"
+   },
+   "transfer": "名詞の前では種類を表す名詞と性質を表す形容詞を比べる。動作の仕方ではなく「どんなものか」を表すなら形容詞を試す。"
+  },
+  {
+   "id": "P5-POS-0055",
+   "summary": "consumers の特徴を「地元の」と表す形容詞 local を置く。",
+   "steps": [
+    {
+     "focus": "targeting",
+     "why": "targeting の後に続く名詞句の範囲を確認する。空所の後に中心となる名詞があれば、空所自体を名詞と決める必要はない。"
+    },
+    {
+     "focus": "consumers",
+     "why": "consumers が名詞句の中心。「地元の」とその特徴を直接示す形容詞を置けば、どんな consumers かが伝わる。"
+    }
+   ],
+   "wrong": {
+    "B": "locally は「地元で」。targeting を修飾するなら targeting consumers locally などとし、目的語の直前で消費者の居住地域は指定できない。",
+    "C": "locate は動詞の原形。ここには新しい述語や不定詞を作る手がかりがなく、consumers の特徴を「地元の」と直接表すこともできない。",
+    "D": "locality は名詞。名詞同士で種類を示すことはあるが、ここで求めるのは consumers の特徴を「地元の」と直接表す働きで、意味が合わない。"
+   },
+   "transfer": "名詞の前では種類を表す名詞と性質を表す形容詞を比べる。動作の仕方ではなく「どんなものか」を表すなら形容詞を試す。"
+  },
+  {
+   "id": "P5-POS-0056",
+   "summary": "casing の特徴を「耐久性のある」と表す形容詞 durable を置く。",
+   "steps": [
+    {
+     "focus": "lightweight and",
+     "why": "and の左の lightweight が casing の特徴を述べている。右側にも同じ役割の語が入るかを確認する。"
+    },
+    {
+     "focus": "casing",
+     "why": "casing が名詞句の中心。「耐久性のある」とその特徴を直接示す形容詞を置けば、どんな casing かが伝わる。"
+    }
+   ],
+   "wrong": {
+    "A": "durability は名詞。名詞同士で種類を示すことはあるが、ここで求めるのは casing の特徴を「耐久性のある」と直接表す働きで、意味が合わない。",
+    "B": "durably は副詞。動詞や形容詞を修飾する形で、名詞 casing の前に置いてその性質を直接説明することはできない。",
+    "C": "endure は動詞の原形。ここには新しい述語や不定詞を作る手がかりがなく、casing の特徴を「耐久性のある」と直接表すこともできない。"
+   },
+   "transfer": "and の前後で、同じ名詞にかかる二つの性質なら形容詞を並べる。まず何と何を結んでいるかを確認する。"
+  },
+  {
+   "id": "P5-POS-0057",
+   "summary": "anything の後ろから「不審な」と範囲を絞るため、形容詞 irregular を置く。",
+   "steps": [
+    {
+     "focus": "observe",
+     "why": "observe の目的語は anything でそろう。通報の条件が観察の頻度か、見つかったものの性質かを比べる。"
+    },
+    {
+     "focus": "anything {{gap}}",
+     "why": "anything は形容詞を後ろに置いて範囲を絞る。ログにある「何か不審なもの」を指すので irregular が合う。"
+    }
+   ],
+   "wrong": {
+    "B": "irregularly は副詞で、observe irregularly なら「不定期に観察する」。即時通報の対象となる異常の内容を表せない。",
+    "C": "irregularity は「異常」という名詞。anything がすでに目的語なので、別の名詞をそのまま重ねられない。",
+    "D": "regularize は動詞の原形。ここには新しい述語や不定詞を作る手がかりがなく、anything の特徴を「不審な」と直接表すこともできない。"
+   },
+   "transfer": "something や anything の後では、見つけたものの特徴なら形容詞、探し方や頻度なら動詞にかかる副詞を検討する。"
+  },
+  {
+   "id": "P5-POS-0058",
+   "summary": "documentation の特徴を「追加の」と表す形容詞 additional を置く。",
+   "steps": [
+    {
+     "focus": "requested",
+     "why": "requested の後に続く名詞句の範囲を確認する。空所の後に中心となる名詞があれば、空所自体を名詞と決める必要はない。"
+    },
+    {
+     "focus": "documentation",
+     "why": "documentation が名詞句の中心。「追加の」とその特徴を直接示す形容詞を置けば、どんな documentation かが伝わる。"
+    }
+   ],
+   "wrong": {
+    "A": "addition は「追加・加算」を指す名詞で、資料をさらに求める意味では additional documentation とする。",
+    "B": "additionally は副詞。動詞や形容詞を修飾する形で、名詞 documentation の前に置いてその性質を直接説明することはできない。",
+    "D": "add は動詞の原形。ここには新しい述語や不定詞を作る手がかりがなく、documentation の特徴を「追加の」と直接表すこともできない。"
+   },
+   "transfer": "名詞の前では種類を表す名詞と性質を表す形容詞を比べる。動作の仕方ではなく「どんなものか」を表すなら形容詞を試す。"
+  },
+  {
+   "id": "P5-POS-0059",
+   "summary": "wing の特徴を「専門の」と表す形容詞 specialized を置く。",
+   "steps": [
+    {
+     "focus": "newly built",
+     "why": "newly はすでに built にかかる。新築という説明の後に、外来診療用の棟の特徴をさらに加える。"
+    },
+    {
+     "focus": "wing",
+     "why": "wing が名詞句の中心。「専門の」とその特徴を直接示す形容詞を置けば、どんな wing かが伝わる。"
+    }
+   ],
+   "wrong": {
+    "A": "specialize は動詞の原形。ここには新しい述語や不定詞を作る手がかりがなく、wing の特徴を「専門の」と直接表すこともできない。",
+    "C": "specialization は名詞。名詞同士で種類を示すことはあるが、ここで求めるのは wing の特徴を「専門の」と直接表す働きで、意味が合わない。",
+    "D": "specially は specially built なら「特別に建てられた」。この語順では built が前にあり、直後の名詞 wing を直接修飾できない。"
+   },
+   "transfer": "名詞の前では種類を表す名詞と性質を表す形容詞を比べる。動作の仕方ではなく「どんなものか」を表すなら形容詞を試す。"
+  },
+  {
+   "id": "P5-POS-0060",
+   "summary": "signature（署名）が本物だと示す形容詞 authentic を選ぶ。",
+   "steps": [
+    {
+     "focus": "identified an",
+     "why": "identified an の後に続く名詞句の範囲を確認する。空所の後に中心となる名詞があれば、空所自体を名詞と決める必要はない。"
+    },
+    {
+     "focus": "signature",
+     "why": "何を見分けたのかを示す中心の名詞は signature。「本物の署名」なら an authentic signature。"
+    }
+   ],
+   "wrong": {
+    "B": "authentically は authentically signed のように分詞を説明できる。ここには直接修飾すべき名詞 signature しかない。",
+    "C": "authenticates は三人称単数の動詞。冠詞 an と名詞 signature の間に述語は置けない。",
+    "D": "authenticate は動詞の原形。ここには新しい述語や不定詞を作る手がかりがなく、signature の特徴を「真正な」と直接表すこともできない。"
+   },
+   "transfer": "名詞の前では種類を表す名詞と性質を表す形容詞を比べる。動作の仕方ではなく「どんなものか」を表すなら形容詞を試す。"
+  },
+  {
+   "id": "P5-POS-0061",
+   "summary": "The coordinator's に続く名詞句の中心に「選択」を表す selection を置く。",
+   "steps": [
+    {
+     "focus": "The coordinator's",
+     "why": "saved が文全体の述語。主語は誰かではなく、何が日程の衝突を防いだかを表すまとまりになる。"
+    },
+    {
+     "focus": "of the seminar room",
+     "why": "of 以下は選択の対象を表す。所有格と of の間に行為の名詞を入れれば「担当者による会議室の選択」が主語になる。"
+    }
+   ],
+   "wrong": {
+    "A": "select は動詞の原形。ここは動作を述べる位置ではなく、The coordinator's に続いて「選択」を指す名詞の役割を担えない。",
+    "B": "selective は形容詞。後ろに説明対象の名詞がなく、The coordinator's に続いて「選択」を指す名詞の役割を担えない。",
+    "D": "selectively は副詞。動作の仕方などを示すため、The coordinator's に続いて「選択」を指す名詞の役割を担えない。"
+   },
+   "transfer": "所有格・冠詞・形容詞の後では次の前置詞や述語まで読む。そこまでに中心となる名詞がなければ、空所に名詞を補う。"
+  },
+  {
+   "id": "P5-POS-0062",
+   "summary": "complete the に続く名詞句の中心に「申請書」を表す application を置く。",
+   "steps": [
+    {
+     "focus": "complete the",
+     "why": "complete は「何を仕上げるか」という目的語を取る。the の後ろでその対象がどこまで続くかを見る。"
+    },
+    {
+     "focus": "within fourteen days",
+     "why": "within 以下は期限を示す。そこまでに申請の対象を表す名詞が必要なので application を入れる。"
+    }
+   ],
+   "wrong": {
+    "A": "apply は動詞の原形。ここは動作を述べる位置ではなく、complete the に続いて「申請書」を指す名詞の役割を担えない。",
+    "C": "applicable は形容詞。後ろに説明対象の名詞がなく、complete the に続いて「申請書」を指す名詞の役割を担えない。",
+    "D": "applied は「応用の」と名詞を修飾できるが、within は期限を導く前置詞で、修飾される名詞がない。"
+   },
+   "transfer": "所有格・冠詞・形容詞の後では次の前置詞や述語まで読む。そこまでに中心となる名詞がなければ、空所に名詞を補う。"
+  },
+  {
+   "id": "P5-POS-0064",
+   "summary": "This に続く名詞句の中心に「調整」を表す adjustment を置く。",
+   "steps": [
+    {
+     "focus": "This",
+     "why": "reflects は三人称単数の述語。直前の This と空所が単数の主語になる読みを試す。"
+    },
+    {
+     "focus": "reflects",
+     "why": "reflects が続くので、空所で名詞句の中心を補う。「調整」を表す名詞を入れると前後がつながる。"
+    }
+   ],
+   "wrong": {
+    "B": "adjust は動詞の原形。ここは動作を述べる位置ではなく、This に続いて「調整」を指す名詞の役割を担えない。",
+    "C": "adjustable は形容詞。後ろに説明対象の名詞がなく、This に続いて「調整」を指す名詞の役割を担えない。",
+    "D": "adjusted は過去形・過去分詞。この位置に修飾先の名詞がなく、This に続いて「調整」を指す名詞の役割を担えない。"
+   },
+   "transfer": "所有格・冠詞・形容詞の後では次の前置詞や述語まで読む。そこまでに中心となる名詞がなければ、空所に名詞を補う。"
+  },
+  {
+   "id": "P5-POS-0065",
+   "summary": "A direct に続く名詞句の中心に「直通の交通便」を表す connection を置く。",
+   "steps": [
+    {
+     "focus": "A direct",
+     "why": "A direct に続く部分がどこまで一つの名詞句かを調べる。空所の後に中心となる名詞が残っているかが判断の分かれ目になる。"
+    },
+    {
+     "focus": "between the airport terminal and the hotel",
+     "why": "between は二地点を示し、operates が運行を表す。direct が説明できる交通便の名詞が要る。"
+    }
+   ],
+   "wrong": {
+    "A": "connect は動詞の原形。ここは動作を述べる位置ではなく、A direct に続いて「直通の交通便」を指す名詞の役割を担えない。",
+    "B": "connective は名詞なら接続語などを指す。20分おきに運行する交通便を表すには connection を使う。",
+    "D": "connected は過去形・過去分詞。この位置に修飾先の名詞がなく、A direct に続いて「直通の交通便」を指す名詞の役割を担えない。"
+   },
+   "transfer": "所有格・冠詞・形容詞の後では次の前置詞や述語まで読む。そこまでに中心となる名詞がなければ、空所に名詞を補う。"
+  },
+  {
+   "id": "P5-POS-0066",
+   "summary": "a thorough に続く名詞句の中心に「手ほどき」を表す introduction を置く。",
+   "steps": [
+    {
+     "focus": "a thorough",
+     "why": "a thorough に続く部分がどこまで一つの名詞句かを調べる。空所の後に中心となる名詞が残っているかが判断の分かれ目になる。"
+    },
+    {
+     "focus": "to our workplace safety procedures",
+     "why": "to 以下は何について教わるかを示す。received の目的語は「十分な手ほどき」で、introduction to の形にする。"
+    }
+   ],
+   "wrong": {
+    "A": "introduce は動詞の原形。ここは動作を述べる位置ではなく、a thorough に続いて「手ほどき」を指す名詞の役割を担えない。",
+    "C": "introductory は形容詞。後ろに説明対象の名詞がなく、a thorough に続いて「手ほどき」を指す名詞の役割を担えない。",
+    "D": "introduced は過去形・過去分詞。この位置に修飾先の名詞がなく、a thorough に続いて「手ほどき」を指す名詞の役割を担えない。"
+   },
+   "transfer": "所有格・冠詞・形容詞の後では次の前置詞や述語まで読む。そこまでに中心となる名詞がなければ、空所に名詞を補う。"
+  },
+  {
+   "id": "P5-POS-0067",
+   "summary": "A digital に続く名詞句の中心に「電子購読契約」を表す subscription を置く。",
+   "steps": [
+    {
+     "focus": "A digital",
+     "why": "A digital に続く部分がどこまで一つの名詞句かを調べる。空所の後に中心となる名詞が残っているかが判断の分かれ目になる。"
+    },
+    {
+     "focus": "allows",
+     "why": "allows が続くので、空所で名詞句の中心を補う。「電子購読契約」を表す名詞を入れると前後がつながる。"
+    }
+   ],
+   "wrong": {
+    "A": "subscribe は動詞の原形。ここは動作を述べる位置ではなく、A digital に続いて「電子購読契約」を指す名詞の役割を担えない。",
+    "B": "subscribed は過去形・過去分詞。この位置に修飾先の名詞がなく、A digital に続いて「電子購読契約」を指す名詞の役割を担えない。",
+    "C": "subscribing は購読する行為を表す動名詞。a digital と組み、利用権を与える一件の契約を数える形には適さない。"
+   },
+   "transfer": "所有格・冠詞・形容詞の後では次の前置詞や述語まで読む。そこまでに中心となる名詞がなければ、空所に名詞を補う。"
+  },
+  {
+   "id": "P5-POS-0068",
+   "summary": "a formal に続く名詞句の中心に「合意書」を表す agreement を置く。",
+   "steps": [
+    {
+     "focus": "a formal",
+     "why": "a formal に続く部分がどこまで一つの名詞句かを調べる。空所の後に中心となる名詞が残っているかが判断の分かれ目になる。"
+    },
+    {
+     "focus": "outlining revised delivery penalties",
+     "why": "outlining 以下は書類の内容を後ろから説明する。drafted の対象で、formal がかかる文書名を補う。"
+    }
+   ],
+   "wrong": {
+    "B": "agree は動詞の原形。ここは動作を述べる位置ではなく、a formal に続いて「合意書」を指す名詞の役割を担えない。",
+    "C": "agreeable は形容詞。後ろに説明対象の名詞がなく、a formal に続いて「合意書」を指す名詞の役割を担えない。",
+    "D": "agreeably は副詞。動作の仕方などを示すため、a formal に続いて「合意書」を指す名詞の役割を担えない。"
+   },
+   "transfer": "所有格・冠詞・形容詞の後では次の前置詞や述語まで読む。そこまでに中心となる名詞がなければ、空所に名詞を補う。"
+  },
+  {
+   "id": "P5-POS-0069",
+   "summary": "issued に続く名詞句の中心に「払い戻し」を表す reimbursement を置く。",
+   "steps": [
+    {
+     "focus": "issued",
+     "why": "issued の後で「何を出したか」を特定する。for 以下は対象のチケットを表すので、その前で目的語を完成させる。"
+    },
+    {
+     "focus": "for all canceled workshop tickets",
+     "why": "for all canceled workshop tickets が続くので、空所で名詞句の中心を補う。「払い戻し」を表す名詞を入れると前後がつながる。"
+    }
+   ],
+   "wrong": {
+    "A": "reimburse は動詞の原形。ここは動作を述べる位置ではなく、issued に続いて「払い戻し」を指す名詞の役割を担えない。",
+    "B": "reimbursable は形容詞。後ろに説明対象の名詞がなく、issued に続いて「払い戻し」を指す名詞の役割を担えない。",
+    "D": "reimbursed は過去形・過去分詞。この位置に修飾先の名詞がなく、issued に続いて「払い戻し」を指す名詞の役割を担えない。"
+   },
+   "transfer": "動詞の後で「何を」に答える部分を探す。後ろの前置詞句を外して目的語が欠けるなら、対象を指す名詞を補う。"
+  },
+  {
+   "id": "P5-POS-0070",
+   "summary": "provides に続く名詞句の中心に「支援」を表す assistance を置く。",
+   "steps": [
+    {
+     "focus": "provides",
+     "why": "to 以下が支援を受ける人を表す。provides の直後には、誰が支援するかと何を提供するかのどちらが必要かを見る。"
+    },
+    {
+     "focus": "to remote employees",
+     "why": "to remote employees が受け手。提供する内容は数えない名詞 assistance なので、冠詞なしで provides に続けられる。"
+    }
+   ],
+   "wrong": {
+    "A": "assist は名詞でもスポーツなどの一回のアシストを指す可算名詞。冠詞なしで一般的な支援を表せない。",
+    "C": "assistant は「助手」という人を表す単数可算名詞。人を派遣するなら an assistant のように限定詞が必要。",
+    "D": "assisting は動名詞にできるが、支援の提供を表す provide assistance to 人の目的語には通常使わない。"
+   },
+   "transfer": "動詞の後で「何を」に答える部分を探す。後ろの前置詞句を外して目的語が欠けるなら、対象を指す名詞を補う。"
+  },
+  {
+   "id": "P5-POS-0071",
+   "summary": "confirmed に続く名詞句の中心に「出席」を表す attendance を置く。",
+   "steps": [
+    {
+     "focus": "confirmed",
+     "why": "confirmed の目的語を探す。人数を示す for 以下と宴会の場面から、確認したのが人か参加の事実かを区別する。"
+    },
+    {
+     "focus": "for sixty guests",
+     "why": "for sixty guests が続くので、空所で名詞句の中心を補う。「出席」を表す名詞を入れると前後がつながる。"
+    }
+   ],
+   "wrong": {
+    "A": "attend は動詞の原形。ここは動作を述べる位置ではなく、confirmed に続いて「出席」を指す名詞の役割を担えない。",
+    "B": "attendant は係員を表す単数可算名詞。冠詞もなく、60人分の出席という確認内容にも合わない。",
+    "C": "attended は過去形・過去分詞。この位置に修飾先の名詞がなく、confirmed に続いて「出席」を指す名詞の役割を担えない。"
+   },
+   "transfer": "動詞の後で「何を」に答える部分を探す。後ろの前置詞句を外して目的語が欠けるなら、対象を指す名詞を補う。"
+  },
+  {
+   "id": "P5-POS-0072",
+   "summary": "considerable に続く名詞句の中心に「増加」を表す growth を置く。",
+   "steps": [
+    {
+     "focus": "considerable",
+     "why": "led to の to は結果を導く前置詞。considerable がその規模を表すため、どんな結果かを示す名詞が必要になる。"
+    },
+    {
+     "focus": "in the company’s fourth-quarter revenue",
+     "why": "in the company’s fourth-quarter revenue が続くので、空所で名詞句の中心を補う。「増加」を表す名詞を入れると前後がつながる。"
+    }
+   ],
+   "wrong": {
+    "B": "grow は動詞の原形。ここは動作を述べる位置ではなく、considerable に続いて「増加」を指す名詞の役割を担えない。",
+    "C": "growing は栽培などの行為を表す名詞にもなるが、売上高の伸びには growth in revenue を使う。",
+    "D": "grown は過去形・過去分詞。この位置に修飾先の名詞がなく、considerable に続いて「増加」を指す名詞の役割を担えない。"
+   },
+   "transfer": "所有格・冠詞・形容詞の後では次の前置詞や述語まで読む。そこまでに中心となる名詞がなければ、空所に名詞を補う。"
+  },
+  {
+   "id": "P5-POS-0073",
+   "summary": "an immediate に続く名詞句の中心に「代替品」を表す replacement を置く。",
+   "steps": [
+    {
+     "focus": "an immediate",
+     "why": "an immediate に続く部分がどこまで一つの名詞句かを調べる。空所の後に中心となる名詞が残っているかが判断の分かれ目になる。"
+    },
+    {
+     "focus": "for a defective appliance",
+     "why": "for a defective appliance が続くので、空所で名詞句の中心を補う。「代替品」を表す名詞を入れると前後がつながる。"
+    }
+   ],
+   "wrong": {
+    "A": "replace は動詞の原形。ここは動作を述べる位置ではなく、an immediate に続いて「代替品」を指す名詞の役割を担えない。",
+    "B": "replaceable は形容詞。後ろに説明対象の名詞がなく、an immediate に続いて「代替品」を指す名詞の役割を担えない。",
+    "D": "replacing は交換する行為を表す動名詞。an で一つと数え、故障品に代わる物を指すには replacement を使う。"
+   },
+   "transfer": "所有格・冠詞・形容詞の後では次の前置詞や述語まで読む。そこまでに中心となる名詞がなければ、空所に名詞を補う。"
+  },
+  {
+   "id": "P5-POS-0074",
+   "summary": "our recent に続く名詞句の中心に「提案」を表す proposal を置く。",
+   "steps": [
+    {
+     "focus": "our recent",
+     "why": "our recent に続く部分がどこまで一つの名詞句かを調べる。空所の後に中心となる名詞が残っているかが判断の分かれ目になる。"
+    },
+    {
+     "focus": "to modernize",
+     "why": "to modernize が続くので、空所で名詞句の中心を補う。「提案」を表す名詞を入れると前後がつながる。"
+    }
+   ],
+   "wrong": {
+    "A": "propose は動詞の原形。ここは動作を述べる位置ではなく、our recent に続いて「提案」を指す名詞の役割を担えない。",
+    "C": "proposed は過去形・過去分詞。この位置に修飾先の名詞がなく、our recent に続いて「提案」を指す名詞の役割を担えない。",
+    "D": "proposing は提案する行為を表せるが、承認された具体的な案を指し、その内容を to 不定詞で続けるなら proposal が自然。"
+   },
+   "transfer": "所有格・冠詞・形容詞の後では次の前置詞や述語まで読む。そこまでに中心となる名詞がなければ、空所に名詞を補う。"
+  },
+  {
+   "id": "P5-POS-0075",
+   "summary": "Routine に続く名詞句の中心に「保守点検」を表す maintenance を置く。",
+   "steps": [
+    {
+     "focus": "Routine",
+     "why": "ensures が述語で、直前の cables は of の目的語。何が安全を保証するのか、主語の中心を探す。"
+    },
+    {
+     "focus": "of the elevator cables",
+     "why": "of the elevator cables が続くので、空所で名詞句の中心を補う。「保守点検」を表す名詞を入れると前後がつながる。"
+    }
+   ],
+   "wrong": {
+    "A": "maintain は動詞の原形。ここは動作を述べる位置ではなく、Routine に続いて「保守点検」を指す名詞の役割を担えない。",
+    "B": "maintainable は形容詞。後ろに説明対象の名詞がなく、Routine に続いて「保守点検」を指す名詞の役割を担えない。",
+    "C": "maintained は過去形・過去分詞。この位置に修飾先の名詞がなく、Routine に続いて「保守点検」を指す名詞の役割を担えない。"
+   },
+   "transfer": "所有格・冠詞・形容詞の後では次の前置詞や述語まで読む。そこまでに中心となる名詞がなければ、空所に名詞を補う。"
+  },
+  {
+   "id": "P5-POS-0076",
+   "summary": "receive prompt に続く名詞句の中心に「通知」を表す notification を置く。",
+   "steps": [
+    {
+     "focus": "receive prompt",
+     "why": "receive prompt に続く部分がどこまで一つの名詞句かを調べる。空所の後に中心となる名詞が残っているかが判断の分かれ目になる。"
+    },
+    {
+     "focus": "of any weather-related delays",
+     "why": "of any weather-related delays が続くので、空所で名詞句の中心を補う。「通知」を表す名詞を入れると前後がつながる。"
+    }
+   ],
+   "wrong": {
+    "A": "notify は動詞の原形。ここは動作を述べる位置ではなく、receive prompt に続いて「通知」を指す名詞の役割を担えない。",
+    "C": "notified は過去形・過去分詞。この位置に修飾先の名詞がなく、receive prompt に続いて「通知」を指す名詞の役割を担えない。",
+    "D": "notifying は「知らせること」を表せるが、receive の目的語として受け取る通知そのものを指すには notification を使う。"
+   },
+   "transfer": "動詞の後で「何を」に答える部分を探す。後ろの前置詞句を外して目的語が欠けるなら、対象を指す名詞を補う。"
+  },
+  {
+   "id": "P5-POS-0077",
+   "summary": "Every の後は単数名詞。推薦者情報を提出する人を指す applicant が合う。",
+   "steps": [
+    {
+     "focus": "Every",
+     "why": "Every の後には単数名詞が入るが、人物と書類の両方が候補になる。後ろの述語まで読んで絞る。"
+    },
+    {
+     "focus": "for the senior analyst role",
+     "why": "must submit の義務を負うのは職に応募する人。書類そのものと提出する人を区別する。"
+    }
+   ],
+   "wrong": {
+    "A": "apply は動詞の原形。ここは動作を述べる位置ではなく、Every に続いて「応募者」を指す名詞の役割を担えない。",
+    "B": "application は「応募書類・申請」。Every の後には置けても、自分で推薦者情報を提出する主体にはならない。",
+    "D": "applicable は形容詞。後ろに説明対象の名詞がなく、Every に続いて「応募者」を指す名詞の役割を担えない。"
+   },
+   "transfer": "人と物の名詞がどちらも文法上入るときは、述語の動作を誰が行えるか、または何がその作用を受けるかを確かめる。"
+  },
+  {
+   "id": "P5-POS-0078",
+   "summary": "office supplies は「事務用品」。何を発送したかを表す名詞を選ぶ。",
+   "steps": [
+    {
+     "focus": "the requested office",
+     "why": "office は後ろの名詞の用途を限定できる。shipped の目的語として発送可能なものかを後半の説明で確認する。"
+    },
+    {
+     "focus": "in three cartons",
+     "why": "箱ごとに違う文具が入っているため、office supplies「事務用品」と読む。供給する側とは区別する。"
+    }
+   ],
+   "wrong": {
+    "B": "supplied は過去形・過去分詞。この位置に修飾先の名詞がなく、the requested office に続いて「事務用品」を指す名詞の役割を担えない。",
+    "C": "supplier は「供給業者」。名詞でも、文具を入れた三つの箱で発送された物という文脈に合わない。",
+    "D": "supplying は供給する行為を表す形。箱に入れて発送する具体的な品物を指せない。"
+   },
+   "transfer": "動詞の後で「何を」に答える部分を探す。後ろの前置詞句を外して目的語が欠けるなら、対象を指す名詞を補う。"
+  },
+  {
+   "id": "P5-POS-0079",
+   "summary": "Strict policy に続く名詞句の中心に「施行」を表す enforcement を置く。",
+   "steps": [
+    {
+     "focus": "Strict policy",
+     "why": "remains が述語なので、その前の長い主語の中心を探す。policy は施行される対象を前から指定できる。"
+    },
+    {
+     "focus": "across all regional subsidiaries",
+     "why": "across all regional subsidiaries が続くので、空所で名詞句の中心を補う。「施行」を表す名詞を入れると前後がつながる。"
+    }
+   ],
+   "wrong": {
+    "A": "enforce は動詞の原形。ここは動作を述べる位置ではなく、Strict policy に続いて「施行」を指す名詞の役割を担えない。",
+    "B": "enforceable は形容詞。後ろに説明対象の名詞がなく、Strict policy に続いて「施行」を指す名詞の役割を担えない。",
+    "C": "enforcing は動名詞なら enforcing the policy の語順で対象を後ろに取る。policy enforcing は規則の施行を指す通常の名詞句にならない。"
+   },
+   "transfer": "所有格・冠詞・形容詞の後では次の前置詞や述語まで読む。そこまでに中心となる名詞がなければ、空所に名詞を補う。"
+  },
+  {
+   "id": "P5-POS-0080",
+   "summary": "Every registered に続く名詞句の中心に「参加者」を表す attendee を置く。",
+   "steps": [
+    {
+     "focus": "Every registered",
+     "why": "Every registered に続く部分がどこまで一つの名詞句かを調べる。空所の後に中心となる名詞が残っているかが判断の分かれ目になる。"
+    },
+    {
+     "focus": "at Tuesday's compliance workshop",
+     "why": "will receive の主語は証明書を受け取る人。registered はその人が登録済みだと示す。"
+    }
+   ],
+   "wrong": {
+    "A": "attend は動詞の原形。ここは動作を述べる位置ではなく、Every registered に続いて「参加者」を指す名詞の役割を担えない。",
+    "B": "attendance は「出席」という事実を指す。登録したうえで証明書を受け取る人は指せない。",
+    "D": "attending は参加する行為を表す形。Every で一人ずつ数える参加者の名称にはならない。"
+   },
+   "transfer": "Every の後で人と行為の名詞に迷ったら、一人ずつ数えられるか、述語の動作を担えるかの両方を確認する。"
+  },
+  {
+   "id": "P5-POS-0081",
+   "summary": "representatives are の後で主語が「対応可能だ」と説明する補語は形容詞 available。",
+   "steps": [
+    {
+     "focus": "representatives are",
+     "why": "representatives are の後は主語の状態を表す補語が候補になる。後続部分に、空所の語が修飾する動詞や名詞が残っているかを調べる。"
+    },
+    {
+     "focus": "by telephone",
+     "why": "by telephone は対象や条件を補足する部分。主語について「対応可能だ」と述べる中心部分には形容詞が必要になる。"
+    }
+   ],
+   "wrong": {
+    "A": "avail は avail oneself of などで使う動詞。are に原形を続けて電話対応が可能な状態を示せない。",
+    "C": "availability は性質などを名づける名詞。ここで主語そのものをその名詞と同一視すると、主語の状態を「対応可能だ」と表す意味にならない。",
+    "D": "availably は副詞。動作の仕方や程度を示せても、representatives are の後で単独で主語の状態を「対応可能だ」と表す補語にはならない。"
+   },
+   "transfer": "be や状態を表す動詞の後では、主語が何者かなら名詞、どんな状態かなら形容詞を試す。副詞なら修飾する語があるかを確認する。"
+  },
+  {
+   "id": "P5-POS-0082",
+   "summary": "discounts are の後で主語が「有効だ」と説明する補語は形容詞 valid。",
+   "steps": [
+    {
+     "focus": "discounts are",
+     "why": "discounts are の後は主語の状態を表す補語が候補になる。後続部分に、空所の語が修飾する動詞や名詞が残っているかを調べる。"
+    },
+    {
+     "focus": "for members",
+     "why": "for members は対象や条件を補足する部分。主語について「有効だ」と述べる中心部分には形容詞が必要になる。"
+    }
+   ],
+   "wrong": {
+    "B": "validly は副詞。動作の仕方や程度を示せても、discounts are の後で単独で主語の状態を「有効だ」と表す補語にはならない。",
+    "C": "validity は性質などを名づける名詞。ここで主語そのものをその名詞と同一視すると、主語の状態を「有効だ」と表す意味にならない。",
+    "D": "validate は動詞の原形。すでに discounts are が述語の中心にあり、原形をそのまま続けても主語の状態を説明できない。"
+   },
+   "transfer": "be や状態を表す動詞の後では、主語が何者かなら名詞、どんな状態かなら形容詞を試す。副詞なら修飾する語があるかを確認する。"
+  },
+  {
+   "id": "P5-POS-0083",
+   "summary": "eyewear is の後で主語が「必須だ」と説明する補語は形容詞 mandatory。",
+   "steps": [
+    {
+     "focus": "eyewear is",
+     "why": "eyewear is の後は主語の状態を表す補語が候補になる。後続部分に、空所の語が修飾する動詞や名詞が残っているかを調べる。"
+    },
+    {
+     "focus": "for anyone",
+     "why": "for anyone は対象や条件を補足する部分。主語について「必須だ」と述べる中心部分には形容詞が必要になる。"
+    }
+   ],
+   "wrong": {
+    "A": "mandate は名詞なら「命令・権限」で、単数なら通常 a が必要。保護眼鏡そのものを命令とは呼べない。",
+    "B": "mandatorily は副詞。動作の仕方や程度を示せても、eyewear is の後で単独で主語の状態を「必須だ」と表す補語にはならない。",
+    "C": "mandates は複数の命令か三人称単数の動詞。is の直後で着用が義務であることを表せない。"
+   },
+   "transfer": "be や状態を表す動詞の後では、主語が何者かなら名詞、どんな状態かなら形容詞を試す。副詞なら修飾する語があるかを確認する。"
+  },
+  {
+   "id": "P5-POS-0084",
+   "summary": "portal is の後で主語が「利用可能だ」と説明する補語は形容詞 accessible。",
+   "steps": [
+    {
+     "focus": "portal is",
+     "why": "portal is の後は主語の状態を表す補語が候補になる。後続部分に、空所の語が修飾する動詞や名詞が残っているかを調べる。"
+    },
+    {
+     "focus": "from both desktop computers and smartphones",
+     "why": "from both desktop computers and smartphones は対象や条件を補足する部分。主語について「利用可能だ」と述べる中心部分には形容詞が必要になる。"
+    }
+   ],
+   "wrong": {
+    "A": "access は「アクセスする」という動詞または「利用権」という名詞。サイト自体が利用権だという関係にはならない。",
+    "B": "accessibility は性質などを名づける名詞。ここで主語そのものをその名詞と同一視すると、主語の状態を「利用可能だ」と表す意味にならない。",
+    "D": "accessibly は副詞。動作の仕方や程度を示せても、portal is の後で単独で主語の状態を「利用可能だ」と表す補語にはならない。"
+   },
+   "transfer": "be や状態を表す動詞の後では、主語が何者かなら名詞、どんな状態かなら形容詞を試す。副詞なら修飾する語があるかを確認する。"
+  },
+  {
+   "id": "P5-POS-0085",
+   "summary": "coats remain の後で主語が「手頃な価格だ」と説明する補語は形容詞 affordable。",
+   "steps": [
+    {
+     "focus": "coats remain",
+     "why": "coats remain の後は主語の状態を表す補語が候補になる。後続部分に、空所の語が修飾する動詞や名詞が残っているかを調べる。"
+    },
+    {
+     "focus": "at our outlet branches",
+     "why": "despite 以下は原料費が上がったという逆風。それでもコートの価格が手頃なままだと述べるので、remain に形容詞を続ける。"
+    }
+   ],
+   "wrong": {
+    "A": "afford は動詞の原形。すでに coats remain が述語の中心にあり、原形をそのまま続けても主語の状態を説明できない。",
+    "C": "affordably は副詞。動作の仕方や程度を示せても、coats remain の後で単独で主語の状態を「手頃な価格だ」と表す補語にはならない。",
+    "D": "affordability は性質などを名づける名詞。ここで主語そのものをその名詞と同一視すると、主語の状態を「手頃な価格だ」と表す意味にならない。"
+   },
+   "transfer": "be や状態を表す動詞の後では、主語が何者かなら名詞、どんな状態かなら形容詞を試す。副詞なら修飾する語があるかを確認する。"
+  },
+  {
+   "id": "P5-POS-0086",
+   "summary": "have become の後で主語が「人気がある」と説明する補語は形容詞 popular。",
+   "steps": [
+    {
+     "focus": "have become",
+     "why": "have become の後は主語の状態を表す補語が候補になる。後続部分に、空所の語が修飾する動詞や名詞が残っているかを調べる。"
+    },
+    {
+     "focus": "among software developers",
+     "why": "among 以下は誰の間での変化かを表す。become の補語には、勤務形態が新たに得た性質を示す形容詞が合う。"
+    }
+   ],
+   "wrong": {
+    "B": "popularity は性質などを名づける名詞。ここで主語そのものをその名詞と同一視すると、主語の状態を「人気がある」と表す意味にならない。",
+    "C": "popularly は副詞。動作の仕方や程度を示せても、have become の後で単独で主語の状態を「人気がある」と表す補語にはならない。",
+    "D": "popularize は動詞の原形。すでに have become が述語の中心にあり、原形をそのまま続けても主語の状態を説明できない。"
+   },
+   "transfer": "be や状態を表す動詞の後では、主語が何者かなら名詞、どんな状態かなら形容詞を試す。副詞なら修飾する語があるかを確認する。"
+  },
+  {
+   "id": "P5-POS-0087",
+   "summary": "charges seemed の後で主語が「妥当だ」と説明する補語は形容詞 reasonable。",
+   "steps": [
+    {
+     "focus": "charges seemed",
+     "why": "charges seemed の後は主語の状態を表す補語が候補になる。後続部分に、空所の語が修飾する動詞や名詞が残っているかを調べる。"
+    },
+    {
+     "focus": "to several small-business clients",
+     "why": "to 以下は判断する人を表す。顧客にとって料金がどう思えたかを示すため、seemed の補語に形容詞を置く。"
+    }
+   ],
+   "wrong": {
+    "A": "reason は「理由」という名詞にもなるが、料金そのものが理由だという意味では、顧客から見た料金の妥当性を表せない。",
+    "B": "reasonably は副詞。動作の仕方や程度を示せても、charges seemed の後で単独で主語の状態を「妥当だ」と表す補語にはならない。",
+    "C": "reasonableness は性質などを名づける名詞。ここで主語そのものをその名詞と同一視すると、主語の状態を「妥当だ」と表す意味にならない。"
+   },
+   "transfer": "be や状態を表す動詞の後では、主語が何者かなら名詞、どんな状態かなら形容詞を試す。副詞なら修飾する語があるかを確認する。"
+  },
+  {
+   "id": "P5-POS-0088",
+   "summary": "budget appears の後で主語が「十分だ」と説明する補語は形容詞 sufficient。",
+   "steps": [
+    {
+     "focus": "budget appears",
+     "why": "appears to cover という読みと、appears の後に評価を置く読みを比べる。予算の額が足りるかが焦点になる。"
+    },
+    {
+     "focus": "to cover",
+     "why": "sufficient to do で「〜するのに十分な」。宿泊費を賄うという基準に照らして予算の状態を述べる。"
+    }
+   ],
+   "wrong": {
+    "A": "suffice は動詞の原形。すでに budget appears が述語の中心にあり、原形をそのまま続けても主語の状態を説明できない。",
+    "B": "sufficiently は「十分に」という副詞。支出を十分に賄うなら to sufficiently cover などとし、ここでは予算の性質を表す補語を置く。",
+    "D": "sufficiency は性質などを名づける名詞。ここで主語そのものをその名詞と同一視すると、主語の状態を「十分だ」と表す意味にならない。"
+   },
+   "transfer": "be や状態を表す動詞の後では、主語が何者かなら名詞、どんな状態かなら形容詞を試す。副詞なら修飾する語があるかを確認する。"
+  },
+  {
+   "id": "P5-POS-0089",
+   "summary": "are remarkably の後で主語が「安定している」と説明する補語は形容詞 stable。",
+   "steps": [
+    {
+     "focus": "are remarkably",
+     "why": "remarkably は程度を示す副詞で、直後が文末。強められる語が同時に are の補語になる必要がある。"
+    },
+    {
+     "focus": "connections",
+     "why": "接続がどんな状態かを示す stable に remarkably をかければ、「非常に安定している」となる。"
+    }
+   ],
+   "wrong": {
+    "A": "stability は性質などを名づける名詞。ここで主語そのものをその名詞と同一視すると、主語の状態を「安定している」と表す意味にならない。",
+    "C": "stably は副詞。動作の仕方や程度を示せても、are remarkably の後で単独で主語の状態を「安定している」と表す補語にはならない。",
+    "D": "stabilize は動詞の原形。すでに are remarkably が述語の中心にあり、原形をそのまま続けても主語の状態を説明できない。"
+   },
+   "transfer": "be や状態を表す動詞の後では、主語が何者かなら名詞、どんな状態かなら形容詞を試す。副詞なら修飾する語があるかを確認する。"
+  },
+  {
+   "id": "P5-POS-0090",
+   "summary": "remained surprisingly の後で主語が「旺盛だ」と説明する補語は形容詞 strong。",
+   "steps": [
+    {
+     "focus": "remained surprisingly",
+     "why": "remained surprisingly の後は主語の状態を表す補語が候補になる。後続部分に、空所の語が修飾する動詞や名詞が残っているかを調べる。"
+    },
+    {
+     "focus": "throughout the third quarter",
+     "why": "期間を外すと Demand remained surprisingly … が残る。需要がどんな状態を保ったかを表す形容詞を surprisingly で強める。"
+    }
+   ],
+   "wrong": {
+    "B": "strongly は副詞。動作の仕方や程度を示せても、remained surprisingly の後で単独で主語の状態を「旺盛だ」と表す補語にはならない。",
+    "C": "strength は性質などを名づける名詞。ここで主語そのものをその名詞と同一視すると、主語の状態を「旺盛だ」と表す意味にならない。",
+    "D": "strengthen は動詞の原形。すでに remained surprisingly が述語の中心にあり、原形をそのまま続けても主語の状態を説明できない。"
+   },
+   "transfer": "be や状態を表す動詞の後では、主語が何者かなら名詞、どんな状態かなら形容詞を試す。副詞なら修飾する語があるかを確認する。"
+  },
+  {
+   "id": "P5-POS-0092",
+   "summary": "proved highly の後で主語が「有益だ」と説明する補語は形容詞 beneficial。",
+   "steps": [
+    {
+     "focus": "proved highly",
+     "why": "proved が「証明した」か「〜とわかった」かを見極める。highly が程度を強めるので、研修に対する評価を探す。"
+    },
+    {
+     "focus": "for incoming sales associates",
+     "why": "for 以下は恩恵を受ける人。研修が有益だとわかったという意味で、proved の補語に beneficial を置く。"
+    }
+   ],
+   "wrong": {
+    "A": "benefit は「利益」という名詞か「利益をもたらす」という動詞。highly が強める性質を表す形にはならない。",
+    "C": "beneficially は副詞。動作の仕方や程度を示せても、proved highly の後で単独で主語の状態を「有益だ」と表す補語にはならない。",
+    "D": "benefits は複数名詞または動詞。highly の直後で研修の有用性の程度を表せない。"
+   },
+   "transfer": "be や状態を表す動詞の後では、主語が何者かなら名詞、どんな状態かなら形容詞を試す。副詞なら修飾する語があるかを確認する。"
+  },
+  {
+   "id": "P5-POS-0093",
+   "summary": "are not acceptable で、署名のない申請は受理できないと述べる。",
+   "steps": [
+    {
+     "focus": "are not",
+     "why": "submitted 以下は署名なしで出された申請を限定する。文の主語 Applications と末尾の are not を直接つないで読む。"
+    },
+    {
+     "focus": "Applications",
+     "why": "not が否定するのは申請の適否。受け身なら accepted が必要で、選択肢には適格性を表す形容詞がある。"
+    }
+   ],
+   "wrong": {
+    "A": "accept は動詞の原形。すでに are not が述語の中心にあり、原形をそのまま続けても主語の状態を説明できない。",
+    "B": "acceptably は副詞。動作の仕方や程度を示せても、are not の後で単独で主語の状態を「受理できるものだ」と表す補語にはならない。",
+    "C": "acceptance は性質などを名づける名詞。ここで主語そのものをその名詞と同一視すると、主語の状態を「受理できるものだ」と表す意味にならない。"
+   },
+   "transfer": "be や状態を表す動詞の後では、主語が何者かなら名詞、どんな状態かなら形容詞を試す。副詞なら修飾する語があるかを確認する。"
+  },
+  {
+   "id": "P5-POS-0094",
+   "summary": "適用先を to で示す applicable を使い、no longer で適用を否定する。",
+   "steps": [
+    {
+     "focus": "are no longer",
+     "why": "are no longer の後は主語の状態を表す補語が候補になる。後続部分に、空所の語が修飾する動詞や名詞が残っているかを調べる。"
+    },
+    {
+     "focus": "to annual renewals",
+     "why": "to は更新という適用先を導く。割引が対象に使えることを applicable to で表し、no longer がそれを否定する。"
+    }
+   ],
+   "wrong": {
+    "B": "apply は動詞の原形。すでに are no longer が述語の中心にあり、原形をそのまま続けても主語の状態を説明できない。",
+    "C": "applicability は性質などを名づける名詞。ここで主語そのものをその名詞と同一視すると、主語の状態を「適用できる」と表す意味にならない。",
+    "D": "applicably は副詞。動作の仕方や程度を示せても、are no longer の後で単独で主語の状態を「適用できる」と表す補語にはならない。"
+   },
+   "transfer": "be や状態を表す動詞の後では、主語が何者かなら名詞、どんな状態かなら形容詞を試す。副詞なら修飾する語があるかを確認する。"
+  },
+  {
+   "id": "P5-POS-0095",
+   "summary": "were surprisingly の後で主語が「柔軟だ」と説明する補語は形容詞 flexible。",
+   "steps": [
+    {
+     "focus": "were surprisingly",
+     "why": "were surprisingly の後は主語の状態を表す補語が候補になる。後続部分に、空所の語が修飾する動詞や名詞が残っているかを調べる。"
+    },
+    {
+     "focus": "despite tight deadlines",
+     "why": "despite 以下は譲歩を表す。主語は suppliers ではなく criteria で、基準の柔軟さを surprisingly で強める。"
+    }
+   ],
+   "wrong": {
+    "A": "flex は動詞の原形。すでに were surprisingly が述語の中心にあり、原形をそのまま続けても主語の状態を説明できない。",
+    "B": "flexibly は副詞。動作の仕方や程度を示せても、were surprisingly の後で単独で主語の状態を「柔軟だ」と表す補語にはならない。",
+    "D": "flexibility は性質などを名づける名詞。ここで主語そのものをその名詞と同一視すると、主語の状態を「柔軟だ」と表す意味にならない。"
+   },
+   "transfer": "be や状態を表す動詞の後では、主語が何者かなら名詞、どんな状態かなら形容詞を試す。副詞なら修飾する語があるかを確認する。"
+  },
+  {
+   "id": "P5-POS-0096",
+   "summary": "the registration desk が「見える」という関係を作る目的格補語は visible。",
+   "steps": [
+    {
+     "focus": "made",
+     "why": "made の後で「何を」に当たる範囲を探す。目的語の末尾を決めると、空所が動作の仕方を示すのか、対象の状態を示すのか比べられる。"
+    },
+    {
+     "focus": "the registration desk",
+     "why": "from across the main lobby が視点を示す。横断幕によって受付が見える状態になったので、desk is visible の関係を作る。"
+    }
+   ],
+   "wrong": {
+    "A": "vision は名詞。the registration desk そのものをこの名詞と同一視することになり、対象の状態や評価を表せない。",
+    "C": "visibly は副詞。made の仕方を修飾する読みでは、the registration desk が「見える」と説明するという目的語と補語の関係が作れない。",
+    "D": "visibility は名詞。the registration desk そのものをこの名詞と同一視することになり、対象の状態や評価を表せない。"
+   },
+   "transfer": "動詞の後の目的語と空所を主語＋be＋補語に置き換えてみる。その関係が結果・維持・評価の内容なら形容詞を検討する。"
+  },
+  {
+   "id": "P5-POS-0098",
+   "summary": "the warehouse hallways が「安全だ」という関係を作る目的格補語は safe。",
+   "steps": [
+    {
+     "focus": "made",
+     "why": "made の後で「何を」に当たる範囲を探す。目的語の末尾を決めると、空所が動作の仕方を示すのか、対象の状態を示すのか比べられる。"
+    },
+    {
+     "focus": "the warehouse hallways",
+     "why": "センサーを設置した結果、通路が安全になった。設置作業を安全に行ったという意味とは区別する。"
+    }
+   ],
+   "wrong": {
+    "A": "safely は副詞。made の仕方を修飾する読みでは、the warehouse hallways が「安全だ」と説明するという目的語と補語の関係が作れない。",
+    "B": "safety は名詞。the warehouse hallways そのものをこの名詞と同一視することになり、対象の状態や評価を表せない。",
+    "C": "safeness は名詞。the warehouse hallways そのものをこの名詞と同一視することになり、対象の状態や評価を表せない。"
+   },
+   "transfer": "動詞の後の目的語と空所を主語＋be＋補語に置き換えてみる。その関係が結果・維持・評価の内容なら形容詞を検討する。"
+  },
+  {
+   "id": "P5-POS-0099",
+   "summary": "予約作業全体の難易度を述べるので、makes の目的格補語に manageable を使う。",
+   "steps": [
+    {
+     "focus": "makes",
+     "why": "booking はここでは動名詞。with hotel transfers までをまとめて「何を容易にするか」と考える。"
+    },
+    {
+     "focus": "booking multi-city flights with hotel transfers",
+     "why": "役員にとって扱いやすくなるのは予約作業全体。booking … is manageable と言い換えられる。"
+    }
+   ],
+   "wrong": {
+    "A": "manage は原形。予約する行為そのものが何かを管理するという読みになり、予約の難易度を表せない。",
+    "B": "management は名詞。booking multi-city flights with hotel transfers そのものをこの名詞と同一視することになり、対象の状態や評価を表せない。",
+    "D": "manageably は副詞。makes の仕方を修飾する読みでは、booking multi-city flights with hotel transfers が「無理なく行える」と説明するという目的語と補語の関係が作れない。"
+   },
+   "transfer": "動詞の後の目的語と空所を主語＋be＋補語に置き換えてみる。その関係が結果・維持・評価の内容なら形容詞を検討する。"
+  },
+  {
+   "id": "P5-POS-0100",
+   "summary": "the emergency backup generators が「稼働中だ」という関係を作る目的格補語は active。",
+   "steps": [
+    {
+     "focus": "keep",
+     "why": "keep の後で「何を」に当たる範囲を探す。目的語の末尾を決めると、空所が動作の仕方を示すのか、対象の状態を示すのか比べられる。"
+    },
+    {
+     "focus": "the emergency backup generators",
+     "why": "改修中に維持すべきなのは発電機の稼働状態。keep の後で generators are active の関係を作る。"
+    }
+   ],
+   "wrong": {
+    "A": "act は動詞の原形。the emergency backup generators 自体がその動作をする読みにならず、状態を示す形容詞が必要になる。",
+    "C": "actively は副詞。keep の仕方を修飾する読みでは、the emergency backup generators が「稼働中だ」と説明するという目的語と補語の関係が作れない。",
+    "D": "activity は名詞。the emergency backup generators そのものをこの名詞と同一視することになり、対象の状態や評価を表せない。"
+   },
+   "transfer": "動詞の後の目的語と空所を主語＋be＋補語に置き換えてみる。その関係が結果・維持・評価の内容なら形容詞を検討する。"
+  },
+  {
+   "id": "P5-POS-0102",
+   "summary": "the downtown showroom が「暗い」という関係を作る目的格補語は dark。",
+   "steps": [
+    {
+     "focus": "left",
+     "why": "left の後で「何を」に当たる範囲を探す。目的語の末尾を決めると、空所が動作の仕方を示すのか、対象の状態を示すのか比べられる。"
+    },
+    {
+     "focus": "the downtown showroom",
+     "why": "for nearly forty minutes は状態の継続時間。停電でショールームが暗いままになったことを示す。"
+    }
+   ],
+   "wrong": {
+    "A": "darkly は副詞。left の仕方を修飾する読みでは、the downtown showroom が「暗い」と説明するという目的語と補語の関係が作れない。",
+    "B": "darkness は名詞。the downtown showroom そのものをこの名詞と同一視することになり、対象の状態や評価を表せない。",
+    "C": "darken は「暗くなる・する」という動詞。left の目的語に原形を続ける形では停電後に残った状態を示せない。"
+   },
+   "transfer": "動詞の後の目的語と空所を主語＋be＋補語に置き換えてみる。その関係が結果・維持・評価の内容なら形容詞を検討する。"
+  },
+  {
+   "id": "P5-POS-0103",
+   "summary": "the revised assembly manual が「理解しやすい」という関係を作る目的格補語は understandable。",
+   "steps": [
+    {
+     "focus": "found",
+     "why": "found の後で「何を」に当たる範囲を探す。目的語の末尾を決めると、空所が動作の仕方を示すのか、対象の状態を示すのか比べられる。"
+    },
+    {
+     "focus": "the revised assembly manual",
+     "why": "技術経験がなくても理解できたという評価。理解する人は作業者で、理解される対象はマニュアルになる。"
+    }
+   ],
+   "wrong": {
+    "A": "understand は「理解する」という動詞。マニュアル自身が何かを理解するわけではなく、found の目的語に原形を続ける構文でもない。",
+    "C": "understandably は副詞。found の仕方を修飾する読みでは、the revised assembly manual が「理解しやすい」と説明するという目的語と補語の関係が作れない。",
+    "D": "understanding は形容詞なら「理解のある」という人の態度を指す。マニュアルが読者に理解されやすい意味にはならない。"
+   },
+   "transfer": "動詞の後の目的語と空所を主語＋be＋補語に置き換えてみる。その関係が結果・維持・評価の内容なら形容詞を検討する。"
+  },
+  {
+   "id": "P5-POS-0104",
+   "summary": "合併条件が成長に有利だと評価するので、terms の補語に favorable を置く。",
+   "steps": [
+    {
+     "focus": "considered",
+     "why": "considered の後で「何を」に当たる範囲を探す。目的語の末尾を決めると、空所が動作の仕方を示すのか、対象の状態を示すのか比べられる。"
+    },
+    {
+     "focus": "the proposed terms of the regional merger",
+     "why": "the proposed terms of the regional merger が「有利だ」という関係になる。目的語に状態や評価を結びつける補語なので形容詞を置く。"
+    }
+   ],
+   "wrong": {
+    "A": "favor は「支持する」という動詞か「好意」という名詞。条件が成長に有利だという評価には favorable to を使う。",
+    "B": "favorably は副詞。considered の仕方を修飾する読みでは、the proposed terms of the regional merger が「有利だ」と説明するという目的語と補語の関係が作れない。",
+    "D": "favoring は「〜を支持している」という能動の形。直接目的語を取るので、後ろの to long-term growth とつながらない。"
+   },
+   "transfer": "動詞の後の目的語と空所を主語＋be＋補語に置き換えてみる。その関係が結果・維持・評価の内容なら形容詞を検討する。"
+  },
+  {
+   "id": "P5-POS-0105",
+   "summary": "it は to verify 以下を指す仮目的語。その行為を評価する形容詞 practical が合う。",
+   "steps": [
+    {
+     "focus": "found",
+     "why": "it が何を指すかを後ろの to verify まで読んで確かめる。具体的な名詞を探すより、評価されている行為を特定する。"
+    },
+    {
+     "focus": "it",
+     "why": "it は仮目的語で、実際の評価対象は全領収書を確認すること。it is practical to verify … の関係を作る。"
+    }
+   ],
+   "wrong": {
+    "B": "practice は名詞。it そのものをこの名詞と同一視することになり、対象の状態や評価を表せない。",
+    "C": "practically は副詞。found の仕方を修飾する読みでは、it が「現実的だ」と説明するという目的語と補語の関係が作れない。",
+    "D": "practicality は名詞。it そのものをこの名詞と同一視することになり、対象の状態や評価を表せない。"
+   },
+   "transfer": "find it … to do では、to 以下を「〜すること」として主語に戻し、それがどんな評価を受けているかを確かめる。"
+  },
+  {
+   "id": "P5-POS-0106",
+   "summary": "exhibitors は「参加する」側なので、現在分詞 participating で限定する。",
+   "steps": [
+    {
+     "focus": "must set up",
+     "why": "must set up が文の述語の中心。まず exhibitors の範囲を見て、空所が別の述語なのか、この名詞を限定する語なのかを決める。"
+    },
+    {
+     "focus": "exhibitors",
+     "why": "exhibitors は「参加する」側。名詞と動作の関係が能動なので、現在分詞で名詞を説明する。"
+    }
+   ],
+   "wrong": {
+    "A": "participate は原形。must set up がすでに文の動詞で、ここに原形を並べる接続詞も、原形を導く助動詞もない。",
+    "C": "participated は過去形なら述語が重なり、分詞としても自動詞 participate で「参加させられた出展者」とは表せない。",
+    "D": "participation は参加という行為を表す名詞。出展者自身が参加するという能動の関係を示すには participating を使う。"
+   },
+   "transfer": "名詞を主語にして関係節に戻す。名詞が行う動作なら能動の -ing、名詞が受ける動作なら受け身の過去分詞を検討する。"
+  },
+  {
+   "id": "P5-POS-0107",
+   "summary": "contracts は「署名される」側なので、過去分詞 signed で限定する。",
+   "steps": [
+    {
+     "focus": "store",
+     "why": "store が文の述語の中心。まず contracts の範囲を見て、空所が別の述語なのか、この名詞を限定する語なのかを決める。"
+    },
+    {
+     "focus": "contracts",
+     "why": "by both parties が署名する人を示す。契約書を主語にすれば contracts that were signed という受け身になる。"
+    }
+   ],
+   "wrong": {
+    "A": "sign は原形。store がすでに文の動詞で、ここに原形を並べる接続詞も、原形を導く助動詞もない。",
+    "B": "signing は現在分詞。contracts 自体が動作をする読みになり、「署名される」という受け身の関係が逆になる。",
+    "D": "signature は名詞。contracts の後ろに名詞を並べても、どれが「署名される」ものかを限定する受け身の意味は出せない。"
+   },
+   "transfer": "名詞を主語にして関係節に戻す。名詞が行う動作なら能動の -ing、名詞が受ける動作なら受け身の過去分詞を検討する。"
+  },
+  {
+   "id": "P5-POS-0108",
+   "summary": "the conveyor belt は「損傷を受けた」側なので、過去分詞 damaged で限定する。",
+   "steps": [
+    {
+     "focus": "replaced",
+     "why": "replaced が文の述語の中心。まず the conveyor belt の範囲を見て、空所が別の述語なのか、この名詞を限定する語なのかを決める。"
+    },
+    {
+     "focus": "the conveyor belt",
+     "why": "the conveyor belt は「損傷を受けた」側。名詞と動作の関係が受け身なので、過去分詞で名詞を説明する。"
+    }
+   ],
+   "wrong": {
+    "A": "damage は原形。replaced がすでに文の動詞で、ここに原形を並べる接続詞も、原形を導く助動詞もない。",
+    "B": "damaging は現在分詞。the conveyor belt 自体が動作をする読みになり、「損傷を受けた」という受け身の関係が逆になる。",
+    "C": "damages は動詞なら三人称単数形で、replaced と述語が重なる。名詞の damages は通常「損害賠償金」で、ベルトの状態を示せない。"
+   },
+   "transfer": "名詞を主語にして関係節に戻す。名詞が行う動作なら能動の -ing、名詞が受ける動作なら受け身の過去分詞を検討する。"
+  },
+  {
+   "id": "P5-POS-0109",
+   "summary": "the boxes は「ラベルを貼られた」側なので、過去分詞 labeled で限定する。",
+   "steps": [
+    {
+     "focus": "placed",
+     "why": "placed が文の述語の中心。まず the boxes の範囲を見て、空所が別の述語なのか、この名詞を限定する語なのかを決める。"
+    },
+    {
+     "focus": "the boxes",
+     "why": "with a red sticker は箱に付けた印を示す。箱は印を付ける対象なので boxes that were labeled と読める。"
+    }
+   ],
+   "wrong": {
+    "B": "label は原形。placed がすでに文の動詞で、ここに原形を並べる接続詞も、原形を導く助動詞もない。",
+    "C": "labeling は現在分詞。the boxes 自体が動作をする読みになり、「ラベルを貼られた」という受け身の関係が逆になる。",
+    "D": "labels は動詞なら三人称単数形。placed と別の述語をつなぐ語がなく、名詞としてもthe boxes を「ラベルを貼られた」側と示すことはできない。"
+   },
+   "transfer": "名詞を主語にして関係節に戻す。名詞が行う動作なら能動の -ing、名詞が受ける動作なら受け身の過去分詞を検討する。"
+  },
+  {
+   "id": "P5-POS-0110",
+   "summary": "Products は「購入された」側なので、過去分詞 purchased で限定する。",
+   "steps": [
+    {
+     "focus": "are not covered",
+     "why": "are not covered が文の述語の中心。まず Products の範囲を見て、空所が別の述語なのか、この名詞を限定する語なのかを決める。"
+    },
+    {
+     "focus": "Products",
+     "why": "Products は「購入された」側。名詞と動作の関係が受け身なので、過去分詞で名詞を説明する。"
+    }
+   ],
+   "wrong": {
+    "A": "purchase は原形。are not covered がすでに文の動詞で、ここに原形を並べる接続詞も、原形を導く助動詞もない。",
+    "B": "purchasing は現在分詞。Products 自体が動作をする読みになり、「購入された」という受け身の関係が逆になる。",
+    "D": "purchases は動詞なら三人称単数形。are not covered と別の述語をつなぐ語がなく、名詞としてもProducts を「購入された」側と示すことはできない。"
+   },
+   "transfer": "名詞を主語にして関係節に戻す。名詞が行う動作なら能動の -ing、名詞が受ける動作なら受け身の過去分詞を検討する。"
+  },
+  {
+   "id": "P5-POS-0111",
+   "summary": "Passengers は「搭乗する」側なので、現在分詞 boarding で限定する。",
+   "steps": [
+    {
+     "focus": "must present",
+     "why": "must present が文の述語の中心。まず Passengers の範囲を見て、空所が別の述語なのか、この名詞を限定する語なのかを決める。"
+    },
+    {
+     "focus": "Passengers",
+     "why": "Passengers は「搭乗する」側。名詞と動作の関係が能動なので、現在分詞で名詞を説明する。"
+    }
+   ],
+   "wrong": {
+    "A": "board は原形。must present がすでに文の動詞で、ここに原形を並べる接続詞も、原形を導く助動詞もない。",
+    "C": "boarded は受け身なら係員が搭乗させた乗客を指す。搭乗口でこれから書類を示す乗客自身の動作には boarding が自然。",
+    "D": "boards は動詞なら三人称単数形。must present と別の述語をつなぐ語がなく、名詞としてもPassengers を「搭乗する」側と示すことはできない。"
+   },
+   "transfer": "名詞を主語にして関係節に戻す。名詞が行う動作なら能動の -ing、名詞が受ける動作なら受け身の過去分詞を検討する。"
+  },
+  {
+   "id": "P5-POS-0112",
+   "summary": "invoices は「承認される」側なので、過去分詞 approved で限定する。",
+   "steps": [
+    {
+     "focus": "will be included",
+     "why": "will be included が文の述語の中心。まず invoices の範囲を見て、空所が別の述語なのか、この名詞を限定する語なのかを決める。"
+    },
+    {
+     "focus": "invoices",
+     "why": "by the regional manager が承認者を明示する。請求書は承認を受けるので invoices that are approved と言い換えられる。"
+    }
+   ],
+   "wrong": {
+    "A": "approve は原形。will be included がすでに文の動詞で、ここに原形を並べる接続詞も、原形を導く助動詞もない。",
+    "B": "approving は現在分詞。invoices 自体が動作をする読みになり、「承認される」という受け身の関係が逆になる。",
+    "C": "approval は名詞。invoices の後ろに名詞を並べても、どれが「承認される」ものかを限定する受け身の意味は出せない。"
+   },
+   "transfer": "名詞を主語にして関係節に戻す。名詞が行う動作なら能動の -ing、名詞が受ける動作なら受け身の過去分詞を検討する。"
+  },
+  {
+   "id": "P5-POS-0113",
+   "summary": "The architectural firm は「設計する」側なので、現在分詞 designing で限定する。",
+   "steps": [
+    {
+     "focus": "has won",
+     "why": "has won が文の述語の中心。まず The architectural firm の範囲を見て、空所が別の述語なのか、この名詞を限定する語なのかを決める。"
+    },
+    {
+     "focus": "The architectural firm",
+     "why": "the new research wing が設計の目的語。会社は設計を行う側なので、firm that is designing と言い換えられる。"
+    }
+   ],
+   "wrong": {
+    "B": "design は原形。has won がすでに文の動詞で、ここに原形を並べる接続詞も、原形を導く助動詞もない。",
+    "C": "designed は過去形なら has won と述語が重なる。受け身の分詞なら設計対象の the new research wing が後ろに残ってしまう。",
+    "D": "designs は動詞なら三人称単数形。has won と別の述語をつなぐ語がなく、名詞としてもThe architectural firm を「設計する」側と示すことはできない。"
+   },
+   "transfer": "名詞を主語にして関係節に戻す。名詞が行う動作なら能動の -ing、名詞が受ける動作なら受け身の過去分詞を検討する。"
+  },
+  {
+   "id": "P5-POS-0114",
+   "summary": "方策に励まされた管理職の気持ちを述べるので、felt encouraged とする。",
+   "steps": [
+    {
+     "focus": "felt",
+     "why": "felt の後では、主語の気持ちと、その気持ちを生むものの性質を区別する。by 以下に原因が示されている。"
+    },
+    {
+     "focus": "First-time managers",
+     "why": "交渉の方策が管理職を勇気づけた。管理職を主語にすると働きかけを受ける側なので encouraged を使う。"
+    }
+   ],
+   "wrong": {
+    "A": "encourage は原形。felt がすでに文の動詞で、ここに原形を並べる接続詞も、原形を導く助動詞もない。",
+    "B": "encouraging は誰かを励ます側の性質を示す。by 以下の方策から励みを得た管理職の気持ちには合わない。",
+    "D": "encouragement は励ましという名詞。励みを感じたという名詞の読みでは、原因を示す by 以下との結びつきが不自然になる。"
+   },
+   "transfer": "感情を表す分詞は「何が誰をそうさせたか」に戻す。刺激を与える側なら -ing、影響を受けた側なら過去分詞を試す。"
+  },
+  {
+   "id": "P5-POS-0115",
+   "summary": "revenue figures は「人を喜ばせる」側なので、現在分詞 pleasing で限定する。",
+   "steps": [
+    {
+     "focus": "welcomed",
+     "why": "the と revenue figures の間なので、数字の性質を説明する語を探す。喜ぶ主体は数字か株主かを考える。"
+    },
+    {
+     "focus": "revenue figures",
+     "why": "revenue figures は「人を喜ばせる」側。名詞と動作の関係が能動なので、現在分詞で名詞を説明する。"
+    }
+   ],
+   "wrong": {
+    "A": "please は原形。welcomed がすでに文の動詞で、ここに原形を並べる接続詞も、原形を導く助動詞もない。",
+    "C": "pleased は満足を感じる側を表す。売上の数字自体が喜びを感じるという読みになる。",
+    "D": "pleasure は喜びという名詞。数字が株主に喜びをもたらすという性質は pleasing で表す。"
+   },
+   "transfer": "感情を表す分詞では、何が誰に影響したかを考える。刺激を与える側なら -ing、感情を抱く側なら過去分詞が候補になる。"
+  },
+  {
+   "id": "P5-POS-0116",
+   "summary": "品ぞろえに満足したのは客。seemed satisfied with でその様子を表す。",
+   "steps": [
+    {
+     "focus": "seemed",
+     "why": "seemed の後は買い物客の様子を示す補語。with 以下が満足の対象なのか、満足を感じる人なのかを区別する。"
+    },
+    {
+     "focus": "Local shoppers",
+     "why": "品ぞろえを評価したのは客。客の満足した様子を be satisfied with と同じ形で表す。"
+    }
+   ],
+   "wrong": {
+    "A": "satisfy は原形。seemed がすでに文の動詞で、ここに原形を並べる接続詞も、原形を導く助動詞もない。",
+    "B": "satisfying は満足感を与える側を示す。品ぞろえに満足した買い物客の気持ちを表せない。",
+    "C": "satisfaction は「満足」という名詞。客そのものが満足という概念だという関係にはならない。"
+   },
+   "transfer": "感情を表す分詞では、何が誰に影響したかを考える。刺激を与える側なら -ing、感情を抱く側なら過去分詞が候補になる。"
+  },
+  {
+   "id": "P5-POS-0117",
+   "summary": "顧客が感銘を受けた状態を表すため、left の目的格補語に impressed を置く。",
+   "steps": [
+    {
+     "focus": "left",
+     "why": "left の目的語は clients まで。visibly が強めるのは実演後の顧客の様子なので、感情の向きを考える。"
+    },
+    {
+     "focus": "prospective enterprise clients",
+     "why": "速度で人を感心させたのは実演。顧客はその影響を受けたので、clients were impressed の関係になる。"
+    }
+   ],
+   "wrong": {
+    "B": "impress は原形。left がすでに文の動詞で、ここに原形を並べる接続詞も、原形を導く助動詞もない。",
+    "C": "impressing は人に感銘を与える動作を表す。顧客が誰かを感心させるという読みでは実演の効果が伝わらない。",
+    "D": "impression は「印象」という名詞。visibly で名詞を直接強めることはできず、顧客の状態にもならない。"
+   },
+   "transfer": "感情を表す分詞では、何が誰に影響したかを考える。刺激を与える側なら -ing、感情を抱く側なら過去分詞が候補になる。"
+  },
+  {
+   "id": "P5-POS-0118",
+   "summary": "倉庫は通りから見られる側。過去分詞 Viewed で視点を添える。",
+   "steps": [
+    {
+     "focus": "resembles",
+     "why": "文頭の句に主語がないので、コンマ直後の主語を補ってみる。通りから見るのは誰か、見られるのは何かを判定する。"
+    },
+    {
+     "focus": "the newly renovated brick warehouse",
+     "why": "倉庫は通りから見られる建物。When the warehouse is viewed from the street と補えるため過去分詞を使う。"
+    }
+   ],
+   "wrong": {
+    "A": "View は命令形なら「眺めなさい」となり、目的語もなく、続く主節に視点を添える構造にならない。",
+    "B": "Viewing は倉庫自身が通りから何かを見る読みになる。Viewing を使うなら、主節の主語には見物人など見る側を置く。",
+    "D": "Views は動詞なら三人称単数形。resembles と別の述語をつなぐ語がなく、名詞としてもthe newly renovated brick warehouse を「眺められる」側と示すことはできない。"
+   },
+   "transfer": "文頭の分詞句に主語がなければ主節の主語を補う。その主語が動作をすれば -ing、動作を受ければ過去分詞を試す。"
+  },
+  {
+   "id": "P5-POS-0119",
+   "summary": "需要を予測したのは主節の主語である企業。能動の Anticipating で理由を添える。",
+   "steps": [
+    {
+     "focus": "decided",
+     "why": "文頭のまとまりの後にコンマと主節がある。主節の主語を補い、strong demand がどの動作の目的語かを見る。"
+    },
+    {
+     "focus": "the logistics firm",
+     "why": "物流会社が需要を予想したので、the firm anticipated strong demand と読める。理由を添える能動の分詞句にする。"
+    }
+   ],
+   "wrong": {
+    "A": "Anticipate は原形。命令文なら「予想せよ」となり、企業が拠点開設を決めた理由を添える形にならない。",
+    "C": "Anticipated は anticipated demand なら「予想された需要」。ここではコンマの前が名詞句だけになり、会社が需要を予測したという理由を示せない。",
+    "D": "Anticipation は名詞。「需要を見越して」とするには in anticipation of strong demand の形が必要。"
+   },
+   "transfer": "文頭の分詞句では主節の主語と直後の目的語を組み合わせる。「主語が目的語を〜する」と読めれば現在分詞を試す。"
+  },
+  {
+   "id": "P5-POS-0121",
+   "summary": "for に続く目的語として「保護」を表す名詞 protection が合う。",
+   "steps": [
+    {
+     "focus": "for {{gap}}",
+     "why": "for で始まる前置詞句の終わりを探す。後続の when handling が何を説明するかを見れば、空所だけで目的語になる必要があるかがわかる。"
+    },
+    {
+     "focus": "when handling",
+     "why": "when handling は後ろから情報を添える。for に「保護」を表す名詞を続けると、前置詞句が成立する。"
+    }
+   ],
+   "wrong": {
+    "A": "protect は動詞の原形。ここは動作を述べる位置ではなく、for に続いて「保護」を指す名詞の役割を担えない。",
+    "B": "protective は形容詞。後ろに説明対象の名詞がなく、for に続いて「保護」を指す名詞の役割を担えない。",
+    "D": "protectively は副詞。動作の仕方などを示すため、for に続いて「保護」を指す名詞の役割を担えない。"
+   },
+   "transfer": "前置詞の後は名詞句か動名詞句を探す。形容詞だけで止まっていないか、動名詞なら必要な目的語が続くかを確かめる。"
+  },
+  {
+   "id": "P5-POS-0122",
+   "summary": "upon に続く目的語として「確認」を表す名詞 verification が合う。",
+   "steps": [
+    {
+     "focus": "upon",
+     "why": "upon で始まる前置詞句の終わりを探す。後続の of a valid credit card number が何を説明するかを見れば、空所だけで目的語になる必要があるかがわかる。"
+    },
+    {
+     "focus": "of a valid credit card number",
+     "why": "upon は「〜するとすぐに」。番号は of が導く確認対象なので、確認という行為を名詞で表す。"
+    }
+   ],
+   "wrong": {
+    "A": "verify は動詞の原形。ここは動作を述べる位置ではなく、upon に続いて「確認」を指す名詞の役割を担えない。",
+    "C": "verified は過去形・過去分詞。この位置に修飾先の名詞がなく、upon に続いて「確認」を指す名詞の役割を担えない。",
+    "D": "verifies は三人称単数の動詞。前置詞 upon の目的語にはならず、確認対象を of で続ける形にも合わない。"
+   },
+   "transfer": "前置詞の後は名詞句か動名詞句を探す。形容詞だけで止まっていないか、動名詞なら必要な目的語が続くかを確かめる。"
+  },
+  {
+   "id": "P5-POS-0123",
+   "summary": "without に続く目的語として「違約金」を表す名詞 penalty が合う。",
+   "steps": [
+    {
+     "focus": "without",
+     "why": "without で始まる前置詞句の終わりを探す。後続の within twenty-four hours が何を説明するかを見れば、空所だけで目的語になる必要があるかがわかる。"
+    },
+    {
+     "focus": "within twenty-four hours",
+     "why": "within twenty-four hours は後ろから情報を添える。without に「違約金」を表す名詞を続けると、前置詞句が成立する。"
+    }
+   ],
+   "wrong": {
+    "A": "penalize は動詞の原形。ここは動作を述べる位置ではなく、without に続いて「違約金」を指す名詞の役割を担えない。",
+    "B": "penalized は過去分詞。罰せられずにと動詞で表すには without being penalized とする。",
+    "C": "penalizes は三人称単数の動詞。without の直後に主語のない述語を置くことはできない。"
+   },
+   "transfer": "前置詞の後は名詞句か動名詞句を探す。形容詞だけで止まっていないか、動名詞なら必要な目的語が続くかを確かめる。"
+  },
+  {
+   "id": "P5-POS-0124",
+   "summary": "through に続く目的語として「監督」を表す名詞 supervision が合う。",
+   "steps": [
+    {
+     "focus": "through",
+     "why": "through で始まる前置詞句の終わりを探す。後続の by senior plant engineers が何を説明するかを見れば、空所だけで目的語になる必要があるかがわかる。"
+    },
+    {
+     "focus": "by senior plant engineers",
+     "why": "by senior plant engineers は後ろから情報を添える。through に「監督」を表す名詞を続けると、前置詞句が成立する。"
+    }
+   ],
+   "wrong": {
+    "B": "supervise は動詞の原形。ここは動作を述べる位置ではなく、through に続いて「監督」を指す名詞の役割を担えない。",
+    "C": "supervised は過去分詞。指導を受けることを動詞で表すなら through being supervised とする。",
+    "D": "supervisory は形容詞。後ろに説明対象の名詞がなく、through に続いて「監督」を指す名詞の役割を担えない。"
+   },
+   "transfer": "前置詞の後は名詞句か動名詞句を探す。形容詞だけで止まっていないか、動名詞なら必要な目的語が続くかを確かめる。"
+  },
+  {
+   "id": "P5-POS-0125",
+   "summary": "for emergency に続く目的語として「補償」を表す名詞 compensation が合う。",
+   "steps": [
+    {
+     "focus": "for emergency",
+     "why": "for emergency で始まる前置詞句の終わりを探す。後続の following last month's severe storm が何を説明するかを見れば、空所だけで目的語になる必要があるかがわかる。"
+    },
+    {
+     "focus": "following last month's severe storm",
+     "why": "apply for の後は申請対象。emergency は補償の種類を示し、following 以下はその背景を示す。"
+    }
+   ],
+   "wrong": {
+    "A": "compensate は動詞の原形。ここは動作を述べる位置ではなく、for emergency に続いて「補償」を指す名詞の役割を担えない。",
+    "B": "compensatory は形容詞。後ろに説明対象の名詞がなく、for emergency に続いて「補償」を指す名詞の役割を担えない。",
+    "D": "compensated は過去形・過去分詞。この位置に修飾先の名詞がなく、for emergency に続いて「補償」を指す名詞の役割を担えない。"
+   },
+   "transfer": "前置詞の後は名詞句か動名詞句を探す。形容詞だけで止まっていないか、動名詞なら必要な目的語が続くかを確かめる。"
+  },
+  {
+   "id": "P5-POS-0126",
+   "summary": "for personal に続く目的語として「安全」を表す名詞 safety が合う。",
+   "steps": [
+    {
+     "focus": "for personal",
+     "why": "for personal で始まる前置詞句の終わりを探す。後続の during the plant tour が何を説明するかを見れば、空所だけで目的語になる必要があるかがわかる。"
+    },
+    {
+     "focus": "during the plant tour",
+     "why": "during the plant tour は後ろから情報を添える。for personal に「安全」を表す名詞を続けると、前置詞句が成立する。"
+    }
+   ],
+   "wrong": {
+    "A": "safe は形容詞。後ろに説明対象の名詞がなく、for personal に続いて「安全」を指す名詞の役割を担えない。",
+    "C": "safely は副詞。動作の仕方などを示すため、for personal に続いて「安全」を指す名詞の役割を担えない。",
+    "D": "safer は形容詞の比較級。personal と重ねても「個人の安全」を指す中心の名詞がない。"
+   },
+   "transfer": "前置詞の後は名詞句か動名詞句を探す。形容詞だけで止まっていないか、動名詞なら必要な目的語が続くかを確かめる。"
+  },
+  {
+   "id": "P5-POS-0127",
+   "summary": "with clear に続く目的語として「自信」を表す名詞 confidence が合う。",
+   "steps": [
+    {
+     "focus": "with clear",
+     "why": "with clear で始まる前置詞句の終わりを探す。後続の about the company が何を説明するかを見れば、空所だけで目的語になる必要があるかがわかる。"
+    },
+    {
+     "focus": "about the company",
+     "why": "about 以下は話題を示す。話し方は with confidence と表し、その自信を clear が修飾する。"
+    }
+   ],
+   "wrong": {
+    "A": "confident は形容詞。後ろに説明対象の名詞がなく、with clear に続いて「自信」を指す名詞の役割を担えない。",
+    "B": "confidently は副詞。動作の仕方などを示すため、with clear に続いて「自信」を指す名詞の役割を担えない。",
+    "C": "confide は動詞の原形。ここは動作を述べる位置ではなく、with clear に続いて「自信」を指す名詞の役割を担えない。"
+   },
+   "transfer": "前置詞の後は名詞句か動名詞句を探す。形容詞だけで止まっていないか、動名詞なら必要な目的語が続くかを確かめる。"
+  },
+  {
+   "id": "P5-POS-0128",
+   "summary": "risk of に続く目的語として「支障」を表す名詞 disruption が合う。",
+   "steps": [
+    {
+     "focus": "risk of",
+     "why": "risk of で始まる前置詞句の終わりを探す。後続の to daytime operations が何を説明するかを見れば、空所だけで目的語になる必要があるかがわかる。"
+    },
+    {
+     "focus": "to daytime operations",
+     "why": "to 以下は支障が及ぶ対象。risk of の後で「業務への支障」とするには disruption to を使う。"
+    }
+   ],
+   "wrong": {
+    "B": "disrupt は動詞の原形。ここは動作を述べる位置ではなく、risk of に続いて「支障」を指す名詞の役割を担えない。",
+    "C": "disruptive は形容詞。後ろに説明対象の名詞がなく、risk of に続いて「支障」を指す名詞の役割を担えない。",
+    "D": "disrupted は過去形・過去分詞。この位置に修飾先の名詞がなく、risk of に続いて「支障」を指す名詞の役割を担えない。"
+   },
+   "transfer": "前置詞の後は名詞句か動名詞句を探す。形容詞だけで止まっていないか、動名詞なら必要な目的語が続くかを確かめる。"
+  },
+  {
+   "id": "P5-POS-0129",
+   "summary": "subject to に続く目的語として「検査」を表す名詞 examination が合う。",
+   "steps": [
+    {
+     "focus": "subject to",
+     "why": "to の後に動詞の原形を置く前に、前の subject と合わせて「〜の対象となる」という表現かを確かめる。"
+    },
+    {
+     "focus": "by customs officials",
+     "why": "by 以下は検査する人を示す。be subject to の後に対象となる手続きを名詞で置く。"
+    }
+   ],
+   "wrong": {
+    "A": "examine は動詞の原形。ここは動作を述べる位置ではなく、subject to に続いて「検査」を指す名詞の役割を担えない。",
+    "B": "examined は過去形・過去分詞。この位置に修飾先の名詞がなく、subject to に続いて「検査」を指す名詞の役割を担えない。",
+    "D": "examines は三人称単数の動詞。subject to の to は前置詞なので、その後に述語動詞は置けない。"
+   },
+   "transfer": "前置詞の後は名詞句か動名詞句を探す。形容詞だけで止まっていないか、動名詞なら必要な目的語が続くかを確かめる。"
+  },
+  {
+   "id": "P5-POS-0130",
+   "summary": "prior to に続く目的語として「更新」を表す名詞 renewal が合う。",
+   "steps": [
+    {
+     "focus": "prior to",
+     "why": "prior to は「〜より前に」。to が不定詞の印かどうかは、後ろの of が契約をどう結びつけるかで判断できる。"
+    },
+    {
+     "focus": "of the five-year distribution deal",
+     "why": "of the five-year distribution deal は後ろから情報を添える。prior to に「更新」を表す名詞を続けると、前置詞句が成立する。"
+    }
+   ],
+   "wrong": {
+    "A": "renew は動詞の原形。ここは動作を述べる位置ではなく、prior to に続いて「更新」を指す名詞の役割を担えない。",
+    "C": "renewed は過去形・過去分詞。この位置に修飾先の名詞がなく、prior to に続いて「更新」を指す名詞の役割を担えない。",
+    "D": "renews は三人称単数の動詞。prior to は前置詞句を導くため、直後に現在形の述語を置けない。"
+   },
+   "transfer": "前置詞の後は名詞句か動名詞句を探す。形容詞だけで止まっていないか、動名詞なら必要な目的語が続くかを確かめる。"
+  },
+  {
+   "id": "P5-POS-0131",
+   "summary": "「成長目標」を表す growth target では名詞 growth を前に置く。",
+   "steps": [
+    {
+     "focus": "an ambitious",
+     "why": "target が名詞句の中心。前の an ambitious を手がかりに、空所が性質を加えるのか、何に関する target かを指定するのか考える。"
+    },
+    {
+     "focus": "target",
+     "why": "ここで必要なのは「成長目標」という種類の指定。名詞を前に置き、growth target で一つのまとまりにする。"
+    }
+   ],
+   "wrong": {
+    "A": "grow は動詞の原形。ここには新しい述語や不定詞を作る手がかりがなく、target の種類を「成長目標」と示すこともできない。",
+    "B": "growing は「拡大している」と目標自体の変化を表す。達成を目指す指標が成長だという意味は出ない。",
+    "C": "grown は過去形・過去分詞。動作やその結果を表す形で、target の種類を「成長目標」と示す修飾語にはならない。"
+   },
+   "transfer": "名詞の前で形容詞と名詞が競合したら、「何のための・何に関する」と言い換える。用途や対象を指定するなら名詞の組み合わせを試す。"
+  },
+  {
+   "id": "P5-POS-0132",
+   "summary": "「顧客からの苦情」を表す customer complaint では名詞 customer を前に置く。",
+   "steps": [
+    {
+     "focus": "each",
+     "why": "complaint が名詞句の中心。前の each を手がかりに、空所が性質を加えるのか、何に関する complaint かを指定するのか考える。"
+    },
+    {
+     "focus": "complaint",
+     "why": "購入者名と注文番号を記録するので、苦情を述べた人の種類を指定する。customer complaint は顧客からの苦情を指す。"
+    }
+   ],
+   "wrong": {
+    "B": "customize は動詞の原形。ここには新しい述語や不定詞を作る手がかりがなく、complaint の種類を「顧客からの苦情」と示すこともできない。",
+    "C": "customizes は三人称単数の動詞。直後の complaint と組み合わせて名詞句を作る位置に、述語の形は置けない。",
+    "D": "customarily は副詞。動詞や形容詞を修飾する形で、名詞 complaint の前に置いてその性質を直接説明することはできない。"
+   },
+   "transfer": "名詞の前で形容詞と名詞が競合したら、「何のための・何に関する」と言い換える。用途や対象を指定するなら名詞の組み合わせを試す。"
+  },
+  {
+   "id": "P5-POS-0133",
+   "summary": "「在庫記録の正確さ」を表す inventory accuracy では名詞 inventory を前に置く。",
+   "steps": [
+    {
+     "focus": "barcode tracking system",
+     "why": "accuracy が名詞句の中心。前の barcode tracking system を手がかりに、空所が性質を加えるのか、何に関する accuracy かを指定するのか考える。"
+    },
+    {
+     "focus": "accuracy",
+     "why": "ここで必要なのは「在庫記録の正確さ」という種類の指定。名詞を前に置き、inventory accuracy で一つのまとまりにする。"
+    }
+   ],
+   "wrong": {
+    "A": "invent は動詞の原形。ここには新しい述語や不定詞を作る手がかりがなく、accuracy の種類を「在庫記録の正確さ」と示すこともできない。",
+    "B": "inventive は「独創的な」。バーコードで正確になる対象を示せず、正確さ自体が独創的だという不自然な意味になる。",
+    "D": "invented は過去形・過去分詞。動作やその結果を表す形で、accuracy の種類を「在庫記録の正確さ」と示す修飾語にはならない。"
+   },
+   "transfer": "名詞の前で形容詞と名詞が競合したら、「何のための・何に関する」と言い換える。用途や対象を指定するなら名詞の組み合わせを試す。"
+  },
+  {
+   "id": "P5-POS-0134",
+   "summary": "「経費報告書」を表す expense report では名詞 expense を前に置く。",
+   "steps": [
+    {
+     "focus": "a detailed",
+     "why": "report が名詞句の中心。前の a detailed を手がかりに、空所が性質を加えるのか、何に関する report かを指定するのか考える。"
+    },
+    {
+     "focus": "report",
+     "why": "ここで必要なのは「経費報告書」という種類の指定。名詞を前に置き、expense report で一つのまとまりにする。"
+    }
+   ],
+   "wrong": {
+    "A": "expend は動詞の原形。ここには新しい述語や不定詞を作る手がかりがなく、report の種類を「経費報告書」と示すこともできない。",
+    "C": "expensive は「高価な」。報告書の作成費が高いという読みになり、出張で使った費用を申告する用途を示せない。",
+    "D": "expensively は副詞。動詞や形容詞を修飾する形で、名詞 report の前に置いてその性質を直接説明することはできない。"
+   },
+   "transfer": "名詞の前で形容詞と名詞が競合したら、「何のための・何に関する」と言い換える。用途や対象を指定するなら名詞の組み合わせを試す。"
+  },
+  {
+   "id": "P5-POS-0135",
+   "summary": "「入室証」を表す access badge では名詞 access を前に置く。",
+   "steps": [
+    {
+     "focus": "A temporary",
+     "why": "badge が名詞句の中心。前の A temporary を手がかりに、空所が性質を加えるのか、何に関する badge かを指定するのか考える。"
+    },
+    {
+     "focus": "badge",
+     "why": "unlock が用途を示す。入室を可能にする証明書なので、access badge と名詞を組み合わせる。"
+    }
+   ],
+   "wrong": {
+    "B": "accessible は「利用しやすい」。バッジ自体の使いやすさを示し、扉を開ける権限という用途を表せない。",
+    "C": "accessibly は副詞。動詞や形容詞を修飾する形で、名詞 badge の前に置いてその性質を直接説明することはできない。",
+    "D": "accessed は過去形・過去分詞。動作やその結果を表す形で、badge の種類を「入室証」と示す修飾語にはならない。"
+   },
+   "transfer": "名詞の前で形容詞と名詞が競合したら、「何のための・何に関する」と言い換える。用途や対象を指定するなら名詞の組み合わせを試す。"
+  },
+  {
+   "id": "P5-POS-0136",
+   "summary": "「受付カウンター」を表す registration counter では名詞 registration を前に置く。",
+   "steps": [
+    {
+     "focus": "main",
+     "why": "counter が名詞句の中心。前の main を手がかりに、空所が性質を加えるのか、何に関する counter かを指定するのか考える。"
+    },
+    {
+     "focus": "counter",
+     "why": "ここで必要なのは「受付カウンター」という種類の指定。名詞を前に置き、registration counter で一つのまとまりにする。"
+    }
+   ],
+   "wrong": {
+    "A": "register は名詞なら登録簿やレジ。参加者がプログラムを受け取る受付業務を指すには registration が自然。",
+    "C": "registered は「登録された」。窓口自体が登録済みという意味になり、参加者の受付場所を示せない。",
+    "D": "registering は窓口自身が何かを登録しているという読み。受付という業務の名称には registration を使う。"
+   },
+   "transfer": "名詞の前で形容詞と名詞が競合したら、「何のための・何に関する」と言い換える。用途や対象を指定するなら名詞の組み合わせを試す。"
+  },
+  {
+   "id": "P5-POS-0137",
+   "summary": "「性能試験」を表す performance testing では名詞 performance を前に置く。",
+   "steps": [
+    {
+     "focus": "strict",
+     "why": "testing が名詞句の中心。前の strict を手がかりに、空所が性質を加えるのか、何に関する testing かを指定するのか考える。"
+    },
+    {
+     "focus": "testing",
+     "why": "ここで必要なのは「性能試験」という種類の指定。名詞を前に置き、performance testing で一つのまとまりにする。"
+    }
+   ],
+   "wrong": {
+    "A": "perform は動詞の原形。ここには新しい述語や不定詞を作る手がかりがなく、testing の種類を「性能試験」と示すこともできない。",
+    "B": "performative は「演技的な」などの性質を表す。機器の性能が試験の対象であることは performance testing で示す。",
+    "D": "performed は過去形・過去分詞。動作やその結果を表す形で、testing の種類を「性能試験」と示す修飾語にはならない。"
+   },
+   "transfer": "名詞の前で形容詞と名詞が競合したら、「何のための・何に関する」と言い換える。用途や対象を指定するなら名詞の組み合わせを試す。"
+  },
+  {
+   "id": "P5-POS-0138",
+   "summary": "「案内所」を表す information booth では名詞 information を前に置く。",
+   "steps": [
+    {
+     "focus": "visit the",
+     "why": "booth が名詞句の中心。前の visit the を手がかりに、空所が性質を加えるのか、何に関する booth かを指定するのか考える。"
+    },
+    {
+     "focus": "booth",
+     "why": "ここで必要なのは「案内所」という種類の指定。名詞を前に置き、information booth で一つのまとまりにする。"
+    }
+   ],
+   "wrong": {
+    "A": "inform は動詞の原形。ここには新しい述語や不定詞を作る手がかりがなく、booth の種類を「案内所」と示すこともできない。",
+    "B": "informative は「有益な情報を与える」という評価。搭乗口を尋ねる施設の名称としては information booth が自然。",
+    "C": "informed は事情をよく知っている状態。設備である booth が知識を持つという意味になってしまう。"
+   },
+   "transfer": "名詞の前で形容詞と名詞が競合したら、「何のための・何に関する」と言い換える。用途や対象を指定するなら名詞の組み合わせを試す。"
+  },
+  {
+   "id": "P5-POS-0139",
+   "summary": "「出勤規定」を表す attendance policy では名詞 attendance を前に置く。",
+   "steps": [
+    {
+     "focus": "the company's",
+     "why": "policy が名詞句の中心。前の the company's を手がかりに、空所が性質を加えるのか、何に関する policy かを指定するのか考える。"
+    },
+    {
+     "focus": "policy",
+     "why": "remote check-in は遠隔勤務の出勤記録に関わる。何についての規定かを attendance で指定する。"
+    }
+   ],
+   "wrong": {
+    "B": "attend は動詞の原形。ここには新しい述語や不定詞を作る手がかりがなく、policy の種類を「出勤規定」と示すこともできない。",
+    "C": "attentive は形容詞。policy 自体の性質を表す読みになり、ここで必要な「出勤規定」という種類を指定できない。",
+    "D": "attended は過去形・過去分詞。動作やその結果を表す形で、policy の種類を「出勤規定」と示す修飾語にはならない。"
+   },
+   "transfer": "名詞の前で形容詞と名詞が競合したら、「何のための・何に関する」と言い換える。用途や対象を指定するなら名詞の組み合わせを試す。"
+  },
+  {
+   "id": "P5-POS-0140",
+   "summary": "保険会社が提供する事故への「補償」を表す名詞 coverage を選ぶ。",
+   "steps": [
+    {
+     "focus": "extended hardware",
+     "why": "extended hardware に続く部分がどこまで一つの名詞句かを調べる。空所の後に中心となる名詞が残っているかが判断の分かれ目になる。"
+    },
+    {
+     "focus": "against accidental damage",
+     "why": "against 以下は補償対象のリスク。保険会社が提供するのは端末を包む物より、損害を補償する保険と読むのが自然。"
+    }
+   ],
+   "wrong": {
+    "A": "covers は名詞なら物理的なカバーを複数指す。保険会社が提供する事故に対する補償範囲を表さない。",
+    "B": "covered は過去形・過去分詞。この位置に修飾先の名詞がなく、extended hardware に続いて「補償」を指す名詞の役割を担えない。",
+    "D": "coverings は表面を覆う物を指す。保険会社が提供する損害への金銭的な保障を指す語ではない。"
+   },
+   "transfer": "所有格・冠詞・形容詞の後では次の前置詞や述語まで読む。そこまでに中心となる名詞がなければ、空所に名詞を補う。"
+  },
+  {
+   "id": "P5-POS-0141",
+   "summary": "unpredictable を「いら立つほど」と修飾するので副詞 frustratingly が合う。",
+   "steps": [
+    {
+     "focus": "made the delivery schedule",
+     "why": "made の目的語は for perishable goods まで。unpredictable がすでに配送予定の状態を表すので、さらに何を加えるか考える。"
+    },
+    {
+     "focus": "{{gap}} unpredictable",
+     "why": "unpredictable に「いら立つほど」と程度を加える。性質や動作をもう一つ並べる位置ではないので、副詞を使う。"
+    }
+   ],
+   "wrong": {
+    "A": "frustrate は動詞の原形。ここには新しい述語や不定詞を作る手がかりがなく、unpredictable に「いら立つほど」と程度を添えることもできない。",
+    "C": "frustrating は「いら立たせる」という形容詞。frustrating and unpredictable なら並列できるが、ここでは予測の難しさの程度を直接修飾する。",
+    "D": "frustration は名詞。名詞同士で種類を示すことはあるが、ここで求めるのは unpredictable に「いら立つほど」と程度を添える働きで、意味が合わない。"
+   },
+   "transfer": "形容詞・分詞・副詞や時を表す句の直前では、どの程度かを補う読みを試す。意味が通ればその表現を修飾できる副詞を選ぶ。"
+  },
+  {
+   "id": "P5-POS-0142",
+   "summary": "support の特徴を「継続的な」と表す形容詞 continual を置く。",
+   "steps": [
+    {
+     "focus": "dedication and",
+     "why": "and が結ぶのは dedication と空所を含む support のまとまり。support を動詞と読む余地があるか、for their まで戻って確認する。"
+    },
+    {
+     "focus": "support",
+     "why": "support が名詞句の中心。「継続的な」とその特徴を直接示す形容詞を置けば、どんな support かが伝わる。"
+    }
+   ],
+   "wrong": {
+    "A": "continue は動詞の原形。ここには新しい述語や不定詞を作る手がかりがなく、support の特徴を「継続的な」と直接表すこともできない。",
+    "B": "continually は副詞。動詞や形容詞を修飾する形で、名詞 support の前に置いてその性質を直接説明することはできない。",
+    "C": "continuation は名詞。名詞同士で種類を示すことはあるが、ここで求めるのは support の特徴を「継続的な」と直接表す働きで、意味が合わない。"
+   },
+   "transfer": "名詞の前では種類を表す名詞と性質を表す形容詞を比べる。動作の仕方ではなく「どんなものか」を表すなら形容詞を試す。"
+  },
+  {
+   "id": "P5-POS-0143",
+   "summary": "installed を「最近」と修飾するので副詞 recently が合う。",
+   "steps": [
+    {
+     "focus": "must pass",
+     "why": "must pass が述語。installed 以下は ducts を後ろから限定し、設置した時期を加える位置が空所になる。"
+    },
+    {
+     "focus": "{{gap}} installed",
+     "why": "installed は「設置された」という過去分詞。設置がいつかを recently で補い、検査対象のダクトを絞る。"
+    }
+   ],
+   "wrong": {
+    "B": "recent は recent installation なら名詞を修飾できる。installed は分詞なので、設置時期を示すには副詞が必要。",
+    "C": "recency は名詞。名詞同士で種類を示すことはあるが、ここで求めるのは installed に「最近」と程度を添える働きで、意味が合わない。",
+    "D": "more recent は比較級の形容詞。「より最近設置された」と分詞を修飾するなら more recently installed とする。"
+   },
+   "transfer": "名詞の後ろにある分詞とその修飾語をまとめ、いつ・どのように行われたかを示すなら副詞を試す。"
+  },
+  {
+   "id": "P5-POS-0144",
+   "summary": "proved の後で主語が「不可欠だ」と説明する補語は形容詞 essential。",
+   "steps": [
+    {
+     "focus": "proved",
+     "why": "that から last spring までを外すと suite proved … が残る。導入した製品にどんな評価が下ったのかを見る。"
+    },
+    {
+     "focus": "for cross-team collaboration",
+     "why": "for cross-team collaboration は対象や条件を補足する部分。主語について「不可欠だ」と述べる中心部分には形容詞が必要になる。"
+    }
+   ],
+   "wrong": {
+    "A": "essence は性質などを名づける名詞。ここで主語そのものをその名詞と同一視すると、主語の状態を「不可欠だ」と表す意味にならない。",
+    "B": "essentially は副詞。動作の仕方や程度を示せても、proved の後で単独で主語の状態を「不可欠だ」と表す補語にはならない。",
+    "D": "essentials は必需品を指す複数名詞。単一のソフトウェア一式が協働に欠かせないという性質を述べる形ではない。"
+   },
+   "transfer": "be や状態を表す動詞の後では、主語が何者かなら名詞、どんな状態かなら形容詞を試す。副詞なら修飾する語があるかを確認する。"
+  },
+  {
+   "id": "P5-POS-0145",
+   "summary": "guidelines apply to … の能動関係を保ち、applying で指針を限定する。",
+   "steps": [
+    {
+     "focus": "will take effect",
+     "why": "will take effect が文全体の述語。空所から exports まではどの指針が発効するのかを絞り込む部分になる。"
+    },
+    {
+     "focus": "Updated tariff guidelines",
+     "why": "英語では guidelines apply to exports と能動で「指針が輸出に適用される」と言う。that apply to を applying to に縮める。"
+    }
+   ],
+   "wrong": {
+    "A": "apply は guidelines を主語にした述語なら数は合う。ただし will take effect もあるため、ここでは that apply などの形で修飾節にする必要がある。",
+    "C": "applies は三人称単数の述語。複数主語 guidelines と一致せず、will take effect ともつながらない。",
+    "D": "application は適用という名詞。guidelines と並べても「輸出に適用される指針」と後ろから限定する関係は作れない。"
+   },
+   "transfer": "日本語で「される」と訳せても、英語の名詞を主語に戻して動詞の使い方を確認する。自動詞の能動なら現在分詞で限定できる。"
+  },
+  {
+   "id": "P5-POS-0146",
+   "summary": "demand の特徴を「持続的な」と表す形容詞 sustained を置く。",
+   "steps": [
+    {
+     "focus": "such",
+     "why": "Rarely による倒置を戻すと managers have seen such … demand。seen の目的語の中心は demand なので、その特徴を探す。"
+    },
+    {
+     "focus": "demand",
+     "why": "demand が名詞句の中心。「持続的な」とその特徴を直接示す形容詞を置けば、どんな demand かが伝わる。"
+    }
+   ],
+   "wrong": {
+    "A": "sustain は動詞の原形。ここには新しい述語や不定詞を作る手がかりがなく、demand の特徴を「持続的な」と直接表すこともできない。",
+    "B": "sustainably は副詞。動詞や形容詞を修飾する形で、名詞 demand の前に置いてその性質を直接説明することはできない。",
+    "C": "sustainability は持続可能性という名詞。持続可能性への需要なら demand for sustainability で、需要が続くこととは意味が違う。"
+   },
+   "transfer": "名詞の前では種類を表す名詞と性質を表す形容詞を比べる。動作の仕方ではなく「どんなものか」を表すなら形容詞を試す。"
+  },
+  {
+   "id": "P5-POS-0147",
+   "summary": "述語が単数形 ensures なので、主語の中心には単数の allocation が合う。",
+   "steps": [
+    {
+     "focus": "Careful",
+     "why": "Careful の後には単数名詞も複数名詞も置ける。of 以下をいったん外し、述語 ensures の数を確認する。"
+    },
+    {
+     "focus": "of departmental travel funds",
+     "why": "funds は of の目的語で、主語の中心は配分という行為。単数扱いの allocation なら ensures と一致する。"
+    }
+   ],
+   "wrong": {
+    "B": "allocate は動詞の原形。ここは動作を述べる位置ではなく、Careful に続いて「配分」を指す名詞の役割を担えない。",
+    "C": "allocated は過去形・過去分詞。この位置に修飾先の名詞がなく、Careful に続いて「配分」を指す名詞の役割を担えない。",
+    "D": "allocations は複数名詞。主語の中心にすると述語が ensure になるはずで、単数の ensures と一致しない。"
+   },
+   "transfer": "名詞の単複で迷ったら、主語に付く前置詞句を外して述語と照合する。現在形の一般動詞なら三単現の s が手がかりになる。"
+  },
+  {
+   "id": "P5-POS-0148",
+   "summary": "冷却装置がどう作動したかを述べるので、動詞 operated を副詞 quietly で修飾する。",
+   "steps": [
+    {
+     "focus": "operated",
+     "why": "主語は冷却装置で、operated は「作動した」。during 以下は期間なので、作動の仕方を示す位置を探す。"
+    },
+    {
+     "focus": "during the seventy-two-hour continuous stress test",
+     "why": "装置がどう作動したかを副詞で表す。装置の性質を述べる was quiet とは動詞の役割が違う。"
+    }
+   ],
+   "wrong": {
+    "A": "quiet は装置の性質なら was quiet と表せる。ここでは作動の仕方を述べるため、標準的な書き言葉では operated quietly とする。",
+    "B": "quietness は静かさという名詞。operated はここでは自動詞で、quietness を目的語に取る読みはできない。",
+    "D": "quieted は「静まった」という過去形にもなる。operated と二つの動作を並べる接続詞がなく、動作の様子を示す副詞にもならない。"
+   },
+   "transfer": "動詞が作動や移動を表し、それだけで文が成立するなら、動作の様子は副詞で補う。状態を結ぶ be などとは区別する。"
+  },
+  {
+   "id": "P5-POS-0150",
+   "summary": "Effective に続く名詞句の中心に「連携」を表す coordination を置く。",
+   "steps": [
+    {
+     "focus": "Effective",
+     "why": "Effective に続く部分がどこまで一つの名詞句かを調べる。空所の後に中心となる名詞が残っているかが判断の分かれ目になる。"
+    },
+    {
+     "focus": "between engineering and marketing teams",
+     "why": "between engineering and marketing teams が続くので、空所で名詞句の中心を補う。「連携」を表す名詞を入れると前後がつながる。"
+    }
+   ],
+   "wrong": {
+    "A": "coordinate は動詞なら「調整する」、名詞なら「座標」。二部門が協力する行為の名称にはならない。",
+    "C": "coordinated は過去形・過去分詞。この位置に修飾先の名詞がなく、Effective に続いて「連携」を指す名詞の役割を担えない。",
+    "D": "coordinates は座標などを指す複数名詞。二部門の連携という、発売を早めた行為を表せない。"
+   },
+   "transfer": "所有格・冠詞・形容詞の後では次の前置詞や述語まで読む。そこまでに中心となる名詞がなければ、空所に名詞を補う。"
+  }
+ ]
+}
