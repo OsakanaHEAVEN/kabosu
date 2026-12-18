@@ -84,3 +84,11 @@ test("published books install once without overwriting local work", () => {
   const conflict = { ...newer, id: "another" };
   expect(() => mergeBooks(installed, [conflict], [], false)).toThrow();
 });
+
+test("reading supplement preserves approval checks and complete passages", () => {
+  const book = catalog().find(b => b.id === "kabosu-reading-600-001")!;
+  expect(indexBooks([book]).size).toBe(53);
+  expect(book.groups.filter(g => g.part === 6)).toHaveLength(4);
+  for (const patch of [{ reviewer: "unknown" }, { sourcesChecked: false }, { proofread: false }])
+    expect(() => parseBook({ ...book, approval: { ...book.approval, ...patch } })).toThrow();
+});
