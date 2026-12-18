@@ -1,0 +1,713 @@
+{
+  "id": "demo",
+  "version": 1,
+  "status": "development",
+  "groups": [
+    {
+      "id": "dev-1",
+      "part": 5,
+      "documents": [],
+      "items": [
+        {
+          "id": "dev-1",
+          "revision": 1,
+          "skillId": "adv",
+          "familyId": "pos",
+          "level": "basic",
+          "stem": "Maintenance staff {{gap}} inspect the backup generators for signs of wear.",
+          "choices": {
+            "A": "regularity",
+            "B": "regular",
+            "C": "regularly",
+            "D": "regulate"
+          },
+          "key": "C"
+        }
+      ]
+    },
+    {
+      "id": "dev-2",
+      "part": 5,
+      "documents": [],
+      "items": [
+        {
+          "id": "dev-2",
+          "revision": 1,
+          "skillId": "adj",
+          "familyId": "pos",
+          "level": "basic",
+          "stem": "This month's internal newsletter features a surprisingly {{gap}} overview of our overseas operations.",
+          "choices": {
+            "A": "information",
+            "B": "informative",
+            "C": "informatively",
+            "D": "inform"
+          },
+          "key": "B"
+        }
+      ]
+    },
+    {
+      "id": "dev-3",
+      "part": 5,
+      "documents": [],
+      "items": [
+        {
+          "id": "dev-3",
+          "revision": 1,
+          "skillId": "complement",
+          "familyId": "pos",
+          "level": "basic",
+          "stem": "The newly installed acoustic panels will make the main conference hall {{gap}} for large-scale presentations.",
+          "choices": {
+            "A": "suit",
+            "B": "suitable",
+            "C": "suitably",
+            "D": "suitability"
+          },
+          "key": "B"
+        }
+      ]
+    },
+    {
+      "id": "dev-4",
+      "part": 5,
+      "documents": [],
+      "items": [
+        {
+          "id": "dev-4",
+          "revision": 1,
+          "skillId": "participle",
+          "familyId": "pos",
+          "level": "basic",
+          "stem": "Any electronic device {{gap}} by an unauthorized technician is excluded from the standard warranty.",
+          "choices": {
+            "A": "altered",
+            "B": "alters",
+            "C": "alter",
+            "D": "altering"
+          },
+          "key": "A"
+        }
+      ]
+    },
+    {
+      "id": "dev-5",
+      "part": 5,
+      "documents": [],
+      "items": [
+        {
+          "id": "dev-5",
+          "revision": 1,
+          "skillId": "adv",
+          "familyId": "pos",
+          "level": "basic",
+          "stem": "The purchasing team has {{gap}} reduced packaging costs.",
+          "choices": {
+            "A": "substantially",
+            "B": "substantial",
+            "C": "substance",
+            "D": "substantiate"
+          },
+          "key": "A"
+        }
+      ]
+    },
+    {
+      "id": "dev-6",
+      "part": 5,
+      "documents": [],
+      "items": [
+        {
+          "id": "dev-6",
+          "revision": 1,
+          "skillId": "adj",
+          "familyId": "pos",
+          "level": "basic",
+          "stem": "The committee received an unusually {{gap}} proposal from a local supplier.",
+          "choices": {
+            "A": "detail",
+            "B": "detailing",
+            "C": "details",
+            "D": "detailed"
+          },
+          "key": "D"
+        }
+      ]
+    },
+    {
+      "id": "dev-7",
+      "part": 5,
+      "documents": [],
+      "items": [
+        {
+          "id": "dev-7",
+          "revision": 1,
+          "skillId": "complement",
+          "familyId": "pos",
+          "level": "basic",
+          "stem": "The additional signs made the exit {{gap}} to visitors approaching from the east.",
+          "choices": {
+            "A": "visibility",
+            "B": "visibly",
+            "C": "visible",
+            "D": "vision"
+          },
+          "key": "C"
+        }
+      ]
+    },
+    {
+      "id": "dev-8",
+      "part": 5,
+      "documents": [],
+      "items": [
+        {
+          "id": "dev-8",
+          "revision": 1,
+          "skillId": "participle",
+          "familyId": "pos",
+          "level": "basic",
+          "stem": "Applications {{gap}} after the deadline will be reviewed next month.",
+          "choices": {
+            "A": "receive",
+            "B": "received",
+            "C": "receives",
+            "D": "receiving"
+          },
+          "key": "B"
+        }
+      ]
+    },
+    {
+      "id": "dev-9",
+      "part": 5,
+      "documents": [],
+      "items": [
+        {
+          "id": "dev-9",
+          "revision": 1,
+          "skillId": "adv",
+          "familyId": "pos",
+          "level": "basic",
+          "stem": "Please read the revised guidelines {{gap}} before submitting a bid.",
+          "choices": {
+            "A": "careless",
+            "B": "careful",
+            "C": "care",
+            "D": "carefully"
+          },
+          "key": "D"
+        }
+      ]
+    },
+    {
+      "id": "dev-10",
+      "part": 5,
+      "documents": [],
+      "items": [
+        {
+          "id": "dev-10",
+          "revision": 1,
+          "skillId": "adj",
+          "familyId": "pos",
+          "level": "basic",
+          "stem": "The survey revealed a remarkably {{gap}} level of employee satisfaction.",
+          "choices": {
+            "A": "height",
+            "B": "high",
+            "C": "highly",
+            "D": "heighten"
+          },
+          "key": "B"
+        }
+      ]
+    },
+    {
+      "id": "dev-11",
+      "part": 5,
+      "documents": [],
+      "items": [
+        {
+          "id": "dev-11",
+          "revision": 1,
+          "skillId": "complement",
+          "familyId": "pos",
+          "level": "basic",
+          "stem": "The new booking tool makes it {{gap}} for small teams to modify reservations.",
+          "choices": {
+            "A": "easily",
+            "B": "ease",
+            "C": "easier",
+            "D": "easiness"
+          },
+          "key": "C"
+        }
+      ]
+    },
+    {
+      "id": "dev-12",
+      "part": 5,
+      "documents": [],
+      "items": [
+        {
+          "id": "dev-12",
+          "revision": 1,
+          "skillId": "participle",
+          "familyId": "pos",
+          "level": "basic",
+          "stem": "Employees {{gap}} the training session must bring a laptop.",
+          "choices": {
+            "A": "attending",
+            "B": "attended",
+            "C": "attends",
+            "D": "attendance"
+          },
+          "key": "A"
+        }
+      ]
+    },
+    {
+      "id": "dev-13",
+      "part": 5,
+      "documents": [],
+      "items": [
+        {
+          "id": "dev-13",
+          "revision": 1,
+          "skillId": "adv",
+          "familyId": "pos",
+          "level": "basic",
+          "stem": "Our sales figures are {{gap}} monitored by the finance department.",
+          "choices": {
+            "A": "constant",
+            "B": "constantly",
+            "C": "constancy",
+            "D": "constants"
+          },
+          "key": "B"
+        }
+      ]
+    },
+    {
+      "id": "dev-14",
+      "part": 5,
+      "documents": [],
+      "items": [
+        {
+          "id": "dev-14",
+          "revision": 1,
+          "skillId": "adj",
+          "familyId": "pos",
+          "level": "basic",
+          "stem": "The client requested a more {{gap}} estimate of the repair costs.",
+          "choices": {
+            "A": "accurate",
+            "B": "accurately",
+            "C": "accuracy",
+            "D": "inaccuracies"
+          },
+          "key": "A"
+        }
+      ]
+    },
+    {
+      "id": "dev-15",
+      "part": 5,
+      "documents": [],
+      "items": [
+        {
+          "id": "dev-15",
+          "revision": 1,
+          "skillId": "complement",
+          "familyId": "pos",
+          "level": "basic",
+          "stem": "The safety officer deemed the old ladder {{gap}} for outdoor use.",
+          "choices": {
+            "A": "safely",
+            "B": "safety",
+            "C": "unsafe",
+            "D": "unsafely"
+          },
+          "key": "C"
+        }
+      ]
+    },
+    {
+      "id": "dev-16",
+      "part": 5,
+      "documents": [],
+      "items": [
+        {
+          "id": "dev-16",
+          "revision": 1,
+          "skillId": "participle",
+          "familyId": "pos",
+          "level": "basic",
+          "stem": "The samples {{gap}} in this laboratory are shipped in sealed boxes.",
+          "choices": {
+            "A": "produce",
+            "B": "produces",
+            "C": "producing",
+            "D": "produced"
+          },
+          "key": "D"
+        }
+      ]
+    }
+  ],
+  "feedback": [
+    {
+      "id": "dev-1",
+      "summary": "点検する頻度を補う副詞 regularly を選ぶ。",
+      "steps": [
+        {
+          "focus": "{{gap}} inspect",
+          "why": "Maintenance staff が主語で inspect が動詞。空所を抜いても点検する人と対象がわかる。"
+        },
+        {
+          "focus": [
+            "C"
+          ],
+          "why": "点検する頻度を補う副詞 regularly を選ぶ。"
+        }
+      ],
+      "wrong": {
+        "A": "名詞。with regularity なら動作を説明できる。",
+        "B": "形容詞。regular inspections なら名詞を説明できるが、ここでは inspect が動詞。",
+        "D": "動詞。regulate inspect と並べる構造にはならない。"
+      },
+      "transfer": "空所を抜き、主語・動詞と必要な目的語がそろうか確認。動作の程度や様子を補うなら副詞を探す。"
+    },
+    {
+      "id": "dev-2",
+      "summary": "概要が驚くほど情報豊富だと表す形容詞 informative が入る。",
+      "steps": [
+        {
+          "focus": "a surprisingly {{gap}} overview",
+          "why": "中心の名詞は overview。surprisingly がどんな性質の程度を表すか確認する。"
+        },
+        {
+          "focus": [
+            "B"
+          ],
+          "why": "概要が驚くほど情報豊富だと表す形容詞 informative が入る。"
+        }
+      ],
+      "wrong": {
+        "A": "名詞を重ねても surprisingly が表す程度の受け先がない。",
+        "C": "副詞。write informatively なら書き方を示せるが、overview の性質を直接示せない。",
+        "D": "動詞。冠詞 a から overview までの名詞句で述語は不要。"
+      },
+      "transfer": "中心の名詞を先に見つけ、程度を示す語がどの性質にかかるかを確かめる。"
+    },
+    {
+      "id": "dev-3",
+      "summary": "会議場を発表に適した状態にする。suitable for がその状態を表す。",
+      "steps": [
+        {
+          "focus": "make the main conference hall {{gap}}",
+          "why": "会議場に何かをさせるのか、ある状態にするのか。後ろの for 以下も読む。"
+        },
+        {
+          "focus": [
+            "B"
+          ],
+          "why": "会議場を発表に適した状態にする。suitable for がその状態を表す。"
+        }
+      ],
+      "wrong": {
+        "A": "動詞なら suit the purpose のように対象を直接続けるため、ここの for と合わない。",
+        "C": "suitably equipped なら使えるが、単独では会議場の状態を示せない。",
+        "D": "会議場そのものを「適性」にする意味になってしまう。"
+      },
+      "transfer": "目的語の後ろでは、その対象が何をするのか、どんな状態になるのかを区別する。"
+    },
+    {
+      "id": "dev-4",
+      "summary": "技術者が改造し、機器は改造される。過去分詞 altered が機器を説明する。",
+      "steps": [
+        {
+          "focus": "device {{gap}} by an unauthorized technician",
+          "why": "is excluded が主節の述語。どんな機器かを説明する部分で、改造を行う側を探す。"
+        },
+        {
+          "focus": [
+            "A"
+          ],
+          "why": "技術者が改造し、機器は改造される。過去分詞 altered が機器を説明する。"
+        }
+      ],
+      "wrong": {
+        "B": "alters を述語にすると is excluded とつなぐ語がない。",
+        "C": "現在形なら単数の device と一致せず、受け身の修飾にもならない。",
+        "D": "機器が改造する側になる。a device altering the signal なら信号を変える装置。"
+      },
+      "transfer": "主節の述語を探し、修飾される名詞が動作をする側か、受ける側かを判断する。"
+    },
+    {
+      "id": "dev-5",
+      "summary": "削減の程度を表す副詞 substantially が入る。",
+      "steps": [
+        {
+          "focus": "has {{gap}} reduced",
+          "why": "has reduced で動詞部分が完成している。何がどれほど減ったのかを見る。"
+        },
+        {
+          "focus": [
+            "A"
+          ],
+          "why": "削減の程度を表す副詞 substantially が入る。"
+        }
+      ],
+      "wrong": {
+        "B": "形容詞なら a substantial reduction。",
+        "C": "名詞で reduced の程度は示せない。",
+        "D": "動詞原形を has reduced の間には挟めない。"
+      },
+      "transfer": "空所を抜き、主語・動詞と必要な目的語がそろうか確認。動作の程度や様子を補うなら副詞を探す。"
+    },
+    {
+      "id": "dev-6",
+      "summary": "「非常に詳しい」という状態を表す detailed を選ぶ。",
+      "steps": [
+        {
+          "focus": "an unusually {{gap}} proposal",
+          "why": "proposal が中心。unusually が程度を表す性質を探す。"
+        },
+        {
+          "focus": [
+            "D"
+          ],
+          "why": "「非常に詳しい」という状態を表す detailed を選ぶ。"
+        }
+      ],
+      "wrong": {
+        "A": "ここで名詞 detail に unusually はかからない。",
+        "B": "説明する側と解釈しても、何を詳述するのかが欠ける。",
+        "C": "複数名詞を置いても unusually の受け先がない。"
+      },
+      "transfer": "中心の名詞を先に見つけ、程度を示す語がどの性質にかかるかを確かめる。"
+    },
+    {
+      "id": "dev-7",
+      "summary": "出口が見える状態になったので visible が入る。",
+      "steps": [
+        {
+          "focus": "made the exit {{gap}}",
+          "why": "標識によって出口がどうなったかを考える。"
+        },
+        {
+          "focus": [
+            "C"
+          ],
+          "why": "出口が見える状態になったので visible が入る。"
+        }
+      ],
+      "wrong": {
+        "A": "出口そのものは視認性ではない。",
+        "B": "副詞だけでは出口がどうなったか表せない。",
+        "D": "出口は視力や構想を指さない。"
+      },
+      "transfer": "目的語の後ろでは、その対象が何をするのか、どんな状態になるのかを区別する。"
+    },
+    {
+      "id": "dev-8",
+      "summary": "申請書は受け取られる側なので received。",
+      "steps": [
+        {
+          "focus": "Applications {{gap}} after the deadline",
+          "why": "will be reviewed が述語。申請書と受け取る行為の関係を考える。"
+        },
+        {
+          "focus": [
+            "B"
+          ],
+          "why": "申請書は受け取られる側なので received。"
+        }
+      ],
+      "wrong": {
+        "A": "原形では受け身の説明にならない。",
+        "C": "単数形の述語で主語と合わず、主節とも競合する。",
+        "D": "申請書が何かを受け取る意味になる。"
+      },
+      "transfer": "主節の述語を探し、修飾される名詞が動作をする側か、受ける側かを判断する。"
+    },
+    {
+      "id": "dev-9",
+      "summary": "注意深く読むという方法を表す carefully が必要。",
+      "steps": [
+        {
+          "focus": "read the revised guidelines {{gap}}",
+          "why": "read の対象は guidelines。空所で読む方法を補う。"
+        },
+        {
+          "focus": [
+            "D"
+          ],
+          "why": "注意深く読むという方法を表す carefully が必要。"
+        }
+      ],
+      "wrong": {
+        "A": "不注意な、という形容詞で読み方を説明できない。",
+        "B": "careful reading なら reading は名詞。",
+        "C": "名詞なら with care とする。"
+      },
+      "transfer": "空所を抜き、主語・動詞と必要な目的語がそろうか確認。動作の程度や様子を補うなら副詞を探す。"
+    },
+    {
+      "id": "dev-10",
+      "summary": "水準の高さを表す形容詞 high を選ぶ。",
+      "steps": [
+        {
+          "focus": "a remarkably {{gap}} level",
+          "why": "程度を示す remarkably と中心語 level の関係を確認する。"
+        },
+        {
+          "focus": [
+            "B"
+          ],
+          "why": "水準の高さを表す形容詞 high を選ぶ。"
+        }
+      ],
+      "wrong": {
+        "A": "名詞 height はここで程度を受けられない。",
+        "C": "副詞だけでは level の性質が示されない。",
+        "D": "動詞を置くと名詞句が成立しない。"
+      },
+      "transfer": "中心の名詞を先に見つけ、程度を示す語がどの性質にかかるかを確かめる。"
+    },
+    {
+      "id": "dev-11",
+      "summary": "変更がより簡単になるので比較級の形容詞 easier。",
+      "steps": [
+        {
+          "focus": "makes it {{gap}}",
+          "why": "it が指す内容を後ろの to modify reservations で確かめる。"
+        },
+        {
+          "focus": [
+            "C"
+          ],
+          "why": "変更がより簡単になるので比較級の形容詞 easier。"
+        }
+      ],
+      "wrong": {
+        "A": "実行の仕方を表す副詞で、変更の状態を示せない。",
+        "B": "ease を名詞として使うなら with ease。ここでは行為の難易度を補う。",
+        "D": "変更そのものが容易さという概念にはならない。"
+      },
+      "transfer": "目的語の後ろでは、その対象が何をするのか、どんな状態になるのかを区別する。"
+    },
+    {
+      "id": "dev-12",
+      "summary": "参加する側を説明する現在分詞 attending。",
+      "steps": [
+        {
+          "focus": "Employees {{gap}} the training session",
+          "why": "must bring が述語で、研修に参加するのは従業員。"
+        },
+        {
+          "focus": [
+            "A"
+          ],
+          "why": "参加する側を説明する現在分詞 attending。"
+        }
+      ],
+      "wrong": {
+        "B": "受け身では研修に参加する関係にならず、過去形では述語が重なる。",
+        "C": "複数主語と合わず、述語も重複する。",
+        "D": "参加という名詞の後ろに研修名を直接続けられない。"
+      },
+      "transfer": "主節の述語を探し、修飾される名詞が動作をする側か、受ける側かを判断する。"
+    },
+    {
+      "id": "dev-13",
+      "summary": "監視の頻度を示す constantly。",
+      "steps": [
+        {
+          "focus": "are {{gap}} monitored",
+          "why": "are monitored で受け身が完成。監視の仕方を補う。"
+        },
+        {
+          "focus": [
+            "B"
+          ],
+          "why": "監視の頻度を示す constantly。"
+        }
+      ],
+      "wrong": {
+        "A": "形容詞なら constant monitoring。",
+        "C": "一定であることを示す名詞で監視頻度を示せない。",
+        "D": "定数という複数名詞では受動態の間に入らない。"
+      },
+      "transfer": "空所を抜き、主語・動詞と必要な目的語がそろうか確認。動作の程度や様子を補うなら副詞を探す。"
+    },
+    {
+      "id": "dev-14",
+      "summary": "より正確な見積もりなので accurate。",
+      "steps": [
+        {
+          "focus": "a more {{gap}} estimate",
+          "why": "estimate が名詞で、その性質を more と一緒に示す。"
+        },
+        {
+          "focus": [
+            "A"
+          ],
+          "why": "より正確な見積もりなので accurate。"
+        }
+      ],
+      "wrong": {
+        "B": "estimate が動詞なら estimate accurately。",
+        "C": "正確さという名詞を置くと estimate の性質を表せない。",
+        "D": "複数名詞で見積もりの性質を表せない。"
+      },
+      "transfer": "中心の名詞を先に見つけ、程度を示す語がどの性質にかかるかを確かめる。"
+    },
+    {
+      "id": "dev-15",
+      "summary": "安全でないという状態を示す unsafe。",
+      "steps": [
+        {
+          "focus": "deemed the old ladder {{gap}}",
+          "why": "deemed は判断したという意味。はしごをどう判断したか考える。"
+        },
+        {
+          "focus": [
+            "C"
+          ],
+          "why": "安全でないという状態を示す unsafe。"
+        }
+      ],
+      "wrong": {
+        "A": "安全に判断するという副詞では判断内容が欠ける。",
+        "B": "はしご自体は安全という概念ではない。",
+        "D": "副詞でははしごの状態を表せない。"
+      },
+      "transfer": "目的語の後ろでは、その対象が何をするのか、どんな状態になるのかを区別する。"
+    },
+    {
+      "id": "dev-16",
+      "summary": "試料は作られる側なので produced。",
+      "steps": [
+        {
+          "focus": "samples {{gap}} in this laboratory",
+          "why": "are shipped が主節の述語。試料を作る側と作られる側を区別する。"
+        },
+        {
+          "focus": [
+            "D"
+          ],
+          "why": "試料は作られる側なので produced。"
+        }
+      ],
+      "wrong": {
+        "A": "現在形の述語を加えると are shipped とつながらない。",
+        "B": "単数形で主語と合わず述語も重複する。",
+        "C": "試料が何かを生産する意味になる。"
+      },
+      "transfer": "主節の述語を探し、修飾される名詞が動作をする側か、受ける側かを判断する。"
+    }
+  ]
+}

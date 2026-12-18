@@ -1,155 +1,189 @@
 <!doctype html>
-<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>kabosu — Reading Lab</title>
-<style>
-*{box-sizing:border-box}
-body{margin:auto;padding:0 5vw 3rem;max-width:1120px;background:#f8f8f3;color:#192822;font:16px/1.7 system-ui,sans-serif}
-header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-header{padding:24px 0;border-bottom:1px solid #c8cec6}
-strong{font:900 28px Arial;letter-spacing:-1.6px}strong:before{content:"";display:inline-block;width:24px;height:24px;background:#adcf49;border-radius:70% 25%;margin-right:8px}
-main{padding:5vh 0}small,.tag,footer{font:600 13px/1.6 system-ui;letter-spacing:.05em;color:#51665c}
-.tag{color:#21684b}h1{font-size:clamp(32px,4vw,54px);letter-spacing:-.045em;line-height:1.35;margin:24px 0}
-button,select{font:inherit;cursor:pointer;border:1px solid #bcc7bb;background:transparent;color:inherit;border-radius:5px;padding:10px 16px}
-button:hover,button:focus-visible{background:#e4eddc;outline:2px solid #537e54}
-button:disabled{opacity:.45;cursor:default}
-.primary{background:#164d39;color:white;padding:13px 26px}.primary:hover,.primary:focus-visible{background:#286d51}
-.question{font:500 clamp(22px,2.6vw,32px)/1.55 Georgia,serif;min-height:5em;margin:28px 0 10px}
-.grid{display:grid;gap:8px}.option{background:#fff;text-align:left;font:21px/1.5 Georgia;padding:12px 18px}
-kbd{font:600 14px monospace;display:inline-block;margin-right:16px;color:#446251}
-.correct,mark{background:#ddefb8;color:#163f2e}.error{color:#a43222;background:#fae5db}
-footer{border-top:1px solid #c8cec6;padding-top:18px}section{margin:22px 0;padding:18px;background:white;border-left:4px solid #9dc44d}
-progress{width:100%;height:5px;accent-color:#378456}
-nav{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0}
-#notice{color:#9c392d}
-</style>
-<header><strong>kabosu</strong><small>READING LAB　 /　 PART 5　　試作版</small></header>
-<div id="notice" role="alert"></div><main></main><footer></footer>
-<script>
-'use strict';
-// skill, sentence, options, key (0 based), focus, observation, conclusion, distractors in display order
-const data=[
-[0,'Maintenance staff _ inspect the backup generators for signs of wear.','regularity regular regularly regulate',2,'_ inspect','Maintenance staff が主語で inspect が動詞。空所を抜いても点検する人と対象がわかる。','点検する頻度を補う副詞 regularly を選ぶ。','名詞。with regularity なら動作を説明できる。|形容詞。regular inspections なら名詞を説明できるが、ここでは inspect が動詞。|動詞。regulate inspect と並べる構造にはならない。'],
-[1,"This month's internal newsletter features a surprisingly _ overview of our overseas operations.",'information informative informatively inform',1,'a surprisingly _ overview','中心の名詞は overview。surprisingly がどんな性質の程度を表すか確認する。','概要が驚くほど情報豊富だと表す形容詞 informative が入る。','名詞を重ねても surprisingly が表す程度の受け先がない。|副詞。write informatively なら書き方を示せるが、overview の性質を直接示せない。|動詞。冠詞 a から overview までの名詞句で述語は不要。'],
-[2,'The newly installed acoustic panels will make the main conference hall _ for large-scale presentations.','suit suitable suitably suitability',1,'make the main conference hall _','会議場に何かをさせるのか、ある状態にするのか。後ろの for 以下も読む。','会議場を発表に適した状態にする。suitable for がその状態を表す。','動詞なら suit the purpose のように対象を直接続けるため、ここの for と合わない。|suitably equipped なら使えるが、単独では会議場の状態を示せない。|会議場そのものを「適性」にする意味になってしまう。'],
-[3,'Any electronic device _ by an unauthorized technician is excluded from the standard warranty.','altered alters alter altering',0,'device _ by an unauthorized technician','is excluded が主節の述語。どんな機器かを説明する部分で、改造を行う側を探す。','技術者が改造し、機器は改造される。過去分詞 altered が機器を説明する。','alters を述語にすると is excluded とつなぐ語がない。|現在形なら単数の device と一致せず、受け身の修飾にもならない。|機器が改造する側になる。a device altering the signal なら信号を変える装置。'],
-[0,'The purchasing team has _ reduced packaging costs.','substantially substantial substance substantiate',0,'has _ reduced','has reduced で動詞部分が完成している。何がどれほど減ったのかを見る。','削減の程度を表す副詞 substantially が入る。','形容詞なら a substantial reduction。|名詞で reduced の程度は示せない。|動詞原形を has reduced の間には挟めない。'],
-[1,'The committee received an unusually _ proposal from a local supplier.','detail detailing details detailed',3,'an unusually _ proposal','proposal が中心。unusually が程度を表す性質を探す。','「非常に詳しい」という状態を表す detailed を選ぶ。','ここで名詞 detail に unusually はかからない。|説明する側と解釈しても、何を詳述するのかが欠ける。|複数名詞を置いても unusually の受け先がない。'],
-[2,'The additional signs made the exit _ to visitors approaching from the east.','visibility visibly visible vision',2,'made the exit _','標識によって出口がどうなったかを考える。','出口が見える状態になったので visible が入る。','出口そのものは視認性ではない。|副詞だけでは出口がどうなったか表せない。|出口は視力や構想を指さない。'],
-[3,'Applications _ after the deadline will be reviewed next month.','receive received receives receiving',1,'Applications _ after the deadline','will be reviewed が述語。申請書と受け取る行為の関係を考える。','申請書は受け取られる側なので received。','原形では受け身の説明にならない。|単数形の述語で主語と合わず、主節とも競合する。|申請書が何かを受け取る意味になる。'],
-[0,'Please read the revised guidelines _ before submitting a bid.','careless careful care carefully',3,'read the revised guidelines _','read の対象は guidelines。空所で読む方法を補う。','注意深く読むという方法を表す carefully が必要。','不注意な、という形容詞で読み方を説明できない。|careful reading なら reading は名詞。|名詞なら with care とする。'],
-[1,'The survey revealed a remarkably _ level of employee satisfaction.','height high highly heighten',1,'a remarkably _ level','程度を示す remarkably と中心語 level の関係を確認する。','水準の高さを表す形容詞 high を選ぶ。','名詞 height はここで程度を受けられない。|副詞だけでは level の性質が示されない。|動詞を置くと名詞句が成立しない。'],
-[2,'The new booking tool makes it _ for small teams to modify reservations.','easily ease easier easiness',2,'makes last-minute changes _','it が指す内容を後ろの to modify reservations で確かめる。','変更がより簡単になるので比較級の形容詞 easier。','実行の仕方を表す副詞で、変更の状態を示せない。|ease を名詞として使うなら with ease。ここでは行為の難易度を補う。|変更そのものが容易さという概念にはならない。'],
-[3,'Employees _ the training session must bring a laptop.','attending attended attends attendance',0,'Employees _ the training session','must bring が述語で、研修に参加するのは従業員。','参加する側を説明する現在分詞 attending。','受け身では研修に参加する関係にならず、過去形では述語が重なる。|複数主語と合わず、述語も重複する。|参加という名詞の後ろに研修名を直接続けられない。'],
-[0,'Our sales figures are _ monitored by the finance department.','constant constantly constancy constants',1,'are _ monitored','are monitored で受け身が完成。監視の仕方を補う。','監視の頻度を示す constantly。','形容詞なら constant monitoring。|一定であることを示す名詞で監視頻度を示せない。|定数という複数名詞では受動態の間に入らない。'],
-[1,'The client requested a more _ estimate of the repair costs.','accurate accurately accuracy inaccuracies',0,'a more _ estimate','estimate が名詞で、その性質を more と一緒に示す。','より正確な見積もりなので accurate。','estimate が動詞なら estimate accurately。|正確さという名詞を置くと estimate の性質を表せない。|複数名詞で見積もりの性質を表せない。'],
-[2,'The safety officer deemed the old ladder _ for outdoor use.','safely safety unsafe unsafely',2,'deemed the old ladder _','deemed は判断したという意味。はしごをどう判断したか考える。','安全でないという状態を示す unsafe。','安全に判断するという副詞では判断内容が欠ける。|はしご自体は安全という概念ではない。|副詞でははしごの状態を表せない。'],
-[3,'The samples _ in this laboratory are shipped in sealed boxes.','produce produces producing produced',3,'samples _ in this laboratory','are shipped が主節の述語。試料を作る側と作られる側を区別する。','試料は作られる側なので produced。','現在形の述語を加えると are shipped とつながらない。|単数形で主語と合わず述語も重複する。|試料が何かを生産する意味になる。']
-];
-const transfer=['空所を抜き、主語・動詞と必要な目的語がそろうか確認。動作の程度や様子を補うなら副詞を探す。','中心の名詞を先に見つけ、程度を示す語がどの性質にかかるかを確かめる。','目的語の後ろでは、その対象が何をするのか、どんな状態になるのかを区別する。','主節の述語を探し、修飾される名詞が動作をする側か、受ける側かを判断する。'];
-const main=document.querySelector('main'),foot=document.querySelector('footer'),notice=document.querySelector('#notice');
-const KEY='kabosu-p5-dev-01', ABC='ABCD';
-let s={history:[],blocked:[],page:'home'},start=0,actions=[],keys={},last='',frame=0;
-try{s=JSON.parse(localStorage.getItem(KEY))||s}catch{notice.textContent='この環境では永続保存できません。'}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(s))}catch{notice.textContent='保存できません。終了前に履歴を書き出してください。'}}
-const ids=()=>data.map((q,i)=>i).filter(i=>!s.blocked.includes(i));
-function btn(label,fn,key='',cls=''){
- const id=actions.push(fn)-1;
- if(key)keys[key]=fn;
- return '<button type="button" class="'+cls+'" data-action="'+id+'">'+label+'</button>'
-}
-document.onclick=e=>{const b=e.target.closest('button');if(b)actions[b.dataset.action]?.()};
-document.onkeydown=e=>{
- if(e.repeat||e.isComposing||e.ctrlKey||e.altKey||e.metaKey||document.hidden||e.target.tagName==='INPUT')return;
- const k=e.key.toLowerCase();
- if(e.target.tagName==='BUTTON'&&e.key==='Enter')return;
- 
- if(Object.hasOwn(keys,k)){e.preventDefault();keys[k]()}
-};
-function tick(){if(start){s.times[s.pos]+=performance.now()-start;start=0}}
-function pause(){if(s.page==='quiz'){tick();s.page='pause';show()}}
-document.onvisibilitychange=()=>{if(document.hidden)pause()};
-window.addEventListener('pagehide',()=>{tick();save()});
-function show(){
- cancelAnimationFrame(frame);actions=[];keys={};foot.innerHTML='';save();
- ({home,quiz,pause:paused,result,review})[s.page]();
- if(s.page==='quiz')frame=requestAnimationFrame(()=>{if(!document.hidden)start=performance.now()});
-}
-function begin(exam=false,similar=null){
- const seen=new Set(s.history.map(x=>x.i));
- let pool=ids().filter(i=>similar===null||(!seen.has(i)&&data[i][0]===data[similar][0]));
- if(!pool.length)return;
- const count=i=>s.history.filter(h=>h.i===i).length;
- pool.sort((a,b)=>count(a)-count(b));
- let list=pool.slice(0,similar===null?10:1);
- // Keep the first demo reproducible. Mix the positions in later rounds.
- if(similar===null&&s.history.length){
-   for(let i=list.length-1;i>0;i--){
-     const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]];
-   }
- }
- if(similar!==null)s.back={list:s.list,res:s.res,exam:s.exam,idx:s.idx,step:s.step};
- else delete s.back;
- Object.assign(s,{list,exam,flags:[],pos:0,page:'quiz',times:list.map(()=>0),choices:list.map(()=>null),res:[]});
- last='';show()
-}
-function home(){
- let h=s.history.filter(x=>!s.blocked.includes(x.i)),fresh=h.filter(x=>x.first&&!x.practice);
- main.innerHTML='<div class=tag>PART 5　 /　 品詞問題</div><h1>空所の前後から、<br>必要な語を見抜く。</h1><p>初見正解（類題を除く） '+fresh.filter(x=>x.ok).length+' / '+fresh.length+'　　総解答 '+h.length+' 問</p><nav>'+
- (ids().length?btn('通常演習　'+Math.min(10,ids().length)+'問',()=>begin(),'enter','primary')+btn('実戦演習',()=>begin(true)):'出題可能な問題がありません。')+
- (s.res?.length?btn('前回の結果',()=>{s.page='result';show()}):'')+'</nav><small>1〜4 で回答　 /　 Space で保留　 /　 実戦では最後にまとめて採点</small><section>教材プレビュー　全16問<br>比較済みの4問と開発用12問。初見を優先し、不足分は既出から補います。<br>未見 '+ids().filter(i=>!h.some(x=>x.i===i)).length+' 問　・　除外 '+s.blocked.length+' 問</section>';
- foot.innerHTML=btn('進捗を書き出す',download)+'<label>復元 <input type=file accept=".json"></label>'+(s.blocked.length?btn('除外を解除',()=>{s.blocked=[];show()}):'');
- foot.querySelector('input').onchange=async e=>{
- try{const o=JSON.parse(await e.target.files[0].text());if(o.version!==KEY||!Array.isArray(o.history)||!Array.isArray(o.blocked)||!o.blocked.every(valid)||!o.history.every(x=>valid(x.i)&&Number.isInteger(x.a)&&x.a>=-1&&x.a<4&&Number.isFinite(x.ms)&&x.ms>=0))throw Error();
- if(confirm('今の練習履歴をこのファイルで置き換えますか？')){s={history:o.history,blocked:o.blocked,page:'home'};show()}}
- catch{notice.textContent='このファイルは復元できません。'}}
-}
-function valid(i){return Number.isInteger(i)&&i>=0&&i<data.length}
-function download(){
- let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({version:KEY,history:s.history,blocked:s.blocked})],{type:'application/json'}));a.download='kabosu-reading-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
-}
-function sentence(q,focus=''){
- let line=q[1];if(focus)line=line.replace(focus,'<mark>'+focus+'</mark>');
- return '<div class=question lang=en>'+line.replace('_','_______')+'</div>'
-}
-function jump(j){tick();s.pos=j;show()}
-function quiz(){
- const p=s.pos,q=data[s.list[p]];
- main.innerHTML='<div class=row><b>'+(s.back?'類題':s.exam?'実戦':'通常')+'　'+(p+1)+' / '+s.list.length+'</b><small>'+last+'</small>'+btn('一時停止　Esc',pause,'escape')+'</div><progress value="'+p+'" max="'+s.list.length+'"></progress>'+sentence(q)+'<div class=grid>'+q[2].split(' ').map((w,j)=>btn('<kbd>'+(j+1)+'　'+ABC[j]+'</kbd>'+w,()=>answer(j),String(j+1),'option'+(s.choices[p]===j?' correct':''))).join('')+'</div>';
- foot.innerHTML=btn('保留　Space',()=>answer(-1),' ')+btn(s.flags?.[p]?'★ 印を外す　F':'☆ 印を付ける　F',()=>{s.flags[p]=!s.flags[p];tick();show()},'f');
- if(s.exam){foot.innerHTML+='<nav>'+s.list.map((_,j)=>btn((j+1)+(s.choices[j]===-1?'?':s.choices[j]===null?'':ABC[s.choices[j]]),()=>jump(j),'',p===j?'primary':'')).join('')+'</nav>';if(!s.choices.includes(null))foot.innerHTML+=btn('採点する',finish,'enter','primary')}
-}
-function answer(a){
- if(!start||document.hidden)return;tick();let i=s.list[s.pos];s.choices[s.pos]=a;
- if(!s.exam)last='前問　'+(a<0?'保留':a===data[i][3]?'正解':'不正解');
- if(s.pos+1<s.list.length)jump(s.pos+1);
- else if(!s.exam)finish();
- else {let j=s.choices.indexOf(null);jump(j<0?s.pos:j)}
-}
-function finish(){
- tick();s.res=s.list.map((i,j)=>({i,a:s.choices[j],ms:Math.round(s.times[j]),flag:s.flags[j],ok:s.choices[j]===data[i][3],first:!s.history.some(h=>h.i===i),practice:!!s.back,at:Date.now()}));
- s.history.push(...s.res);s.page='result';show()
-}
-function paused(){main.innerHTML='<h1>一時停止</h1>'+btn('続きから',()=>{s.page='quiz';show()},'enter','primary')+btn('セットを中止',()=>{if(confirm('このセットの途中経過を破棄しますか？')){s.page='home';delete s.back;show()}})}
-function toHome(){s.page='home';show()}
-function openReview(idx){s.idx=idx;s.step=0;s.page='review';show()}
-function back(){Object.assign(s,s.back);delete s.back;s.page='review';show()}
-function result(){
- const a=s.res.filter(x=>!s.blocked.includes(x.i));
- let target=s.res.findIndex(x=>(!x.ok||x.flag)&&!s.blocked.includes(x.i));
- main.innerHTML='<div class=tag>RESULT　 /　'+(s.back?'類題':'PART 5')+'</div><h1>'+a.filter(x=>x.ok).length+' / '+a.length+' 正解</h1><nav>'+
- (s.back?btn('元の解説へ',back,'enter','primary'):ids().length?btn('次のセット　Enter',()=>begin(s.exam),'enter','primary'):'')+
- (target>=0?btn('誤答・印を確認',()=>openReview(target)):'')+btn('ホーム',toHome)+'</nav><div class=grid>'+
- s.res.map((x,j)=>btn('<span class=row><b>'+(j+1)+'　'+(s.blocked.includes(x.i)?'除外':x.a<0?'保留':x.ok?'正解':'不正解')+(x.flag?' ★':'')+'</b><span>'+data[x.i][2].split(' ')[data[x.i][3]]+'</span><small>'+(x.first?'初見':'既出')+'　'+(x.ms/1000).toFixed(1)+'秒　→</small></span>',()=>openReview(j))).join('')+'</div>';
-}
-function review(){
- const x=s.res[s.idx],q=data[x.i],w=q[2].split(' '),wrong=q[7].split('|'),next=()=>{s.step=Math.min(3,s.step+1);show()};
- let more=!s.back&&ids().some(i=>data[i][0]===q[0]&&!s.history.some(h=>h.i===i));
- main.innerHTML='<div class=row><b>解説　'+(s.idx+1)+' / '+s.res.length+'</b>'+btn('結果へ',()=>{s.page='result';show()},'escape')+'</div>'+sentence(q,s.step===1?q[4]:s.step>=2?q[1]:'')+
- '<div class=row>'+w.map((v,j)=>'<span class="'+(j===q[3]?'correct':j===x.a?'error':'')+'">'+ABC[j]+'　'+v+'</span>').join('')+'</div><section>解答　'+(w[x.a]||'保留')+'　 /　 正解　<b>'+w[q[3]]+'</b><br>'+q[6]+(!x.ok&&x.a>=0?'<p>選んだ語　'+wrong[x.a-(x.a>q[3]?1:0)]+'</p>':'')+'</section>'+
- (s.step>0?'<p>①　'+q[5]+'</p>':'')+(s.step>1?'<p>②　'+q[1].replace('_','<mark>'+w[q[3]]+'</mark>')+'</p>':'')+(s.step>2?'<section>次の初見問題では　'+transfer[q[0]]+'</section>':'')+
- '<nav>'+(s.step<3?btn(['着眼点','完成文','次に使う判断'][s.step]+'　Space',next,' ','primary'):'')+(more?btn('別の1問',()=>begin(false,x.i)):'<small>未見の類題なし</small>')+(s.back?btn('元の解説へ',back):'')+'</nav>';
- foot.innerHTML=(x.i<4?'比較問題・解説編集版':'開発用問題')+btn(s.blocked.includes(x.i)?'除外を解除':'疑問あり・除外',()=>{s.blocked=s.blocked.includes(x.i)?s.blocked.filter(i=>i!==x.i):[...s.blocked,x.i];show()});
-}
-if(s.page==='quiz')s.page='pause';
-show()
-</script></html>
+<html lang="ja">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>kabosu — Reading Lab</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: auto;
+      padding: 0 5vw 3rem;
+      max-width: 1120px;
+      background: #f8f8f3;
+      color: #192822;
+      font:
+        16px/1.7 system-ui,
+        sans-serif;
+    }
+    header,
+    footer,
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    header {
+      padding: 24px 0;
+      border-bottom: 1px solid #c8cec6;
+    }
+    strong {
+      font: 900 28px Arial;
+      letter-spacing: -1.6px;
+    }
+    strong:before {
+      content: "";
+      display: inline-block;
+      width: 24px;
+      height: 24px;
+      background: #adcf49;
+      border-radius: 70% 25%;
+      margin-right: 8px;
+    }
+    main {
+      padding: 5vh 0;
+    }
+    small,
+    .tag,
+    footer {
+      font: 600 13px/1.6 system-ui;
+      letter-spacing: 0.05em;
+      color: #51665c;
+    }
+    .tag {
+      color: #21684b;
+    }
+    h1 {
+      font-size: clamp(32px, 4vw, 54px);
+      letter-spacing: -0.045em;
+      line-height: 1.35;
+      margin: 24px 0;
+    }
+    button,
+    select {
+      font: inherit;
+      cursor: pointer;
+      border: 1px solid #bcc7bb;
+      background: transparent;
+      color: inherit;
+      border-radius: 5px;
+      padding: 10px 16px;
+    }
+    button:hover,
+    button:focus-visible {
+      background: #e4eddc;
+      outline: 2px solid #537e54;
+    }
+    button:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+    .primary {
+      background: #164d39;
+      color: white;
+      padding: 13px 26px;
+    }
+    .primary:hover,
+    .primary:focus-visible {
+      background: #286d51;
+    }
+    .question {
+      font:
+        500 clamp(22px, 2.6vw, 32px)/1.55 Georgia,
+        serif;
+      min-height: 5em;
+      margin: 28px 0 10px;
+    }
+    .grid {
+      display: grid;
+      gap: 8px;
+    }
+    .option {
+      background: #fff;
+      text-align: left;
+      font: 21px/1.5 Georgia;
+      padding: 12px 18px;
+    }
+    kbd {
+      font: 600 14px monospace;
+      display: inline-block;
+      margin-right: 16px;
+      color: #446251;
+    }
+    .correct,
+    mark {
+      background: #ddefb8;
+      color: #163f2e;
+    }
+    .error {
+      color: #a43222;
+      background: #fae5db;
+    }
+    footer {
+      border-top: 1px solid #c8cec6;
+      padding-top: 18px;
+    }
+    section {
+      margin: 22px 0;
+      padding: 18px;
+      background: white;
+      border-left: 4px solid #9dc44d;
+    }
+    progress {
+      width: 100%;
+      height: 5px;
+      accent-color: #378456;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin: 18px 0;
+    }
+    #notice {
+      color: #9c392d;
+    }
+    input[type="number"] {
+      width: 6em;
+      padding: 8px;
+    }
+    .docs {
+      white-space: pre-wrap;
+      overflow: auto;
+      max-height: 36vh;
+      font: 22px/1.65 Georgia;
+    }
+    .option.correct,
+    .option.error {
+      outline: 2px solid currentColor;
+    }
+    .selected {
+      border: 2px solid #21684b;
+    }
+    table {
+      width: 100%;
+      text-align: left;
+    }
+    td {
+      border-bottom: 1px solid #ddd;
+    }
+    main {
+      padding: 3vh 0;
+    }
+    .question {
+      margin: 12px 0;
+    }
+  </style>
+  <header>
+    <strong>kabosu</strong><small>READING LAB　 /　 TOEIC　5 · 6</small>
+  </header>
+  <div id="notice" role="alert"></div>
+  <main></main>
+  <footer></footer>
+  <script type="module" src="./main.ts"></script>
+</html>

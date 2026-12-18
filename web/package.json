@@ -1,0 +1,23 @@
+{
+  "name": "kabosu-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --strictPort",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run core.test.ts",
+    "validate": "node validate.ts",
+    "e2e": "playwright test",
+    "start": "vite preview --host 127.0.0.1 --port 5173 --strictPort --open"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "idb": "^8.0.4",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2",
+    "zod": "^4.6.7"
+  }
+}
