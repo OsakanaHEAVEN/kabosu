@@ -75,24 +75,27 @@ test("feedback, reload, review and transfer", async ({ page: p }) => {
     await p.keyboard.down(k);
     await press(p, k === "4" ? "3" : "4");
     console.log(k, q.key, await p.locator("#feedback").textContent());
-    await expect(p.locator(".correct")).toHaveCount(1);
-    await pos(p, i + 2);
+    if (i !== 2) await expect(p.locator(".correct")).toHaveCount(1);
+    else await expect(p.locator("#feedback")).toContainText("最後");
+    await pos(p, Math.min(i + 2, 3));
+    if (i === 2) await expect(p.locator("#feedback")).toBeEmpty();
     await p.keyboard.down(k);
     await p.keyboard.up(k);
     await ready(p);
-    await pos(p, i + 2);
+    await pos(p, Math.min(i + 2, 3));
+    if (i === 2) await expect(p.locator("#feedback")).toBeEmpty();
   }
   const times: number[] = await p.evaluate(() => (window as any).measures);
   console.log("feedback ms", times);
   expect(times.length).toBe(3);
   times.forEach((v, i) =>
-    expect(Math.abs(v - [250, 450, 150][i])).toBeLessThan(60),
+    expect(Math.abs(v - [250, 900, 150][i])).toBeLessThan(60),
   );
   await p.reload();
   await click(p, "続き");
-  await pos(p, 4);
+  await pos(p, 3);
   await press(p, "f");
-  for (let i = 4; i <= 10; i++) {
+  for (let i = 3; i <= 10; i++) {
     await pos(p, i);
     await ready(p);
     await press(p, "Numpad2");
@@ -215,4 +218,59 @@ test("static build offline and pause during feedback", async ({ page: p }) => {
   await press(p, "Escape");
   await click(p, "ここまでの結果");
   await expect(p.locator(".grid button")).toHaveCount(1);
+});
+
+test("stop, logo, browser back and ungraded exam recovery", async ({
+  page: p,
+}) => {
+  await p.goto("/?demo");
+  await click(p, "通常演習");
+  await ready(p);
+  await p.goBack();
+  await click(p, "セットを中止");
+  await p.reload();
+  await click(p, "実戦演習");
+  await ready(p);
+  await press(p, "Shift+F");
+  await press(p, "a");
+  await pos(p, 2);
+  await press(p, "Escape");
+  await click(p, "セットを中止");
+  await click(p, "続きに戻る");
+  await click(p, "続きから");
+  await pos(p, 2);
+  await press(p, "Escape");
+  await p.locator("#logo").click();
+  await click(p, "破棄してホームへ");
+  await p.reload();
+  await expect(p.locator(".home")).toBeVisible();
+});
+
+test("one review per ID, even for flagged, deferred and repeated questions", async ({
+  page: p,
+}) => {
+  await p.goto("/");
+  await upload(p, pack(1));
+  await p.selectOption("#count", "10");
+  await click(p, "実戦演習");
+  await ready(p);
+  await press(p, "Shift+F");
+  await press(p, "Space");
+  await expect(p.locator("#feedback")).toBeEmpty();
+  for (let i = 1; i <= 10; i++) {
+    await pos(p, i);
+    await ready(p);
+    if (i === 10)
+      await expect(p.locator(".progress")).toContainText("保留再挑戦");
+    await press(p, i === 10 ? "Space" : "b");
+  }
+  await expect(p.locator("main")).toContainText("2 (B)");
+  await expect(p.locator("main")).toContainText("保留 ★");
+  await click(p, "採点");
+  await expect(p.locator(".slots button")).toHaveCount(10);
+  await click(p, "復習 1問");
+  await expect(p.locator(".tools")).toContainText("復習 1 / 1");
+  for (let i = 0; i < 6 && (await p.locator(".review").count()); i++)
+    await press(p, "Space");
+  await expect(p.locator(".results")).toBeVisible();
 });
