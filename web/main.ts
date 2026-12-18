@@ -39,7 +39,7 @@ const cfg = (await get("settings")) ?? {
   strategy: "混合",
   skill: "",
   part: 0,
-  delay: [250, 450, 150],
+  delay: [250, 900, 150],
 };
 const uid = () => crypto.randomUUID();
 type Slot = {
@@ -47,6 +47,7 @@ type Slot = {
   visit: string;
   ms: number;
   flag: boolean;
+  deferred?: boolean;
   choice?: Key | null;
   at?: number;
 };
@@ -128,7 +129,8 @@ function clear() {
 }
 document.onclick = (e) => {
   const b = (e.target as Element).closest("button");
-  if (b && !document.hidden && e.detail < 2) actions[Number(b.dataset.i)]?.();
+  if (b?.dataset.i !== undefined && !document.hidden && e.detail < 2)
+    actions[Number(b.dataset.i)]?.();
 };
 document.onkeydown = (e) => {
   const el = e.target as HTMLElement;
@@ -136,7 +138,7 @@ document.onkeydown = (e) => {
     e.isComposing ||
     e.keyCode === 229 ||
     e.altKey ||
-    e.shiftKey ||
+    (e.shiftKey && !/^[A-DF]$/i.test(e.key)) ||
     e.ctrlKey ||
     e.metaKey ||
     document.hidden ||
@@ -148,14 +150,21 @@ document.onkeydown = (e) => {
     return;
   }
   if (el.tagName === "BUTTON" && e.key === "Enter") return;
+  const letter = main.classList.contains("quiz") && /^[a-d]$/i.test(e.key);
   const fn = hot.get(
-    /^Numpad[1-4]$/.test(e.code) ? e.code.slice(-1) : e.key.toLowerCase(),
+    letter
+      ? String(keys.indexOf(e.key.toUpperCase() as Key) + 1)
+      : /^Numpad[1-4]$/.test(e.code)
+        ? e.code.slice(-1)
+        : e.key.toLowerCase(),
   );
   if (fn && !main.inert) {
     e.preventDefault();
     fn();
   }
 };
+const optionLabel = (key: Key | null) =>
+  key ? keys.indexOf(key) + 1 + " (" + key + ")" : "保留";
 const active = () => history.filter((a) => !blocked.includes(a.itemId));
 const available = () =>
   [...questions.values()].filter((q) => !blocked.includes(q.id));
@@ -260,22 +269,6 @@ function home() {
     "</nav><small>" +
     count(shown) +
     " 問</small></div>" +
-    '<div class="shelf">' +
-    groups
-      .map(([name, qs]) =>
-        btn(
-          "<strong>" +
-            esc(name) +
-            '</strong><canvas aria-hidden="true"></canvas><small>' +
-            count(qs) +
-            "</small>",
-          () => scope(cfg.part, cfg.volume === name ? "" : name),
-          "",
-          "cover" + (cfg.volume === name ? " current" : ""),
-        ),
-      )
-      .join("") +
-    "</div>" +
     '<div class="desk"><div><h2>' +
     esc(title) +
     "</h2><small>未見 " +
@@ -291,7 +284,7 @@ function home() {
       ? btn("通常演習　Enter", () => begin("通常"), "enter", "primary") +
         btn("実戦演習", () => begin("実戦"))
       : "この範囲の教材はありません") +
-    "</nav>" +
+    '</nav><small class="hint">通常は毎問判定、実戦は最後にまとめて採点。解説は終了後の復習で確認できます。</small>' +
     (selected.length && skillIds.length > 1 && cfg.part !== 6
       ? '<div class="skills">' +
         skillIds
@@ -318,7 +311,24 @@ function home() {
           .map((q) => '<i class="' + status(latest.get(q.id)) + '"></i>')
           .join("") +
         "</div>") +
-    '</div></div><div class="row lower">' +
+    "</div></div>" +
+    '<div class="shelf">' +
+    groups
+      .map(([name, qs]) =>
+        btn(
+          "<strong>" +
+            esc(name) +
+            '</strong><canvas aria-hidden="true"></canvas><small>' +
+            count(qs) +
+            "</small>",
+          () => scope(cfg.part, cfg.volume === name ? "" : name),
+          "",
+          "cover" + (cfg.volume === name ? " current" : ""),
+        ),
+      )
+      .join("") +
+    "</div>" +
+    '<div class="row lower">' +
     btn("学習記録", analysis) +
     "<small>" +
     (dev
@@ -349,6 +359,11 @@ function home() {
       )
       .join("") +
     "</nav></details>";
+  main
+    .querySelectorAll(".cover")
+    .forEach((b) =>
+      b.setAttribute("aria-pressed", String(b.classList.contains("current"))),
+    );
   drawShelf(
     main,
     groups.map(([, qs]) => qs),
@@ -475,6 +490,7 @@ function download() {
   setTimeout(() => URL.revokeObjectURL(link.href), 2000);
 }
 function analysis() {
+  guardBack();
   clear();
   const all = active(),
     a = all.filter((x) => x.mode !== "類題");
@@ -490,7 +506,12 @@ function analysis() {
     "<table>" +
     [...rows]
       .map(
-        ([k, v]) => "<tr><td>" + esc(k) + "</td><td>" + stats(v) + "</td></tr>",
+        ([k, v]) =>
+          "<tr><td>" +
+          esc(skillName(k)) +
+          "</td><td>" +
+          stats(v) +
+          "</td></tr>",
       )
       .join("") +
     "</table>";
@@ -522,9 +543,9 @@ function analysis() {
           " v" +
           x.revision +
           "　" +
-          (x.choice ?? "保留") +
+          optionLabel(x.choice) +
           " → " +
-          x.answer +
+          optionLabel(x.answer) +
           "　" +
           seconds(x.ms);
         return questions.get(x.itemId)?.revision === x.revision
@@ -534,6 +555,35 @@ function analysis() {
       .join("") +
     "</div>";
 }
+// A single same-document entry gives Back an in-app destination during study.
+function guardBack() {
+  if (!window.history.state?.kabosu)
+    window.history.pushState({ kabosu: true }, "");
+}
+function leaveSet() {
+  if (!run || run.phase === "result") return home();
+  if (run.phase === "quiz") pause();
+  if (run.mode !== "実戦" || !run.slots.some((s) => s.choice != null))
+    return home();
+  clear();
+  run.phase = "pause";
+  save();
+  main.innerHTML =
+    "<h2>未採点の回答を破棄しますか？</h2><nav>" +
+    btn("続きに戻る", paused, "escape") +
+    btn("破棄してホームへ", home) +
+    "</nav>";
+}
+document.querySelector<HTMLButtonElement>("#logo")!.onclick = leaveSet;
+window.addEventListener("popstate", () => {
+  if (!run && main.classList.contains("home")) return;
+  if (main.classList.contains("review")) hot.get("escape")?.();
+  else if (run?.phase === "quiz") pause();
+  else if (run?.phase === "check") paused();
+  else if (run?.phase === "pause") leaveSet();
+  else home();
+  if (!main.classList.contains("home")) guardBack();
+});
 function begin(mode: Run["mode"], similar?: Question, offset = 0) {
   const p = similar ? [similar] : pool();
   if (!p.length) return home();
@@ -553,6 +603,7 @@ function begin(mode: Run["mode"], similar?: Question, offset = 0) {
       if (slots.length === limit) break;
     }
   }
+  guardBack();
   run = {
     id: uid(),
     mode,
@@ -574,7 +625,8 @@ function pause() {
   tick();
   if (locked) {
     clearTimeout(timer);
-    advance(true);
+    if (run.slots[run.pos].choice === undefined) paused();
+    else advance(true);
     return;
   }
   paused();
@@ -587,9 +639,8 @@ function paused() {
     "<h1>一時停止</h1><nav>" +
     btn("続きから　Enter", quiz, "enter", "primary") +
     (run!.rows.length ? btn("ここまでの結果", () => finish()) : "") +
-    btn("セットを中止", () => {
-      if (confirm("未採点の回答は破棄されます。終了しますか？")) home();
-    }) +
+    btn("セットを中止", leaveSet) +
+    "<small>採点済みの記録は残ります。</small>" +
     "</nav>";
 }
 document.onvisibilitychange = () => {
@@ -604,15 +655,18 @@ setInterval(() => {
   }
 }, 2000);
 function line(t: string, q: Question, focus?: string | readonly Key[]) {
+  const compact = (s: string) => s.replace(/\s+(?=[,.;:!?])/g, "");
+  t = compact(t);
+  if (typeof focus === "string") focus = compact(focus);
   const i = typeof focus === "string" ? t.indexOf(focus) : -1;
   const format = (s: string) =>
     esc(s).replace(/\{\{(.*?)\}\}/g, (_, id) =>
       id === "gap"
         ? '<span class="gap">_______</span>'
         : (id === q.gapId ? "<u>" : "") +
-          "［" +
-          esc(id) +
-          "］" +
+          "[" +
+          esc(id.replace(/^q(\d+)$/, "$1")) +
+          "]" +
           (id === q.gapId ? "</u>" : ""),
     );
   return i < 0
@@ -633,7 +687,7 @@ function sentence(q: Question, focus?: string | readonly Key[]) {
     "<div lang=en class=question " +
     (!q.stem ? 'style="min-height:0"' : "") +
     ">" +
-    (q.gapId ? "［" + esc(q.gapId) + "］ " : "") +
+    (q.gapId ? "[" + esc(q.gapId.replace(/^q(\d+)$/, "$1")) + "] " : "") +
     line(q.stem, q, focus) +
     "</div>"
   );
@@ -652,8 +706,8 @@ function quiz() {
   main.className = "study quiz";
   main.dataset.visit = s.visit;
   main.innerHTML =
-    '<div class="tools"><b class="sr">' +
-    r.mode +
+    '<div class="tools"><b class="progress">' +
+    (s.deferred ? "保留再挑戦" : r.mode) +
     "　" +
     (r.offset + r.pos + 1) +
     " / " +
@@ -674,20 +728,30 @@ function quiz() {
       )
       .join("") +
     "</div>";
+  main.onpointermove = () => {
+    main.classList.add("pointer");
+    main.onpointermove = null;
+  };
   if (same && q.group.documents.length)
     main.querySelector(".docs")!.scrollTop = scroll;
+  const flagLabel = () => (s.flag ? "★ 印を外す　F" : "☆ 印を付ける　F");
   foot.innerHTML =
-    btn("保留　Space", () => answer(null), " ") +
     btn(
-      s.flag ? "★ 印を外す　F" : "☆ 印を付ける　F",
+      s.deferred ? "保留を確定　Space" : "保留　Space",
+      () => answer(null),
+      " ",
+    ) +
+    btn(
+      flagLabel(),
       () => {
         if (!locked) {
-          tick();
           s.flag = !s.flag;
-          quiz();
+          foot.querySelector(".flag")!.textContent = flagLabel();
+          save();
         }
       },
       "f",
+      "flag",
     ) +
     (exam
       ? btn("回答一覧", () => list())
@@ -746,6 +810,29 @@ function answer(choice: Key | null) {
   const r = run!,
     s = r.slots[r.pos],
     q = questions.get(s.id)!;
+  // Defer once, without revealing the answer or counting a second attempt.
+  if (
+    choice === null &&
+    !s.deferred &&
+    r.mode !== "類題" &&
+    r.slots.length > 1
+  ) {
+    s.deferred = true;
+    delete s.choice;
+    r.slots.splice(r.pos, 1);
+    r.slots.push(s);
+    if (r.mode === "実戦") {
+      const next = r.slots.findIndex((t) => t.choice === undefined);
+      r.pos = next < 0 ? r.slots.length - 1 : next;
+    }
+    save();
+    main.querySelector("#feedback")!.textContent =
+      r.pos === r.slots.length - 1
+        ? "再挑戦 · Spaceで保留を確定"
+        : "保留　最後にもう一度";
+    timer = window.setTimeout(quiz, cfg.delay[2]);
+    return;
+  }
   s.choice = choice;
   s.at = Date.now();
   if (r.mode === "実戦") {
@@ -755,11 +842,12 @@ function answer(choice: Key | null) {
   commit(makeRows(r, [s], r.pos + 1));
   const state = choice === null ? 2 : choice === q.key ? 0 : 1;
   main.querySelector("#feedback")!.textContent =
-    ["正解", "不正解", "保留"][state] +
-    "　選択 " +
-    (choice ?? "—") +
-    "　正解 " +
-    q.key;
+    state === 0
+      ? "正解"
+      : (state === 1 ? "不正解" : "保留") +
+        "　正解 " +
+        optionLabel(q.key) +
+        " · 復習に追加";
   main.querySelectorAll(".option").forEach((el, i) => {
     if (keys[i] === q.key) el.classList.add("correct");
     else if (keys[i] === choice) el.classList.add("error");
@@ -820,7 +908,7 @@ function list() {
           i +
             1 +
             "　" +
-            (s.choice === undefined ? "未回答" : (s.choice ?? "保留")) +
+            (s.choice === undefined ? "未回答" : optionLabel(s.choice)) +
             (s.flag ? " ★" : ""),
           () => {
             r.pos = i;
@@ -875,6 +963,14 @@ function result() {
       };
     })
     .sort((a, b) => a.rank - b.rank);
+  const queue: Attempt[] = [];
+  const ids = new Set<string>();
+  for (const { x, rank } of sorted) {
+    if (rank < 4 && !ids.has(x.itemId)) {
+      ids.add(x.itemId);
+      queue.push(x);
+    }
+  }
   main.className = "results";
   main.innerHTML =
     "<div class=tag>" +
@@ -899,7 +995,7 @@ function result() {
         ),
       )
       .join("") +
-    "</div><nav>" +
+    '</div><small class="legend"><span>✓ 正解</span>　<span>× 誤答</span>　− 保留</small><nav>' +
     (r.back
       ? btn(
           "元の結果へ",
@@ -918,10 +1014,10 @@ function result() {
             "primary",
           )
         : "") +
-    (sorted[0]?.rank < 4
+    (queue.length
       ? btn(
-          "誤答・保留・印・遅い正解を確認",
-          () => review(sorted[0].x, result),
+          "復習 " + queue.length + "問　誤答・保留・印・遅い正解を確認",
+          () => review(queue[0], result, 0, queue),
           "r",
         )
       : "") +
@@ -944,9 +1040,9 @@ function result() {
             (x.flag ? " ★" : "") +
             (slow ? " 遅め" : "") +
             "</b>" +
-            (x.choice ?? "—") +
+            optionLabel(x.choice) +
             " → " +
-            x.answer +
+            optionLabel(x.answer) +
             "<small>" +
             (x.first ? "初見" : "既出") +
             "　" +
@@ -961,7 +1057,7 @@ function result() {
       .join("") +
     "</div></details>";
 }
-function review(x: Attempt, back: Action, step = 0) {
+function review(x: Attempt, back: Action, step = 0, queue: Attempt[] = [x]) {
   clear();
   main.className = "study review";
   const q = questions.get(x.itemId)!,
@@ -974,13 +1070,21 @@ function review(x: Attempt, back: Action, step = 0) {
       v.group.id !== q.group.id &&
       !v.group.items.some((item) => seen.has(item.id)),
   );
-  const next = () => review(x, back, Math.min(f.steps.length, step + 1)),
-    prev = () => review(x, back, Math.max(0, step - 1));
+  const at = queue.indexOf(x);
+  const forward = () =>
+    at + 1 < queue.length ? review(queue[at + 1], back, 0, queue) : back();
+  const next = () =>
+    step < f.steps.length ? review(x, back, step + 1, queue) : forward();
+  const prev = () => review(x, back, Math.max(0, step - 1), queue);
   main.innerHTML =
-    '<div class="tools"><b>解説　' +
-    (step + 1) +
+    '<div class="tools"><b>復習 ' +
+    (at + 1) +
     " / " +
-    (f.steps.length + 1) +
+    queue.length +
+    "　" +
+    (step < f.steps.length
+      ? "手がかり " + (step + 1) + " / " + f.steps.length
+      : "解き方のまとめ") +
     "</b>" +
     btn("戻る　Esc", back, "escape") +
     "</div>" +
@@ -1001,9 +1105,9 @@ function review(x: Attempt, back: Action, step = 0) {
       })
       .join("") +
     "</div><section>選択 " +
-    (x.choice ?? "保留") +
+    optionLabel(x.choice) +
     "　正解 " +
-    q.key +
+    optionLabel(q.key) +
     "　" +
     esc(f.summary) +
     (x.choice && !correct(x)
@@ -1013,7 +1117,21 @@ function review(x: Attempt, back: Action, step = 0) {
     esc(f.steps[step]?.why ?? "次の初見問題では　" + f.transfer) +
     "</p><nav>" +
     (step ? btn("前へ", prev) : "") +
-    (step < f.steps.length ? btn("次へ　Space", next, " ", "primary") : "") +
+    btn(
+      step < f.steps.length
+        ? step + 1 === f.steps.length
+          ? "解き方のまとめ　Space"
+          : "次の手がかり　Space"
+        : at + 1 < queue.length
+          ? "次の問題　Space"
+          : "復習を終了　Space",
+      next,
+      " ",
+      "primary",
+    ) +
+    (step < f.steps.length && queue.length > 1
+      ? btn(at + 1 < queue.length ? "次の問題" : "復習を終了", forward, "enter")
+      : "") +
     (similar
       ? btn("別の1問", () => begin("類題", similar), "n")
       : "未見の類題なし") +
@@ -1032,6 +1150,7 @@ function review(x: Attempt, back: Action, step = 0) {
       back();
     });
 }
+if (run) guardBack();
 if (run?.phase === "result") result();
 else if (run?.phase === "check") list();
 else if (
