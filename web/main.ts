@@ -263,7 +263,8 @@ function home() {
               ? "読解"
               : "全教材");
   main.innerHTML =
-    '<div class="row parts"><nav>' +
+    '<div class="row parts"><nav aria-label="出題範囲">' +
+    btn("すべて", () => scope(0), "", !cfg.part ? "current" : "") +
     parts
       .map((part) =>
         btn(
@@ -274,7 +275,6 @@ function home() {
         ),
       )
       .join("") +
-    btn("すべて", () => scope(0), "", !cfg.part ? "current" : "") +
     "</nav><small>" +
     count(shown) +
     " 問</small></div>" +
@@ -377,6 +377,9 @@ function home() {
     .forEach((b) =>
       b.setAttribute("aria-pressed", String(b.classList.contains("current"))),
     );
+  main.querySelectorAll(".parts button").forEach((button) =>
+    button.setAttribute("aria-pressed", String(button.classList.contains("current"))),
+  );
   settle();
   drawShelf(
     main,

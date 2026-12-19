@@ -118,23 +118,33 @@
     }
     .parts nav {
       margin: 0;
-      gap: 24px;
+      gap: 4px;
     }
     .parts button {
-      background: none;
-      color: #b0b0b0;
-      padding: 4px 0;
-      border-radius: 0;
-      border-bottom: 2px solid transparent;
-      font: 600 24px Arial;
+      position: relative;
+      min-width: 96px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border: 0;
+      border-radius: 6px 6px 0 0;
+      background: transparent;
+      color: #aaa;
+      font: 600 17px/24px "Segoe UI", "Yu Gothic UI", sans-serif;
     }
-    .parts button:last-child {
-      font-size: 14px;
-    }
-    .parts .current,
     .parts button:hover {
+      background: #191919;
       color: white;
-      border-color: #eee;
+    }
+    .parts .current {
+      color: white;
+    }
+    .parts .current::after {
+      content: "";
+      position: absolute;
+      inset: auto 12px -1px;
+      height: 3px;
+      border-radius: 3px 3px 0 0;
+      background: currentColor;
     }
     .shelf {
       display: grid;
@@ -620,8 +630,10 @@
       .start .primary {
         margin-left: 0;
       }
-      .parts nav {
-        gap: 14px;
+      .parts button {
+        min-width: 72px;
+        padding-inline: 9px;
+        font-size: 16px;
       }
       .option {
         font-size: 17px;
