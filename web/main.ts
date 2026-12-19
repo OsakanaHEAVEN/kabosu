@@ -1,3 +1,4 @@
+import { beforeHome, enterStudy, fillResults, guide } from "./motion";
 import { volume, skillName, drawShelf, status } from "./shelf";
 import { catalog, mergeBooks } from "./bundled";
 import { openDB } from "idb";
@@ -217,6 +218,7 @@ function select(label: string, k: string, values: (string | number)[]) {
   );
 }
 function home() {
+  const settle = beforeHome(main);
   clear();
   run = undefined;
   save();
@@ -319,6 +321,7 @@ function home() {
           "<strong>" +
             esc(name) +
             '</strong><canvas aria-hidden="true"></canvas><small>' +
+            (cfg.volume === name ? '<i class="rail" aria-hidden="true"></i>' : "") +
             count(qs) +
             "</small>",
           () => scope(cfg.part, cfg.volume === name ? "" : name),
@@ -364,6 +367,7 @@ function home() {
     .forEach((b) =>
       b.setAttribute("aria-pressed", String(b.classList.contains("current"))),
     );
+  settle();
   drawShelf(
     main,
     groups.map(([, qs]) => qs),
@@ -693,6 +697,10 @@ function sentence(q: Question, focus?: string | readonly Key[]) {
   );
 }
 function quiz() {
+  const fromHome = main.matches(".home");
+  const origin = fromHome
+    ? main.querySelector(".desk .primary")?.getBoundingClientRect()
+    : undefined;
   const r = run!,
     s = r.slots[r.pos],
     q = questions.get(s.id)!,
@@ -728,6 +736,7 @@ function quiz() {
       )
       .join("") +
     "</div>";
+  if (fromHome) enterStudy(main, origin);
   main.onpointermove = () => {
     main.classList.add("pointer");
     main.onpointermove = null;
@@ -817,6 +826,7 @@ function answer(choice: Key | null) {
     r.mode !== "類題" &&
     r.slots.length > 1
   ) {
+    main.querySelector(".grid")?.classList.add("deferred");
     s.deferred = true;
     delete s.choice;
     r.slots.splice(r.pos, 1);
@@ -937,6 +947,7 @@ function finish() {
   r.phase = "result";
   if (r.mode === "実戦") commit(makeRows(r, r.slots, 1));
   result();
+  fillResults(main);
 }
 function result() {
   clear();
@@ -1058,7 +1069,15 @@ function result() {
     "</div></details>";
 }
 function review(x: Attempt, back: Action, step = 0, queue: Attempt[] = [x]) {
+  const entering = main.matches(".results");
+  const origin = entering
+    ? main.querySelectorAll(".slots i")[run!.rows.filter(row => !blocked.includes(row.itemId)).indexOf(x)]?.getBoundingClientRect()
+    : undefined;
+  const scroll = main.matches(".review") && main.dataset.review === x.itemId
+    ? main.querySelector(".docs")?.scrollTop
+    : undefined;
   clear();
+  main.dataset.review = x.itemId;
   main.className = "study review";
   const q = questions.get(x.itemId)!,
     f = q.feedback,
@@ -1136,6 +1155,8 @@ function review(x: Attempt, back: Action, step = 0, queue: Attempt[] = [x]) {
       ? btn("別の1問", () => begin("類題", similar), "n")
       : "未見の類題なし") +
     "</nav>";
+  guide(main, scroll);
+  if (entering) enterStudy(main, origin);
   hot.set("arrowright", next);
   hot.set("arrowleft", prev);
   hot.set("arrowdown", next);

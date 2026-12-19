@@ -201,8 +201,47 @@
       height: 6px;
       border-radius: 1px;
     }
-    .cover.current small {
-      border-color: #eee;
+    .cover small { position: relative; }
+    .rail {
+      position: absolute;
+      inset: auto 0 -2px;
+      height: 2px;
+      background: #eee;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .trace {
+      position: fixed;
+      width: 28px;
+      height: 3px;
+      background: currentColor;
+      transform-origin: left;
+      pointer-events: none;
+    }
+    .cover strong, .cover canvas { transition: background-color 120ms; }
+    .cover canvas { transition: background-color 120ms, filter 120ms; }
+    .cover:hover canvas { filter: brightness(1.09); }
+    .primary { transition: filter 90ms; }
+    .primary:active { filter: brightness(.82); }
+    .quiz .option.correct, .quiz .option.error {
+      animation: verdict 80ms ease-out;
+    }
+    @keyframes verdict {
+      from { background-color: transparent; }
+    }
+    .quiz .grid.deferred { animation: defer 60ms ease-out forwards; }
+    @keyframes defer { to { opacity: .72; } }
+    .review mark {
+      background-image: linear-gradient(currentColor,currentColor);
+      background-position: left bottom;
+      background-size: 100% 1px;
+      background-repeat: no-repeat;
+      text-decoration: none;
+      animation: clue 165ms cubic-bezier(.22,1,.36,1);
+    }
+    .review mark u { text-decoration: none; }
+    @keyframes clue {
+      from { background-size: 0 1px; background-color: transparent; }
     }
     .cover.current small:before {
       background: #eee;
@@ -483,9 +522,9 @@
       outline: 1px solid white;
       outline-offset: 2px;
     }
-    .slots .won i,
-    .slots .missed i {
-      animation: fill 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    .filling .slots .won i,
+    .filling .slots .missed i {
+      animation: fill 0.36s cubic-bezier(0.22, 1, 0.36, 1) backwards;
     }
     @keyframes fill {
       from {
