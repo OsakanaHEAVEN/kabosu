@@ -14,3 +14,23 @@
 - 開始時との差分を未追跡ファイルも含めて確認し、各変更箇所を依頼項目に対応付ける。説明できない自分の変更だけを取り除く。既存差分を巻き戻さない。
 - UI は同一条件で変更前後を比較し、対象外の表示・操作が維持されたことを確認する。テストの成功だけで外観を検証済みとしない。
 - 変更箇所、維持した箇所、検証結果、未確認事項を報告する。無関係な変更をコミットに含めない。
+
+## アニメーションを依頼されたときの選定ガイド
+
+ユーザーが確認済みの候補。用途に合うものを都度選び、リンクの再提示は求めない。対象の公式 README と利用する版の API・ライセンスを確認する。以下の例は変更指示ではない。
+
+### Web版の操作と描画
+
+- [Motion](https://github.com/motiondivision/motion) — 教材選択の切り替えや開閉など、途中で別の入力が入る操作向け。素の TypeScript では `motion` の animate を検討する。連打時は前の動きを止め、現在の表示から次へつなぐ。
+- [anime.js](https://github.com/juliangarnier/anime) — 多数のスロットの時間差や図形の同期向け。パッケージは `animejs`。Canvas では時間や進行率をまとめて制御し、描画は既存のループに集約する。
+- [Lottie Web](https://github.com/airbnb/lottie-web) — 用意されたアニメーション JSON をロゴやアイコンとして再生する場合は `lottie-web`。画面を離れるときに再生インスタンスを破棄する。
+
+既存の CSS・Canvas で十分ならそのまま使う。演習中は入力・採点・次問表示を演出の終了待ちにしない。連打、途中離脱、動きを減らす設定で最終表示と学習記録が一致するか確認する。
+
+### 動画・説明素材の制作
+
+- [Remotion Skills](https://github.com/remotion-dev/skills) — React でデモ動画を作る際のエージェント向け手順集。制作プロジェクトで必要に応じて `npx skills add remotion-dev/skills` を使い、該当する手順を読む。
+- [Motion Canvas](https://github.com/motion-canvas/motion-canvas) — TypeScript で図や文字の動きをナレーションに同期させる解説動画向け。
+- [Manim Community](https://github.com/ManimCommunity/manim) — Python で数式変形や幾何の過程を示す動画向け。
+
+制作環境は Web 版の配布物から分ける。必要な素材だけを書き出して使う。
