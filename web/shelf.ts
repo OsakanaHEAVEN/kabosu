@@ -1,3 +1,4 @@
+import { motionOff } from "./motion";
 import { correct, type Attempt, type Question } from "./core";
 
 const pos = [
@@ -129,7 +130,7 @@ export function drawShelf(
   groups: Question[][],
   latest: Map<string, Attempt>,
 ) {
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduced = motionOff();
   target.querySelectorAll("canvas").forEach((canvas, i) => {
     const arr = groups[i];
     const states = arr.map((q) => status(latest.get(q.id)));

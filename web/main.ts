@@ -1,4 +1,4 @@
-import { beforeHome, enterStudy, fillResults, guide } from "./motion";
+import { followSystem, setMotion, showShelf, beforeHome, enterStudy, fillResults, guide } from "./motion";
 import { volume, skillName, drawShelf, status } from "./shelf";
 import { catalog, mergeBooks } from "./bundled";
 import { openDB } from "idb";
@@ -42,6 +42,7 @@ const cfg = (await get("settings")) ?? {
   part: 0,
   delay: [250, 900, 150],
 };
+followSystem(() => cfg.motion);
 const uid = () => crypto.randomUUID();
 type Slot = {
   id: string;
@@ -361,7 +362,10 @@ function home() {
           '"> ms</label>',
       )
       .join("") +
-    "</nav></details>";
+    '</nav><p>' +
+    select("アニメーション", "motion", ["システムに従う", "オン", "オフ"]) +
+    '<small id="motion-state" role="status"></small></p></details>';
+  setMotion(cfg.motion);
   main
     .querySelectorAll(".cover")
     .forEach((b) =>
@@ -381,6 +385,11 @@ function home() {
           : el.value;
         if (el.id === "strategy") cfg.skill = "";
         void db.put("data", cfg, "settings");
+        if (el.id === "motion") {
+          setMotion(cfg.motion);
+          showShelf(main);
+          return;
+        }
         home();
       }),
   );

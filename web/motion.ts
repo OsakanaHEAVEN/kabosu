@@ -1,15 +1,55 @@
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+export function motionOff() {
+  return document.documentElement.classList.contains("motion-off");
+}
+
+export function setMotion(mode: string) {
+  const off = mode === "オフ" || (mode !== "オン" && reduced.matches);
+  document.documentElement.classList.toggle("motion-off", off);
+  const state = document.querySelector("#motion-state");
+  if (state) state.textContent = off ? "停止中" : "有効";
+}
+
+export function showShelf(root: HTMLElement) {
+  if (motionOff()) return;
+  const covers = root.querySelectorAll(".cover canvas");
+  covers.forEach((canvas, i) => {
+    canvas
+      .getAnimations()
+      .filter((a) => a.id === "shelf")
+      .forEach((a) => a.cancel());
+    canvas.animate(
+      [{ clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0)" }],
+      {
+        id: "shelf",
+        duration: 340,
+        delay: (135 * i) / Math.max(1, covers.length - 1),
+        fill: "backwards",
+        easing: "cubic-bezier(.28,.02,.18,1)",
+      },
+    );
+  });
+}
+
+export function followSystem(getMode: () => string) {
+  const apply = () => setMotion(getMode());
+  reduced.addEventListener("change", apply);
+  apply();
+}
+
 const ease = "cubic-bezier(.22,1,.36,1)";
 
 function reveal(el: Element | null, duration: number, opacity = 0.5) {
-  if (!reduced.matches)
+  if (!motionOff())
     el?.animate([{ opacity }, { opacity: 1 }], { duration, easing: ease });
 }
 
 export function beforeHome(root: HTMLElement) {
   const returning = root.matches(".results,.study");
   const desk = root.querySelector(".desk");
-  if (reduced.matches || (!desk && !returning)) return () => {};
+  if (motionOff()) return () => {};
+  if (!desk && !returning) return () => showShelf(root);
+  const part = root.querySelector(".parts .current")?.textContent;
   const height = desk?.getBoundingClientRect().height;
   const label = desk?.firstElementChild?.textContent;
   const from = root.querySelector(".current .rail")?.getBoundingClientRect();
@@ -20,9 +60,11 @@ export function beforeHome(root: HTMLElement) {
       return;
     }
     const next = root.querySelector<HTMLElement>(".desk")!;
+    if (part !== root.querySelector(".parts .current")?.textContent)
+      showShelf(root);
     if (label === next.firstElementChild?.textContent) return;
-    reveal(next.firstElementChild, 150);
-    reveal(next.querySelector(".skills,.matrix"), 180);
+    reveal(next.firstElementChild, 230, 0.1);
+    reveal(next.querySelector(".skills,.matrix"), 260, 0.1);
     const end = next.getBoundingClientRect().height;
     if (height && height !== end)
       next.animate(
@@ -30,7 +72,7 @@ export function beforeHome(root: HTMLElement) {
           { height: height + "px", overflow: "clip" },
           { height: end + "px", overflow: "clip" },
         ],
-        { duration: 200, easing: ease },
+        { duration: 255, easing: ease },
       );
     const rail = root.querySelector(".current .rail");
     if (!rail) return;
@@ -43,13 +85,13 @@ export function beforeHome(root: HTMLElement) {
         { transform: from ? `translate(${dx}px,${dy}px)` : "scaleX(0)" },
         { transform: "none" },
       ],
-      { duration: 185, easing: ease },
+      { duration: 300, easing: ease },
     );
   };
 }
 
 export function enterStudy(root: HTMLElement, origin?: DOMRect) {
-  if (reduced.matches) return;
+  if (motionOff()) return;
   const target = root.querySelector(".question")!;
   reveal(target, 155);
   reveal(root.querySelector(".docs"), 155);
@@ -90,12 +132,12 @@ export function guide(root: HTMLElement, priorScroll: number | undefined) {
         inner.top -
         outer.top -
         Math.max(0, (outer.height - inner.height) / 2),
-      behavior: reduced.matches ? "instant" : "smooth",
+      behavior: motionOff() ? "instant" : "smooth",
     });
 }
 
 export function fillResults(root: HTMLElement) {
-  if (reduced.matches) return;
+  if (motionOff()) return;
   const cells = root.querySelectorAll<HTMLElement>(".slots i");
   cells.forEach((cell, i) => {
     cell.style.animationDelay =

@@ -600,12 +600,11 @@
         position: static;
       }
     }
-    @media (prefers-reduced-motion: reduce) {
-      * {
-        animation: none !important;
-        transition: none !important;
-      }
+    .motion-off * {
+      animation: none !important;
+      transition: none !important;
     }
+    #motion-state { margin-left: 10px; }
   </style>
   <header><button id="logo" aria-label="kabosu ホーム">kabosu</button></header>
   <div id="notice" role="alert"></div>
