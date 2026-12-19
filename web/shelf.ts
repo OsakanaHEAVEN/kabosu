@@ -124,19 +124,34 @@ function motif(part: number, chapter: string, u: number, v: number) {
       return ribbon(2.1 * u - 3.5 * v);
   }
 }
-const previous = new Map<string, string>();
+const previous = new Map<string, ReturnType<typeof status>>();
 export function drawShelf(
   target: HTMLElement,
   groups: Question[][],
   latest: Map<string, Attempt>,
+  pool: Question[],
 ) {
   const reduced = motionOff();
+  if (!reduced) {
+    const colors = {
+      empty: "#424242",
+      won: "var(--green)",
+      missed: "var(--yellow)",
+      held: "#b0b0b0",
+    };
+    target.querySelectorAll<HTMLElement>(".matrix i").forEach((cell, i) => {
+      const prior = previous.get(pool[i].id);
+      if (!prior || cell.classList.contains(prior)) return;
+      cell.style.setProperty("--prior", colors[prior]);
+      cell.style.animationDelay =
+        (240 * i) / Math.max(1, pool.length - 1) + "ms";
+      cell.classList.add("changed");
+    });
+  }
   target.querySelectorAll("canvas").forEach((canvas, i) => {
     const arr = groups[i];
     const states = arr.map((q) => status(latest.get(q.id)));
-    const fresh = arr.map(
-      (q, j) => previous.has(q.id) && previous.get(q.id) !== states[j],
-    );
+    const old = arr.map((q, j) => previous.get(q.id) ?? states[j]);
     arr.forEach((q, j) => previous.set(q.id, states[j]));
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
@@ -164,42 +179,92 @@ export function drawShelf(
         points.push({ x: x * dx, y: y * dy, l: 26 * (0.48 + 0.88 * z), rank });
       }
     points.sort((a, b) => a.rank - b.rank);
-    const moving: { x: number; y: number; color: string }[] = [];
-    points.forEach(({ x, y, l }, j) => {
-      const k = Math.floor((j * arr.length) / points.length),
-        s = states[k];
-      const bg = "hsl(0 0% " + l + "%)";
-      const color =
-        s === "won"
-          ? "hsl(150 33% " + (l + 30) + "%)"
-          : s === "missed"
-            ? "hsl(46 67% " + (l + 17) + "%)"
-            : s === "held"
-              ? "#888"
-              : bg;
-      const animate = !reduced && fresh[k] && (s === "won" || s === "missed");
-      ctx.beginPath();
-      ctx.roundRect(x, y, cw, ch, ch * 0.17);
-      ctx.fillStyle = animate ? bg : color;
-      ctx.fill();
-      if (animate) moving.push({ x, y, color });
-    });
-    if (!moving.length) return;
-    const start = performance.now();
-    function paint(now: number) {
-      if (!canvas.isConnected || !ctx) return;
-      const t = Math.min(1, Math.max(0, (now - start) / 360));
-      for (const { x, y, color } of moving) {
-        ctx.save();
-        ctx.beginPath();
-        ctx.roundRect(x, y, cw, ch, ch * 0.17);
-        ctx.clip();
-        ctx.fillStyle = color;
-        ctx.fillRect(x, y - (1 - t) ** 3 * ch, cw, ch);
-        ctx.restore();
-      }
-      if (t < 1) requestAnimationFrame(paint);
+    type State = ReturnType<typeof status>;
+    function tint(s: State, l: number) {
+      if (s === "won") return `hsl(150 33% ${l + 30}%)`;
+      if (s === "missed") return `hsl(46 67% ${l + 17}%)`;
+      return s === "held" ? "#888" : `hsl(0 0% ${l}%)`;
     }
-    requestAnimationFrame(paint);
+    const cells = points.map(({ x, y, l }, j) => {
+      const k = Math.floor((j * arr.length) / points.length);
+      const color = tint(states[k], l),
+        prior = tint(old[k], l);
+      return {
+        x,
+        y,
+        color,
+        prior,
+        delay: ((x / w) * 0.65 + (y / h) * 0.35) * 260,
+      };
+    });
+    // On return, expose only the delta. Reopening a book never replays old work.
+    const start = performance.now();
+    const changing = !reduced && cells.some((c) => c.prior !== c.color);
+    let px = 0,
+      py = 0,
+      strength = 0,
+      inside = false,
+      frame = 0;
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(paint);
+    };
+    function paint(now: number) {
+      frame = 0;
+      if (!canvas.isConnected || !ctx) return;
+      const off = motionOff();
+      const elapsed = now - start;
+      const playing = !off && changing && elapsed < 680;
+      const goal = inside && !off ? 1 : 0;
+      strength += (goal - strength) * 0.28;
+      if (Math.abs(goal - strength) < 0.01) strength = goal;
+      ctx.clearRect(0, 0, w, h);
+      for (const { x, y, prior, color, delay } of cells) {
+        const f = strength
+          ? strength *
+            Math.max(0, 1 - ((x + cw / 2 - px) ** 2 + (y - py) ** 2) / 2400) **
+              2
+          : 0;
+        const t =
+          playing && color !== prior
+            ? Math.min(1, Math.max(0, (elapsed - delay) / 410))
+            : 1;
+        ctx.beginPath();
+        ctx.roundRect(
+          x - f * 0.35,
+          y - f * 2.5,
+          cw + f * 0.7,
+          ch + f * 0.42,
+          ch * 0.17,
+        );
+        ctx.fillStyle = t === 1 ? color : prior;
+        ctx.fill();
+        if (t > 0 && t < 1) {
+          ctx.globalAlpha = t * t * (3 - 2 * t);
+          ctx.fillStyle = color;
+          ctx.fill();
+          ctx.globalAlpha = 1;
+        }
+        const glint = 0.24 * f + 0.23 * Math.sin(t * Math.PI);
+        if (glint > 0.001) {
+          ctx.globalAlpha = glint;
+          ctx.fillStyle = "#fff";
+          ctx.fill();
+          ctx.globalAlpha = 1;
+        }
+      }
+      if (playing || strength !== goal) schedule();
+    }
+    paint(start);
+    canvas.onpointermove = (e) => {
+      if (e.pointerType === "touch" || motionOff()) return;
+      px = (e.offsetX * w) / canvas.clientWidth;
+      py = (e.offsetY * h) / canvas.clientHeight;
+      inside = true;
+      schedule();
+    };
+    canvas.onpointercancel = canvas.onpointerleave = () => {
+      inside = false;
+      schedule();
+    };
   });
 }

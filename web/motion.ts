@@ -10,27 +10,6 @@ export function setMotion(mode: string) {
   if (state) state.textContent = off ? "停止中" : "有効";
 }
 
-export function showShelf(root: HTMLElement) {
-  if (motionOff()) return;
-  const covers = root.querySelectorAll(".cover canvas");
-  covers.forEach((canvas, i) => {
-    canvas
-      .getAnimations()
-      .filter((a) => a.id === "shelf")
-      .forEach((a) => a.cancel());
-    canvas.animate(
-      [{ clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0)" }],
-      {
-        id: "shelf",
-        duration: 340,
-        delay: (135 * i) / Math.max(1, covers.length - 1),
-        fill: "backwards",
-        easing: "cubic-bezier(.28,.02,.18,1)",
-      },
-    );
-  });
-}
-
 export function followSystem(getMode: () => string) {
   const apply = () => setMotion(getMode());
   reduced.addEventListener("change", apply);
@@ -48,20 +27,16 @@ export function beforeHome(root: HTMLElement) {
   const returning = root.matches(".results,.study");
   const desk = root.querySelector(".desk");
   if (motionOff()) return () => {};
-  if (!desk && !returning) return () => showShelf(root);
-  const part = root.querySelector(".parts .current")?.textContent;
+  if (!desk && !returning) return () => {};
   const height = desk?.getBoundingClientRect().height;
   const label = desk?.firstElementChild?.textContent;
   const from = root.querySelector(".current .rail")?.getBoundingClientRect();
   return () => {
     if (returning) {
-      reveal(root.querySelector(".shelf"), 210, 0.2);
       reveal(root.querySelector(".desk"), 155);
       return;
     }
     const next = root.querySelector<HTMLElement>(".desk")!;
-    if (part !== root.querySelector(".parts .current")?.textContent)
-      showShelf(root);
     if (label === next.firstElementChild?.textContent) return;
     reveal(next.firstElementChild, 230, 0.1);
     reveal(next.querySelector(".skills,.matrix"), 260, 0.1);
@@ -141,7 +116,20 @@ export function fillResults(root: HTMLElement) {
   const cells = root.querySelectorAll<HTMLElement>(".slots i");
   cells.forEach((cell, i) => {
     cell.style.animationDelay =
-      (140 * i) / Math.max(1, cells.length - 1) + "ms";
+      (240 * i) / Math.max(1, cells.length - 1) + "ms";
   });
   root.classList.add("filling");
+}
+
+export function decision(root: HTMLElement, right: boolean, index: number) {
+  root.classList.add(right ? "hit" : "miss");
+  const selected = root.querySelectorAll(".option")[index];
+  selected.classList.add("chosen");
+  const path = right ? "M4 15 L11 22 L26 7" : "M6 6 L24 24 M24 6 L6 24";
+  for (const el of [selected, root.querySelector(".question .gap")]) {
+    el?.insertAdjacentHTML(
+      "beforeend",
+      `<svg class="decision" aria-hidden="true" viewBox="0 0 30 30"><path pathLength="1" d="${path}"/></svg>`,
+    );
+  }
 }

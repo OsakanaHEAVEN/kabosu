@@ -1,4 +1,5 @@
-import { followSystem, setMotion, showShelf, beforeHome, enterStudy, fillResults, guide } from "./motion";
+import icon from "./kabosu.webp?inline";
+import { followSystem, setMotion, decision, beforeHome, enterStudy, fillResults, guide } from "./motion";
 import { volume, skillName, drawShelf, status } from "./shelf";
 import { catalog, mergeBooks } from "./bundled";
 import { openDB } from "idb";
@@ -18,6 +19,11 @@ import {
   median,
   correct,
 } from "./core";
+document.querySelector<HTMLImageElement>("#logo img")!.src = icon;
+const favicon = document.createElement("link");
+favicon.rel = "icon";
+favicon.href = icon;
+document.head.append(favicon);
 const dev = import.meta.env.DEV && location.search === "?demo";
 const db = await openDB(dev ? "kabosu-demo" : "kabosu-pc", 1, {
   upgrade(d) {
@@ -376,6 +382,7 @@ function home() {
     main,
     groups.map(([, qs]) => qs),
     latest,
+    p,
   );
   main.querySelectorAll("select").forEach(
     (el) =>
@@ -387,7 +394,6 @@ function home() {
         void db.put("data", cfg, "settings");
         if (el.id === "motion") {
           setMotion(cfg.motion);
-          showShelf(main);
           return;
         }
         home();
@@ -871,6 +877,7 @@ function answer(choice: Key | null) {
     if (keys[i] === q.key) el.classList.add("correct");
     else if (keys[i] === choice) el.classList.add("error");
   });
+  if (choice) decision(main, state === 0, keys.indexOf(choice));
   timer = window.setTimeout(() => advance(), cfg.delay[state]);
 }
 function advance(stop = false) {

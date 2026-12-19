@@ -52,18 +52,6 @@
       gap: 9px;
     }
     #logo {display:flex; align-items:center;gap:9px;letter-spacing:inherit;padding:0;background:none;border:0}
-    #logo:before {
-      content: "";
-      width: 28px;
-      height: 14px;
-      background: repeating-conic-gradient(
-        from 90deg at 50% 0,
-        #eee 0 41deg,
-        #111 41deg 45deg
-      );
-      border-radius: 0 0 18px 18px;
-      transform: rotate(-26deg);
-    }
     main {
       padding: 24px 0;
     }
@@ -219,16 +207,68 @@
       pointer-events: none;
     }
     .cover strong, .cover canvas { transition: background-color 120ms; }
-    .cover canvas { transition: background-color 120ms, filter 120ms; }
-    .cover:hover canvas { filter: brightness(1.09); }
     .primary { transition: filter 90ms; }
     .primary:active { filter: brightness(.82); }
-    .quiz .option.correct, .quiz .option.error {
-      animation: verdict 80ms ease-out;
+    .quiz:is(.hit,.miss) .grid .option.chosen {
+      position: relative;
+      isolation: isolate;
+      color: white;
+      background: var(--shade);
+      box-shadow: inset 5px 0 var(--signal);
     }
-    @keyframes verdict {
-      from { background-color: transparent; }
+    .quiz.hit { --signal: #78e7a5; --shade: #18452e; }
+    .quiz.miss { --signal: #ff777b; --shade: #592024; }
+    .quiz .chosen:before {
+      content:"";
+      position:absolute;
+      inset:0;
+      background:var(--signal);
+      z-index:-1;
+      opacity:0;
+      transform-origin:left;
+      animation: sweep 220ms ease-out;
     }
+    .quiz.miss .chosen:before {
+      transform-origin:center;
+      animation: close-in 210ms ease-out;
+    }
+    @keyframes sweep {
+      from {transform:scaleX(.04);opacity:.55}
+      70% {transform:scaleX(1);opacity:.19}
+      to {opacity:0}
+    }
+    @keyframes close-in {
+      from {clip-path:polygon(0 0,5% 0,5% 100%,95% 100%,95% 0,100% 0,100% 100%,0 100%);opacity:.62}
+      65% {clip-path:polygon(0 0,50% 0,50% 100%,50% 100%,50% 0,100% 0,100% 100%,0 100%);opacity:.29}
+      to {opacity:0}
+    }
+    .quiz .grid .chosen:after {content:none}
+    .quiz:is(.hit,.miss) .docs u {
+      background:var(--shade);
+      color:var(--signal);
+      box-shadow:0 0 0 3px var(--shade);
+    }
+    .matrix i:hover {filter:brightness(1.4)}
+    html:not(.motion-off) .matrix i {transition:transform .15s,filter .15s}
+    html:not(.motion-off) .matrix i:hover {transform:translateY(-2px)}
+    .quiz .chosen kbd {visibility:hidden}
+    .quiz:is(.hit,.miss) .gap {
+      background:var(--shade);
+      position:relative;
+      color:transparent;
+      box-shadow:inset 0 -3px var(--signal);
+    }
+    .decision {
+      display:block;position:absolute;left:10px;top:50%;margin-top:-15px;
+      width:30px;height:30px;color:var(--signal);pointer-events:none;
+    }
+    .gap .decision {left:calc(50% - 15px)}
+    .decision path {stroke:currentColor;stroke-width:3.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .hit .decision path {stroke-dasharray:1;animation:sign 135ms ease-out}
+    @keyframes sign {from {stroke-dashoffset:.78} to {stroke-dashoffset:0}}
+    .miss .decision {animation:cross 175ms ease-out}
+    @keyframes cross {from {transform:scale(1.55);opacity:.72} to {transform:scale(1)}}
+    .quiz:is(.hit,.miss) #feedback {color:var(--signal);font-weight:700}
     .quiz .grid.deferred { animation: defer 60ms ease-out forwards; }
     @keyframes defer { to { opacity: .72; } }
     .review mark {
@@ -522,17 +562,17 @@
       outline: 1px solid white;
       outline-offset: 2px;
     }
-    .filling .slots .won i,
-    .filling .slots .missed i {
-      animation: fill 0.36s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    .slots i {transition: transform 135ms, filter 135ms}
+    html:not(.motion-off) .slots button:is(:hover,:focus-visible) i {
+      transform:translateY(-3px);filter:brightness(1.18);
     }
-    @keyframes fill {
-      from {
-        clip-path: inset(0 0 100% 0);
-      }
-      to {
-        clip-path: inset(0);
-      }
+    .matrix i.changed,
+    .filling .slots .won i, .filling .slots .missed i {
+      animation: stain 420ms ease-in-out backwards;
+    }
+    @keyframes stain {
+      from {background-color:var(--prior,#424242)}
+      72% {filter:brightness(1.24)}
     }
     .results .grid button {
       padding: 16px;
@@ -606,7 +646,7 @@
     }
     #motion-state { margin-left: 10px; }
   </style>
-  <header><button id="logo" aria-label="kabosu ホーム">kabosu</button></header>
+  <header><button id="logo" aria-label="kabosu ホーム"><img width="36" height="36" alt="">kabosu</button></header>
   <div id="notice" role="alert"></div>
   <main></main>
   <footer></footer>
