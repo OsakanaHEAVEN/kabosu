@@ -50,11 +50,13 @@ import kotlinx.coroutines.delay
         onDispose { model.voice.stop() }
     }
 
-    LaunchedEffect(current.id, index, result, model.timing) {
+    // A pause and resume can occur within one frame. Both effects must also
+    // restart when the phase clock changes even if timing ends up true.
+    LaunchedEffect(current, model.timing) {
         if (card || !model.timing) return@LaunchedEffect
         while (true) {
             val active = model.quiz ?: return@LaunchedEffect
-            if (active.id != current.id || active.question !== question) return@LaunchedEffect
+            if (active != current) return@LaunchedEffect
             val deadline = if (result == null) question.deadlineMs else active.feedbackMs
             val remaining = deadline - model.elapsed(active)
             if (remaining > 0) delay(remaining)
@@ -129,13 +131,14 @@ import kotlinx.coroutines.delay
 @Composable private fun Countdown(model: KabosuViewModel, current: ActiveQuiz, modifier: Modifier) {
     val deadline = current.question.deadlineMs
     var elapsed by remember(current.id, current.question) { mutableLongStateOf(model.elapsed(current)) }
-    LaunchedEffect(current.id, current.question, current.result, model.timing) {
+    LaunchedEffect(current, model.timing) {
         val result = current.result
         if (result != null) {
             elapsed = result.elapsedMs
             return@LaunchedEffect
         }
         do {
+            if (model.quiz != current) return@LaunchedEffect
             elapsed = model.elapsed(current)
             if (!model.timing || elapsed >= deadline) break
             delay(100)
