@@ -308,8 +308,19 @@
     .start {
       margin: 0 0 10px;
     }
-    .start .primary {
-      margin-left: auto;
+    .start { align-items: end; gap: 10px 16px; }
+    .start label { display: grid; gap: 5px; }
+    .start select, .start input { margin: 0; height: 40px; padding: 0 10px; }
+    #goal { width: 8em; font-variant-numeric: tabular-nums; }
+    .launch { margin: 16px 0 0; gap: 10px; }
+    .break { max-width: 520px; margin: 16vh auto 0; }
+    .break nav { gap: 10px; margin: 20px 0 12px; }
+    .break .stop { margin-left: auto; }
+    .quiz:not(:has(.docs)) { margin-inline: auto; }
+    .clock { margin-left: auto; font: 15px Consolas, monospace; color: #eee; }
+    .clock.over { color: #ff8585; }
+    @media (max-width: 1150px) {
+      .quiz:has(.docs) .tools { left: 0; }
     }
     .matrix {
       display: grid;
@@ -427,7 +438,7 @@
     .progress { font-variant-numeric: tabular-nums; font-weight:500; }
     .quiz .tools { gap: 8px; }
     #feedback { font-size:12px; color:#ddd; }
-    .quiz .tools button { padding:6px 8px; margin-left:auto; }
+    .quiz .tools button { padding:6px 8px; }
     body:has(.quiz) footer {opacity:0;transition:opacity .15s}
     body:has(.quiz) footer:is(:hover,:focus-within){opacity:1}
     .cover.current { outline: 2px solid #ddd; outline-offset:3px; }
