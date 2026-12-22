@@ -68,7 +68,6 @@ type Run = {
   phase: "quiz" | "pause" | "check" | "result";
   back?: Run;
   offset: number;
-  carriedMs?: number;
 };
 let run: Run | undefined = await get("run");
 let materialError = "";
@@ -287,8 +286,8 @@ function home() {
     '<nav class="start">' +
     select("問題数", "count", [5, 10, 30, ...([0, 5, 10, 30].includes(cfg.count) ? [] : [cfg.count]), "指定", 0]) +
     '<input hidden id="custom-count" aria-label="指定問題数" type="number" min="1" max="9999" required>' +
-    '<label>目標時間 <input id="goal" placeholder="例 3:30" pattern="[0-9]{1,4}(:[0-5][0-9])?" title="分または分:秒（例 3:30）" value="' +
-    (cfg.goal ? clock(cfg.goal) : "") + '"></label>' +
+    '<label>1問の目標（秒） <input id="goal" type="number" min="1" max="9999" placeholder="例 20" value="' +
+    (cfg.secondsPerQuestion || "") + '"></label>' +
     select("出題順", "strategy", ["初見優先", "弱点優先", "分野指定", "混合"]) +
     (cfg.strategy === "分野指定"
       ? select("技能", "skill", ["", ...skillIds])
@@ -402,8 +401,7 @@ function home() {
   };
   goal.oninput = () => {
     if (!goal.validity.valid) return;
-    const [min, sec = 0] = goal.value.split(":").map(Number);
-    cfg.goal = min * 60 + sec;
+    cfg.secondsPerQuestion = goal.valueAsNumber || 0;
     void db.put("data", cfg, "settings");
   };
   for (const field of [goal, custom]) {
@@ -673,16 +671,12 @@ function begin(mode: Run["mode"], similar?: Question, offset = 0) {
     phase: "quiz",
     back: similar ? run : undefined,
     offset,
-    carriedMs: offset && run ? elapsed(run) : 0,
   };
   quiz();
 }
 function clock(seconds: number) {
   return String(Math.floor(seconds / 60)).padStart(2, "0") + ":" +
     String(seconds % 60).padStart(2, "0");
-}
-function elapsed(r: Run) {
-  return r.slots.reduce((sum, slot) => sum + slot.ms, r.carriedMs ?? 0);
 }
 function tick() {
   if (start && run) run.slots[run.pos].ms += performance.now() - start;
@@ -786,7 +780,7 @@ function quiz() {
     " / " +
     (!cfg.count && r.mode !== "類題" ? "∞" : r.slots.length) +
     '</b><b id="feedback" aria-live="polite"></b>' +
-    '<span role="timer" aria-label="累計解答時間" class="clock"></span>' +
+    '<span role="timer" aria-label="この問題の解答時間" class="clock"></span>' +
     btn("一時停止　Esc", pause, "escape") +
     "</div>" +
     sentence(q) +
@@ -836,8 +830,8 @@ function quiz() {
           })
         : "");
   const display = main.querySelector<HTMLElement>(".clock")!;
-  const base = elapsed(r);
-  const goal = r.mode === "類題" ? 0 : cfg.goal || 0;
+  const base = s.ms;
+  const goal = cfg.secondsPerQuestion || 0;
   function drawTime(seconds: number) {
     const over = goal > 0 && seconds > goal;
     display.classList.toggle("over", over);
