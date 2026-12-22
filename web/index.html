@@ -311,7 +311,13 @@
     .start { align-items: end; gap: 10px 16px; }
     .start label { display: grid; gap: 5px; }
     .start select, .start input { margin: 0; height: 40px; padding: 0 10px; }
+    .count-control { display: grid; gap: 5px; font-size: 13px; color: #bcbcbc; }
+    .count-options { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+    .count-options button { height: 40px; padding: 0 12px; border: 1px solid #393939; }
+    .count-options button[aria-pressed="true"] { color: #111; background: #eee; border-color: #eee; }
+    #count { width: 5.5em; font-variant-numeric: tabular-nums; }
     #goal { width: 8em; font-variant-numeric: tabular-nums; }
+    .clock { font-variant-numeric: tabular-nums; }
     .launch { margin: 16px 0 0; gap: 10px; }
     .break { max-width: 520px; margin: 16vh auto 0; }
     .break nav { gap: 10px; margin: 20px 0 12px; }

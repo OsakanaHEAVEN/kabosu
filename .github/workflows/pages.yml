@@ -5,13 +5,18 @@ on:
     paths:
       - 'web/**'
       - '.github/workflows/pages.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'web/**'
+      - '.github/workflows/pages.yml'
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: kabosu-pages
+  group: kabosu-pages-${{ github.event_name == 'pull_request' && github.ref || 'deploy' }}
   cancel-in-progress: false
 
 jobs:
@@ -33,7 +38,13 @@ jobs:
       - run: npm run build
       - name: Check public files
         run: node check-dist.mjs
-      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+      - name: Browser regression tests
+        if: github.event_name == 'pull_request'
+        run: |
+          npx playwright install --with-deps chrome
+          npm run e2e
+      - if: github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: web/dist
   deploy:

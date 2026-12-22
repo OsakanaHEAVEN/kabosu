@@ -284,8 +284,12 @@ function home() {
     fresh +
     " 問</small></div><div>" +
     '<nav class="start">' +
-    select("問題数", "count", [5, 10, 30, ...([0, 5, 10, 30].includes(cfg.count) ? [] : [cfg.count]), "指定", 0]) +
-    '<input hidden id="custom-count" aria-label="指定問題数" type="number" min="1" max="9999" required>' +
+    '<div class="count-control"><span>問題数</span><div class="count-options">' +
+    [5, 10, 30].map((n) => btn(String(n), () => setCount(n), "", "count-preset count-" + n)).join("") +
+    '<input id="count" aria-label="指定問題数" type="number" min="1" max="9999" placeholder="無制限" value="' +
+    (cfg.count || "") + '"' + (cfg.count ? " required" : "") + ">" +
+    btn("無制限", () => setCount(0), "", "count-preset count-0") +
+    "</div></div>" +
     '<label>1問の目標（秒） <input id="goal" type="number" min="1" max="9999" placeholder="例 20" value="' +
     (cfg.secondsPerQuestion || "") + '"></label>' +
     select("出題順", "strategy", ["初見優先", "弱点優先", "分野指定", "混合"]) +
@@ -391,12 +395,29 @@ function home() {
     latest,
     p,
   );
-  const custom = main.querySelector<HTMLInputElement>("#custom-count")!;
+  const countInput = main.querySelector<HTMLInputElement>("#count")!;
   const goal = main.querySelector<HTMLInputElement>("#goal")!;
-  const countMenu = main.querySelector<HTMLSelectElement>("#count")!;
-  custom.oninput = () => {
-    if (!custom.validity.valid) return;
-    cfg.count = custom.valueAsNumber;
+  function markCount(n: number) {
+    for (const el of main.querySelectorAll<HTMLButtonElement>(".count-preset"))
+      el.setAttribute("aria-pressed", String(el.classList.contains("count-" + n)));
+  }
+  function setCount(n: number) {
+    cfg.count = n;
+    countInput.value = n ? String(n) : "";
+    countInput.required = n !== 0;
+    markCount(n);
+    void db.put("data", cfg, "settings");
+  }
+  markCount(cfg.count);
+  countInput.oninput = () => {
+    if (countInput.value !== "" || countInput.validity.badInput)
+      countInput.required = true;
+    if (!countInput.validity.valid || !Number.isFinite(countInput.valueAsNumber)) {
+      markCount(countInput.value === "" && !countInput.required ? 0 : -1);
+      return;
+    }
+    cfg.count = countInput.valueAsNumber;
+    markCount(cfg.count);
     void db.put("data", cfg, "settings");
   };
   goal.oninput = () => {
@@ -404,7 +425,7 @@ function home() {
     cfg.secondsPerQuestion = goal.valueAsNumber || 0;
     void db.put("data", cfg, "settings");
   };
-  for (const field of [goal, custom]) {
+  for (const field of [goal, countInput]) {
     field.onkeydown = (e) => {
       if (e.key === "Enter") {
         e.stopPropagation();
@@ -415,14 +436,7 @@ function home() {
   main.querySelectorAll("select").forEach(
     (el) =>
       (el.onchange = () => {
-        if (el === countMenu && el.value === "指定") {
-          custom.hidden = false;
-          custom.value = String(cfg.count || 10);
-          custom.dispatchEvent(new Event("input"));
-          custom.select();
-          return;
-        }
-        cfg[el.id] = ["part", "count"].includes(el.id)
+        cfg[el.id] = el.id === "part"
           ? Number(el.value)
           : el.value;
         if (el.id === "strategy") cfg.skill = "";
@@ -678,8 +692,20 @@ function clock(seconds: number) {
   return String(Math.floor(seconds / 60)).padStart(2, "0") + ":" +
     String(seconds % 60).padStart(2, "0");
 }
+function paintClock(display: HTMLElement, ms: number, goal: number) {
+  const over = goal > 0 && ms > goal * 1000;
+  const value = (over ? "超過 " : "") + clock(Math.floor(ms / 1000)) +
+    (goal ? " / " + clock(goal) : "");
+  if (display.textContent !== value) display.textContent = value;
+  display.classList.toggle("over", over);
+}
 function tick() {
-  if (start && run) run.slots[run.pos].ms += performance.now() - start;
+  if (start && run) {
+    const s = run.slots[run.pos];
+    s.ms += performance.now() - start;
+    const display = main.querySelector<HTMLElement>(".clock");
+    if (display) paintClock(display, s.ms, cfg.secondsPerQuestion || 0);
+  }
   start = 0;
 }
 function pause() {
@@ -830,25 +856,22 @@ function quiz() {
           })
         : "");
   const display = main.querySelector<HTMLElement>(".clock")!;
-  const base = s.ms;
   const goal = cfg.secondsPerQuestion || 0;
-  function drawTime(seconds: number) {
-    const over = goal > 0 && seconds > goal;
-    display.classList.toggle("over", over);
-    display.textContent = (over ? "超過 " : "") + clock(seconds) +
-      (goal ? " / " + clock(goal) : "");
-  }
-  drawTime(Math.floor(base / 1000));
+  paintClock(display, s.ms, goal);
   frame = requestAnimationFrame(() => {
     if (document.hidden || locked) return;
-    const origin = performance.now();
-    start = origin;
-    let previous = Math.floor(base / 1000);
+    start = performance.now();
+    let previous = -1;
+    let wasOver = false;
     function refresh() {
       if (!start) return;
-      const current = Math.floor((base + performance.now() - origin) / 1000);
-      if (current !== previous) drawTime(current);
-      previous = current;
+      // Periodic saves rebase start and s.ms; use the same clock as tick().
+      const ms = s.ms + performance.now() - start;
+      const seconds = Math.floor(ms / 1000);
+      const over = goal > 0 && ms > goal * 1000;
+      if (seconds !== previous || over !== wasOver) paintClock(display, ms, goal);
+      previous = seconds;
+      wasOver = over;
       frame = requestAnimationFrame(refresh);
     }
     refresh();
