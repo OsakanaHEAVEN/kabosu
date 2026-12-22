@@ -45,8 +45,8 @@ const click = (p: Page, s: string) =>
   p.getByRole("button", { name: s }).first().click();
 test("feedback, reload, review and transfer", async ({ page: p }) => {
   await p.goto("/?demo");
-  await p.selectOption("#count", "10");
-  await press(p, "Enter");
+  await p.locator(".count-10").click();
+  await click(p, "通常演習");
   await pos(p, 1);
   await p.evaluate(() => {
     const w = window as any;
@@ -124,14 +124,14 @@ test("100 keyboard answers, exhausted pool, backup and updates", async ({
   await expect(p.locator("#notice")).toContainText("誤答");
   await upload(p, pack());
   await expect(p.locator("#notice")).toContainText("取込完了");
-  await p.selectOption("#count", "100");
+  await p.locator("#count").fill("100");
   await p.locator("summary").click();
-  for (const input of await p.locator("input[type=number]").all()) {
+  for (const input of await p.locator("details input[type=number]").all()) {
     await input.fill("0");
     await input.press("Tab");
   }
   await p.locator("summary").click();
-  await press(p, "Enter");
+  await click(p, "通常演習");
   for (let i = 1; i <= 100; i++) {
     await pos(p, i);
     await ready(p);
@@ -169,7 +169,7 @@ test("10k exam latency and correction", async ({ page: p, browser }) => {
     timeout: 30000,
   });
   console.log(browser.version(), "10k import ms", Date.now() - t);
-  await p.selectOption("#count", "100");
+  await p.locator("#count").fill("100");
   await click(p, "実戦");
   await p.evaluate(() => {
     const w = window as any;
@@ -251,7 +251,7 @@ test("one review per ID, even for flagged, deferred and repeated questions", asy
 }) => {
   await p.goto("/");
   await upload(p, pack(1));
-  await p.selectOption("#count", "10");
+  await p.locator(".count-10").click();
   await click(p, "実戦演習");
   await ready(p);
   await press(p, "Shift+F");
@@ -273,4 +273,78 @@ test("one review per ID, even for flagged, deferred and repeated questions", asy
   for (let i = 0; i < 6 && (await p.locator(".review").count()); i++)
     await press(p, "Space");
   await expect(p.locator(".results")).toBeVisible();
+});
+
+test("per-question clock, pause, next question and deferred time", async ({ page: p }) => {
+  await p.goto("/?demo");
+  await p.getByRole("button", { name: "Part 5", exact: true }).click();
+  await expect(p.locator("#count")).toHaveValue("10");
+  await p.locator(".count-5").click();
+  await p.locator("#goal").fill("1");
+  await click(p, "通常演習");
+  const clock = p.locator(".clock");
+  await expect(clock).toHaveText("00:00 / 00:01");
+  await expect(clock).toHaveClass(/over/);
+  await press(p, "Escape");
+  await expect(p.locator(".break")).toBeVisible();
+  await p.waitForTimeout(2200);
+  await p.reload();
+  await click(p, "続きから");
+  await expect(clock).toHaveText(/超過 00:0[12] \/ 00:01/);
+  const keyFor = async () => {
+    const line = await p.locator(".question").innerText();
+    const q = demo.groups.flatMap((g) => g.items)
+      .find((v) => v.stem.replace("{{gap}}", "_______") === line)!;
+    return "ABCD".indexOf(q.key);
+  };
+  await ready(p);
+  await press(p, String(1 + await keyFor()));
+  await pos(p, 2);
+  await expect(clock).toHaveText("00:00 / 00:01");
+  await expect(clock).toHaveClass(/over/);
+  await press(p, String(1 + ((await keyFor() + 1) % 4)));
+  await pos(p, 3);
+  await expect(clock).toHaveText("00:00 / 00:01");
+  await expect(clock).toHaveClass(/over/);
+  await press(p, "Space");
+  await expect(p.locator("#feedback")).toBeEmpty();
+  for (const n of [3, 4]) {
+    await pos(p, n);
+    await expect(clock).toHaveText("00:00 / 00:01");
+    await ready(p);
+    await press(p, "1");
+  }
+  await pos(p, 5);
+  await expect(p.locator(".progress")).toContainText("保留再挑戦");
+  await expect(clock).toHaveClass(/over/);
+  await ready(p);
+  await press(p, "1");
+  await expect(p.locator(".results")).toBeVisible();
+});
+
+test("direct question count, presets, optional goal and persistence", async ({ page: p }) => {
+  await p.goto("/?demo");
+  const count = p.locator("#count");
+  const goal = p.locator("#goal");
+  await expect(count).toHaveValue("10");
+  await p.locator(".count-0").click();
+  await expect(count).toHaveValue("");
+  await expect(p.locator(".count-0")).toHaveAttribute("aria-pressed", "true");
+  await p.locator(".count-30").click();
+  await expect(count).toHaveValue("30");
+  await count.fill("7");
+  await goal.fill("20");
+  await goal.fill("");
+  await p.reload();
+  await expect(count).toHaveValue("7");
+  await expect(goal).toHaveValue("");
+  await count.fill("0");
+  await click(p, "通常演習");
+  await expect(p.locator(".home")).toBeVisible();
+  await count.fill("7");
+  await click(p, "通常演習");
+  await expect(p.locator(".progress")).toContainText("1 / 7");
+  await expect(p.locator(".clock")).toHaveText("00:00");
+  await expect(p.locator(".clock")).toHaveText("00:01");
+  await expect(p.locator(".clock")).not.toHaveClass(/over/);
 });

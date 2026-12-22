@@ -42,7 +42,7 @@ let history: Attempt[] = (await db.getAll("answers")).sort(
 let blocked: string[] = (await get("blocked")) ?? [];
 const seen = new Set(history.map((a) => a.itemId));
 const cfg = (await get("settings")) ?? {
-  count: 30,
+  count: 10,
   strategy: "混合",
   skill: "",
   part: 0,
@@ -284,11 +284,19 @@ function home() {
     fresh +
     " 問</small></div><div>" +
     '<nav class="start">' +
-    select("問題数", "count", [10, 30, 50, 100, 0]) +
+    '<div class="count-control"><span>問題数</span><div class="count-options">' +
+    [5, 10, 30].map((n) => btn(String(n), () => setCount(n), "", "count-preset count-" + n)).join("") +
+    '<input id="count" aria-label="指定問題数" type="number" min="1" max="9999" placeholder="無制限" value="' +
+    (cfg.count || "") + '"' + (cfg.count ? " required" : "") + ">" +
+    btn("無制限", () => setCount(0), "", "count-preset count-0") +
+    "</div></div>" +
+    '<label>1問の目標（秒） <input id="goal" type="number" min="1" max="9999" placeholder="例 20" value="' +
+    (cfg.secondsPerQuestion || "") + '"></label>' +
     select("出題順", "strategy", ["初見優先", "弱点優先", "分野指定", "混合"]) +
     (cfg.strategy === "分野指定"
       ? select("技能", "skill", ["", ...skillIds])
       : "") +
+    '</nav><nav class="launch">' +
     (p.length
       ? btn("通常演習　Enter", () => begin("通常"), "enter", "primary") +
         btn("実戦演習", () => begin("実戦"))
@@ -387,10 +395,48 @@ function home() {
     latest,
     p,
   );
+  const countInput = main.querySelector<HTMLInputElement>("#count")!;
+  const goal = main.querySelector<HTMLInputElement>("#goal")!;
+  function markCount(n: number) {
+    for (const el of main.querySelectorAll<HTMLButtonElement>(".count-preset"))
+      el.setAttribute("aria-pressed", String(el.classList.contains("count-" + n)));
+  }
+  function setCount(n: number) {
+    cfg.count = n;
+    countInput.value = n ? String(n) : "";
+    countInput.required = n !== 0;
+    markCount(n);
+    void db.put("data", cfg, "settings");
+  }
+  markCount(cfg.count);
+  countInput.oninput = () => {
+    if (countInput.value !== "" || countInput.validity.badInput)
+      countInput.required = true;
+    if (!countInput.validity.valid || !Number.isFinite(countInput.valueAsNumber)) {
+      markCount(countInput.value === "" && !countInput.required ? 0 : -1);
+      return;
+    }
+    cfg.count = countInput.valueAsNumber;
+    markCount(cfg.count);
+    void db.put("data", cfg, "settings");
+  };
+  goal.oninput = () => {
+    if (!goal.validity.valid) return;
+    cfg.secondsPerQuestion = goal.valueAsNumber || 0;
+    void db.put("data", cfg, "settings");
+  };
+  for (const field of [goal, countInput]) {
+    field.onkeydown = (e) => {
+      if (e.key === "Enter") {
+        e.stopPropagation();
+        if (field.reportValidity()) field.blur();
+      }
+    };
+  }
   main.querySelectorAll("select").forEach(
     (el) =>
       (el.onchange = () => {
-        cfg[el.id] = ["part", "count"].includes(el.id)
+        cfg[el.id] = el.id === "part"
           ? Number(el.value)
           : el.value;
         if (el.id === "strategy") cfg.skill = "";
@@ -402,7 +448,7 @@ function home() {
         home();
       }),
   );
-  main.querySelectorAll("input").forEach(
+  main.querySelectorAll<HTMLInputElement>("details input").forEach(
     (el, i) =>
       (el.onchange = () => {
         el.value = String(
@@ -591,10 +637,10 @@ function leaveSet() {
   run.phase = "pause";
   save();
   main.innerHTML =
-    "<h2>未採点の回答を破棄しますか？</h2><nav>" +
+    '<section class="break"><h2>未採点の回答を破棄しますか？</h2><nav>' +
     btn("続きに戻る", paused, "escape") +
     btn("破棄してホームへ", home) +
-    "</nav>";
+    "</nav></section>";
 }
 document.querySelector<HTMLButtonElement>("#logo")!.onclick = leaveSet;
 window.addEventListener("popstate", () => {
@@ -607,6 +653,10 @@ window.addEventListener("popstate", () => {
   if (!main.classList.contains("home")) guardBack();
 });
 function begin(mode: Run["mode"], similar?: Question, offset = 0) {
+  if (!similar && !offset) {
+    const fields = main.querySelectorAll<HTMLInputElement>(".start input:not([hidden])");
+    for (const field of fields) if (!field.reportValidity()) return;
+  }
   const p = similar ? [similar] : pool();
   if (!p.length) return home();
   const slots: Slot[] = [],
@@ -638,8 +688,24 @@ function begin(mode: Run["mode"], similar?: Question, offset = 0) {
   };
   quiz();
 }
+function clock(seconds: number) {
+  return String(Math.floor(seconds / 60)).padStart(2, "0") + ":" +
+    String(seconds % 60).padStart(2, "0");
+}
+function paintClock(display: HTMLElement, ms: number, goal: number) {
+  const over = goal > 0 && ms > goal * 1000;
+  const value = (over ? "超過 " : "") + clock(Math.floor(ms / 1000)) +
+    (goal ? " / " + clock(goal) : "");
+  if (display.textContent !== value) display.textContent = value;
+  display.classList.toggle("over", over);
+}
 function tick() {
-  if (start && run) run.slots[run.pos].ms += performance.now() - start;
+  if (start && run) {
+    const s = run.slots[run.pos];
+    s.ms += performance.now() - start;
+    const display = main.querySelector<HTMLElement>(".clock");
+    if (display) paintClock(display, s.ms, cfg.secondsPerQuestion || 0);
+  }
   start = 0;
 }
 function pause() {
@@ -658,12 +724,13 @@ function paused() {
   run!.phase = "pause";
   save();
   main.innerHTML =
-    "<h1>一時停止</h1><nav>" +
+    '<section class="break"><h1>一時停止</h1><nav>' +
     btn("続きから　Enter", quiz, "enter", "primary") +
     (run!.rows.length ? btn("ここまでの結果", () => finish()) : "") +
-    btn("セットを中止", leaveSet) +
+    btn("セットを中止", leaveSet, "", "stop") +
+    "</nav>" +
     "<small>採点済みの記録は残ります。</small>" +
-    "</nav>";
+    "</section>";
 }
 document.onvisibilitychange = () => {
   if (document.hidden) pause();
@@ -739,6 +806,7 @@ function quiz() {
     " / " +
     (!cfg.count && r.mode !== "類題" ? "∞" : r.slots.length) +
     '</b><b id="feedback" aria-live="polite"></b>' +
+    '<span role="timer" aria-label="この問題の解答時間" class="clock"></span>' +
     btn("一時停止　Esc", pause, "escape") +
     "</div>" +
     sentence(q) +
@@ -787,8 +855,26 @@ function quiz() {
             if (!locked) finish();
           })
         : "");
+  const display = main.querySelector<HTMLElement>(".clock")!;
+  const goal = cfg.secondsPerQuestion || 0;
+  paintClock(display, s.ms, goal);
   frame = requestAnimationFrame(() => {
-    if (!document.hidden) start = performance.now();
+    if (document.hidden || locked) return;
+    start = performance.now();
+    let previous = -1;
+    let wasOver = false;
+    function refresh() {
+      if (!start) return;
+      // Periodic saves rebase start and s.ms; use the same clock as tick().
+      const ms = s.ms + performance.now() - start;
+      const seconds = Math.floor(ms / 1000);
+      const over = goal > 0 && ms > goal * 1000;
+      if (seconds !== previous || over !== wasOver) paintClock(display, ms, goal);
+      previous = seconds;
+      wasOver = over;
+      frame = requestAnimationFrame(refresh);
+    }
+    refresh();
   });
 }
 function makeRows(r: Run, slots: Slot[], order: number) {
