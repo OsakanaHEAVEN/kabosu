@@ -348,3 +348,31 @@ test("direct question count, presets, optional goal and persistence", async ({ p
   await expect(p.locator(".clock")).toHaveText("00:01");
   await expect(p.locator(".clock")).not.toHaveClass(/over/);
 });
+
+test("reset learning status from settings", async ({ page: p }) => {
+  await p.goto("/?demo");
+  await click(p, "通常演習");
+  await ready(p);
+  await press(p, "1");
+  await press(p, "Escape");
+  await click(p, "セットを中止");
+  await p.locator("summary").click();
+  await expect(p.locator("details")).toContainText("/ 1 正解");
+
+  p.once("dialog", (dialog) => dialog.dismiss());
+  await click(p, "学習状況をリセット");
+  await expect(p.locator("details")).toContainText("/ 1 正解");
+
+  const reset = p.getByRole("button", { name: "学習状況をリセット" });
+  const box = await reset.boundingBox();
+  const mainBox = await p.locator("main").boundingBox();
+  expect(box!.x + box!.width).toBeGreaterThan(mainBox!.x + mainBox!.width - 2);
+
+  p.once("dialog", (dialog) => dialog.accept());
+  await reset.click();
+  await expect(p.locator("#notice")).toContainText("学習状況をリセットしました");
+  await expect(p.locator("details")).toContainText("記録なし");
+  await expect(p.locator("main")).toContainText("未見 16 問");
+  await p.reload();
+  await expect(p.locator("main")).toContainText("未見 16 問");
+});

@@ -378,7 +378,10 @@ function home() {
       .join("") +
     '</nav><p>' +
     select("アニメーション", "motion", ["システムに従う", "オン", "オフ"]) +
-    '<small id="motion-state" role="status"></small></p></details>';
+    '<small id="motion-state" role="status"></small></p>' +
+    '<div class="reset-row">' +
+    btn("学習状況をリセット", resetLearning, "", "reset") +
+    "</div></details>";
   setMotion(cfg.motion);
   main
     .querySelectorAll(".cover")
@@ -545,6 +548,33 @@ function home() {
         }
       }),
   );
+}
+async function resetLearning() {
+  if (
+    !confirm(
+      "学習履歴、途中の演習、除外した問題をすべて削除します。教材と設定は残ります。元に戻せません。リセットしますか？",
+    )
+  )
+    return;
+  try {
+    main.inert = foot.inert = true;
+    const t = db.transaction(["data", "answers"], "readwrite");
+    void t.objectStore("answers").clear();
+    void t.objectStore("data").delete("run");
+    void t.objectStore("data").put([], "blocked");
+    await t.done;
+    history = [];
+    blocked = [];
+    seen.clear();
+    run = undefined;
+    home();
+    main.querySelector("details")?.setAttribute("open", "");
+    notice.textContent = "学習状況をリセットしました";
+  } catch (e) {
+    report(e);
+  } finally {
+    main.inert = foot.inert = false;
+  }
 }
 function download() {
   const link = document.createElement("a");
