@@ -1,0 +1,214 @@
+import { test, expect, type Page } from "@playwright/test";
+import demo from "./fixtures/demo.json" with { type: "json" };
+const upload = (p: Page, data: unknown) =>
+  p
+    .locator("input[type=file]")
+    .first()
+    .setInputFiles({
+      name: "fixture.json",
+      mimeType: "application/json",
+      buffer: Buffer.from(JSON.stringify(data)),
+    });
+const click = (p: Page, name: string) =>
+  p.getByRole("button", { name, exact: true }).click();
+test("stable addresses, first exposure, disclosure and return", async ({
+  page: p,
+}) => {
+  await p.goto("/");
+  const groups = Array.from({ length: 63 }, (_, i) => ({
+    ...demo.groups[0],
+    id: "g" + i,
+    items: [
+      {
+        ...demo.groups[0].items[0],
+        id: "q" + i,
+        stem: i + " " + demo.groups[0].items[0].stem,
+      },
+    ],
+  }));
+  await upload(p, {
+    id: "slot",
+    version: 1,
+    status: "approved",
+    approval: {
+      editor: "test",
+      reviewer: "Muse",
+      unique: true,
+      proofread: true,
+      version: 1,
+      sourcesChecked: true,
+    },
+    groups,
+    feedback: groups.map((g, i) => ({ ...demo.feedback[0], id: "q" + i })),
+  });
+  const mini = p.locator(".mini").nth(1);
+  await mini.click();
+  await expect(p.locator(".cell")).toHaveCount(25);
+  await click(p, "037 未回答");
+  await expect(p.locator("dialog").last()).not.toContainText(
+    demo.feedback[0].summary,
+  );
+  await click(p, "わからない");
+  await expect(p.locator("dialog").last()).toContainText(
+    demo.feedback[0].summary,
+  );
+  await p.keyboard.press("ArrowRight");
+  await p.keyboard.press("ArrowRight");
+  await expect(p.locator("dialog").last()).not.toContainText(
+    demo.feedback[0].summary,
+  );
+  await p.keyboard.press("Escape");
+  await expect(p.getByLabel("037 未回答")).toBeFocused();
+  await expect(p.locator(".recent")).toContainText("039");
+  await click(p, "050 未回答");
+  await p.keyboard.press("ArrowRight");
+  await expect(p.locator("dialog").last()).toContainText("051");
+  await p.goBack();
+  await expect(p.getByLabel("050 未回答")).toBeFocused();
+  await p.goBack();
+  await expect(mini).toBeFocused();
+  await p.reload();
+  await expect(p.locator("#fresh")).toHaveText("58");
+  await click(p, "全体");
+  await expect(p.locator("dialog")).toContainText("未回答63");
+  await p.locator("dialog .mini").first().click();
+  await click(p, "誤答のみ");
+  await expect(p.locator(".cell:enabled")).toHaveCount(0);
+  await click(p, "解除");
+  await click(p, "選択");
+  await click(p, "001 未回答");
+  await click(p, "次の範囲");
+  await click(p, "026 未回答");
+  p.once("dialog", (d) => d.accept());
+  const download = p.waitForEvent("download");
+  await click(p, "出力 2件");
+  const { readFileSync } = await import("node:fs");
+  const md = readFileSync(await (await download).path(), "utf8");
+  expect(md).toContain("026");
+  expect(md).not.toContain("002");
+  expect(md).not.toContain(demo.feedback[0].summary);
+});
+function sound() {
+  const b = Buffer.alloc(44 + 16000);
+  b.write("RIFF");
+  b.writeUInt32LE(b.length - 8, 4);
+  b.write("WAVEfmt ", 8);
+  b.writeUInt32LE(16, 16);
+  b.writeUInt16LE(1, 20);
+  b.writeUInt16LE(1, 22);
+  b.writeUInt32LE(8000, 24);
+  b.writeUInt32LE(16000, 28);
+  b.writeUInt16LE(2, 32);
+  b.writeUInt16LE(16, 34);
+  b.write("data", 36);
+  b.writeUInt32LE(16000, 40);
+  return "data:audio/wav;base64," + b.toString("base64");
+}
+test("audio selection change and pause, no text leakage", async ({
+  page: p,
+}) => {
+  await p.goto("/?demo");
+  const q = {
+    id: "aud",
+    skillId: "skill",
+    revision: 1,
+    familyId: "fam",
+    stem: "SECRET",
+    intent: "test",
+    key: "B",
+    choices: { A: "one", B: "two", C: "three" },
+    translation: { Q: "語", A: "一", B: "二", C: "三" },
+    audio: {
+      id: "audio",
+      version: 1,
+      Q: [0, 100],
+      A: [100, 300],
+      B: [300, 600],
+      C: [600, 995],
+      src: sound(),
+    },
+  };
+  await upload(p, {
+    id: "listening",
+    version: 1,
+    status: "development",
+    schemaVersion: 2,
+    part: 2,
+    groups: [{ id: "grp", part: 2, items: [q] }],
+    feedback: [
+      {
+        id: q.id,
+        summary: "summary",
+        steps: [
+          { focus: "a", why: "b" },
+          { focus: "b", why: "c" },
+        ],
+        wrong: { A: "no", C: "no" },
+        transfer: "next",
+      },
+    ],
+  });
+  await click(p, "Part 2 音声演習");
+  await click(p, "音声を開始");
+  await expect(p.locator("dialog")).not.toContainText("SECRET");
+  await click(p, "A");
+  await p.keyboard.press("Escape");
+  await click(p, "再開　Enter");
+  await click(p, "B");
+  await p.keyboard.press("4");
+  await expect(p.locator("dialog")).toContainText("正解 1 / 1");
+  await click(p, "ホーム");
+  await expect(p.locator("#fresh")).toHaveText("16");
+});
+
+import { pilot } from "./fixtures/pilot";
+test("reject overlapping audio; abort and retry one transaction without double grading", async ({
+  page: p,
+}) => {
+  await p.goto("/?demo");
+  const errors: string[] = [];
+  p.on("pageerror", (err) => errors.push(err.message));
+  const data = pilot(2, sound());
+  const broken = structuredClone(data);
+  const item = broken.groups[0].items[0];
+  if ("audio" in item) item.audio.A = [50, 300];
+  await upload(p, broken);
+  await expect(p.locator("#notice")).toContainText("重複");
+  await expect(p.getByText("Part 2 音声演習")).toHaveCount(0);
+  await upload(p, data);
+  await click(p, "Part 2 音声演習");
+  await p.getByLabel("音声問題数").fill("1");
+  await click(p, "音声を開始");
+  await expect(p.locator("dialog")).toContainText("回答待ち");
+  await p.evaluate(() => {
+    const put = IDBObjectStore.prototype.put;
+    IDBObjectStore.prototype.put = function (value, key) {
+      const req = put.call(this, value, key);
+      if (key === "records" && value.audio.length) {
+        IDBObjectStore.prototype.put = put;
+        this.transaction.abort();
+      }
+      return req;
+    };
+  });
+  await p.keyboard.press("1");
+  await p.keyboard.press("2");
+  await click(p, "同じ回答を再保存");
+  expect(errors).toEqual([]);
+  await expect(p.locator("dialog")).toContainText("全編 1 / 1");
+  await click(p, "ホーム");
+  await click(p, "全体");
+  await expect(p.locator("dialog")).toContainText("Part 2　1 / 10");
+});
+test("Part 6 shows one question with the common blanks", async ({
+  page: p,
+}) => {
+  await p.goto("http://127.0.0.1:5190/");
+  await click(p, "長文穴埋め 001–016");
+  await click(p, "001 未回答");
+  await expect(p.locator("dialog .docs u")).toHaveCount(1);
+  await click(p, "わからない");
+  await expect(p.locator("dialog").last()).toContainText("共通解説");
+  await p.keyboard.press("ArrowRight");
+  await expect(p.locator("dialog").last()).not.toContainText("正答");
+});

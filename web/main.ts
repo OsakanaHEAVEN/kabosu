@@ -1,3 +1,5 @@
+import {clearSelection,study,card,spoken,records,audioBook,type Item,type Records} from "./study"
+import {listen} from "./listen"
 import icon from "./kabosu.webp?inline";
 import { followSystem, setMotion, decision, beforeHome, enterStudy, fillResults, guide } from "./motion";
 import { volume, skillName, drawShelf, status } from "./shelf";
@@ -41,6 +43,38 @@ let history: Attempt[] = (await db.getAll("answers")).sort(
 );
 let blocked: string[] = (await get("blocked")) ?? [];
 const seen = new Set(history.map((a) => a.itemId));
+let rec: Records = records.parse(
+  (await get("records")) ?? { shown: [], practice: [], audio: [] },
+);
+let voices: Awaited<ReturnType<typeof audioBook>>[] =
+  (await get("voices")) ?? [];
+const order = new Map<string, string[]>((await get("order")) ?? []);
+for (const x of rec.shown) seen.add(x.id);
+const persist = async () => {
+  await db.put("data", rec, "records");
+};
+let pendingPresentation: Promise<void> | undefined;
+async function present(q: Item, path: string) {
+  if (!seen.has(q.id)) {
+    rec.shown.push({
+      book: q.book,
+      id: q.id,
+      revision: q.revision,
+      at: Date.now(),
+      path,
+    });
+    seen.add(q.id);
+  }
+  await persist();
+  if (path !== "閲覧") return;
+  const fresh = main.querySelector("#fresh");
+  if (fresh)
+    fresh.textContent = String(pool().filter((q) => !seen.has(q.id)).length);
+  main.querySelectorAll<HTMLElement>(".mini i").forEach((x) => {
+    if (x.dataset.id === q.id && x.classList.contains("empty"))
+      x.classList.add("viewed");
+  });
+}
 const cfg = (await get("settings")) ?? {
   count: 10,
   strategy: "混合",
@@ -49,12 +83,30 @@ const cfg = (await get("settings")) ?? {
   delay: [250, 900, 150],
 };
 followSystem(() => cfg.motion);
+const pendingKey = (dev ? "demo" : "pc") + "-pending-settings";
+function storeSettings() {
+  const pending = JSON.stringify(cfg);
+  sessionStorage.setItem(pendingKey, pending);
+  void db
+    .put("data", cfg, "settings")
+    .then(() => {
+      if (sessionStorage.getItem(pendingKey) === pending)
+        sessionStorage.removeItem(pendingKey);
+    })
+    .catch(report);
+}
+const pendingSettings = sessionStorage.getItem(pendingKey);
+if (pendingSettings) {
+  Object.assign(cfg, JSON.parse(pendingSettings));
+  storeSettings();
+}
 const uid = () => crypto.randomUUID();
 type Slot = {
   id: string;
   visit: string;
   ms: number;
   flag: boolean;
+  first?:boolean;
   deferred?: boolean;
   choice?: Key | null;
   at?: number;
@@ -70,6 +122,7 @@ type Run = {
   offset: number;
 };
 let run: Run | undefined = await get("run");
+if(run&&sessionStorage.getItem("kabosu-ended")===run.id)run=undefined
 let materialError = "";
 if (!dev && !(import.meta.env.DEV && import.meta.env.VITE_EMPTY_TEST === "1")) {
   try {
@@ -141,6 +194,7 @@ document.onclick = (e) => {
     actions[Number(b.dataset.i)]?.();
 };
 document.onkeydown = (e) => {
+  if(document.querySelector("dialog.viewer[open]"))return
   const el = e.target as HTMLElement;
   if (
     e.isComposing ||
@@ -174,8 +228,8 @@ document.onkeydown = (e) => {
 const optionLabel = (key: Key | null) =>
   key ? keys.indexOf(key) + 1 + " (" + key + ")" : "保留";
 const active = () => history.filter((a) => !blocked.includes(a.itemId));
-const available = () =>
-  [...questions.values()].filter((q) => !blocked.includes(q.id));
+const enabled=(q:Question)=>!blocked.includes(q.id)&&!(q.intent&&localStorage.getItem("kabosu.p5")==="off"&&q.group.part===5)
+const available = () => [...questions.values()].filter(enabled);
 const pool = () =>
   available().filter(
     (q) =>
@@ -227,6 +281,7 @@ function select(label: string, k: string, values: (string | number)[]) {
 function home() {
   const settle = beforeHome(main);
   clear();
+  if(run)sessionStorage.setItem("kabosu-ended",run.id)
   run = undefined;
   save();
   const all = available(),
@@ -238,19 +293,57 @@ function home() {
   const parts = [5, 6, ...(all.some((q) => q.group.part === 7) ? [7] : [])];
   const shown = all.filter((q) => !cfg.part || q.group.part === cfg.part);
   const groups = [...buckets(shown, volume).entries()];
-  const scope = (part: number, book = "") => {
-    cfg.part = part;
-    cfg.volume = book;
-    cfg.skill = "";
-    void db.put("data", cfg, "settings");
-    home();
-  };
-  const count = (qs: Question[]) =>
-    qs.filter((q) => latest.has(q.id)).length + " / " + qs.length;
-  const selected = shown.filter((q) => volume(q) === cfg.volume);
-  const skillIds = [
-    ...new Set((selected.length ? selected : shown).map((q) => q.skillId)),
-  ];
+ const audio=localStorage.getItem("kabosu.audio")==="off"?[]:spoken(voices)
+ const assigned = new Set([...order.values()].flat());
+ for (const q of [...questions.values(), ...audio]) {
+   const c = card(q);
+   if (!order.has(c)) order.set(c, []);
+   const ids = order.get(c)!;
+   if (!assigned.has(q.id)) {
+     ids.push(q.id);
+     assigned.add(q.id);
+   }
+ }
+ if ([...order.values()].some((ids) => ids.length))
+   void db.put("data", [...order], "order").catch(report);
+ const browser = study(
+   [...all, ...audio],
+   order,
+   latest,
+   seen,
+   rec,
+   present,
+   persist,
+   sentence,
+ );
+ const browse = localStorage.getItem("kabosu.slots") !== "off";
+ const listening = audio.length;
+
+ const scope = (part: number, book = "") => {
+   cfg.part = part;
+   cfg.volume = book;
+   cfg.skill = "";
+   storeSettings();
+   home();
+ };
+ const count = (qs: Question[]) =>
+   qs.filter((q) => latest.has(q.id)).length + " / " + qs.length;
+ const selected = shown.filter((q) => volume(q) === cfg.volume);
+ const skillIds = [
+   ...new Set((selected.length ? selected : shown).map((q) => q.skillId)),
+ ];
+ const bySkill = buckets(
+   all.filter((q) => q.group.part === 5),
+   (q) => q.skillId,
+ );
+ const inventory = [...bySkill]
+   .map(([id, qs]) => ({
+     id,
+     n: qs.length,
+     f: new Set(qs.map((q) => q.familyId ?? q.id)).size,
+     u: qs.filter((q) => !seen.has(q.id)).length,
+   }))
+   .sort((a, b) => a.f - b.f || a.n - b.n);
   const title =
     cfg.strategy === "分野指定" && cfg.skill
       ? skillName(cfg.skill)
@@ -277,12 +370,12 @@ function home() {
       .join("") +
     "</nav><small>" +
     count(shown) +
-    " 問</small></div>" +
+    " 問</small>"+(browse?btn("全体",browser.overview):"")+"</div>" +
     '<div class="desk"><div><h2>' +
     esc(title) +
-    "</h2><small>未見 " +
+    '</h2><small>未見 <span id="fresh">' +
     fresh +
-    " 問</small></div><div>" +
+    "</span> 問</small></div><div>" +
     '<nav class="start">' +
     '<div class="count-control"><span>問題数</span><div class="count-options">' +
     [5, 10, 30].map((n) => btn(String(n), () => setCount(n), "", "count-preset count-" + n)).join("") +
@@ -301,6 +394,7 @@ function home() {
       ? btn("通常演習　Enter", () => begin("通常"), "enter", "primary") +
         btn("実戦演習", () => begin("実戦"))
       : "この範囲の教材はありません") +
+    (listening?btn("Part 2 音声演習",()=>listen(audio,rec,seen,db,home,cfg.delay)):"")+
     '</nav><small class="hint">通常は毎問判定、実戦は最後にまとめて採点。解説は終了後の復習で確認できます。</small>' +
     (selected.length && skillIds.length > 1 && cfg.part !== 6
       ? '<div class="skills">' +
@@ -314,7 +408,7 @@ function home() {
               () => {
                 cfg.skill = cfg.skill === id ? "" : id;
                 cfg.strategy = "分野指定";
-                void db.put("data", cfg, "settings");
+                storeSettings();
                 home();
               },
               "",
@@ -332,21 +426,21 @@ function home() {
     '<div class="shelf">' +
     groups
       .map(([name, qs]) =>
-        btn(
+        '<section class="bookcard">'+btn(
           "<strong>" +
             esc(name) +
-            '</strong><canvas aria-hidden="true"></canvas><small>' +
+            '</strong><small>' +
             (cfg.volume === name ? '<i class="rail" aria-hidden="true"></i>' : "") +
             count(qs) +
             "</small>",
           () => scope(cfg.part, cfg.volume === name ? "" : name),
           "",
           "cover" + (cfg.volume === name ? " current" : ""),
-        ),
+        )+'<div class="minirow"></div></section>',
       )
       .join("") +
-    "</div>" +
-    '<div class="row lower">' +
+    (listening?'<section class="bookcard"><strong>Part 2</strong><div class="minirow"></div></section>':"")+"</div>" +
+    '<div class="row lower">'  +
     btn("学習記録", analysis) +
     "<small>" +
     (dev
@@ -357,14 +451,14 @@ function home() {
     "</small></div>" +
     "<details><summary>設定・教材情報</summary>" +
     "<p>" +
-    books.map((b) => esc(b.id) + " v" + b.version).join(" / ") +
+    [...books,...voices].map((b) => esc(b.id) + " v" + b.version).join(" / ") +
     "　除外 " +
     blocked.length +
     " 問</p>" +
     "初見（類題を除く）　" +
     stats(a.filter((x) => x.first && x.mode !== "類題")) +
     "<br>既出　" +
-    stats(a.filter((x) => !x.first)) +
+    stats(a.filter((x) => x.first===false)) +
     "<p>フィードバック時間</p><nav>" +
     ["正解", "誤答", "保留"]
       .map(
@@ -381,7 +475,7 @@ function home() {
     '<small id="motion-state" role="status"></small></p>' +
     '<div class="reset-row">' +
     btn("学習状況をリセット", resetLearning, "", "reset") +
-    "</div></details>";
+    "</div>"+(inventory.length?"<section class=inventory><h3>Part 5 技能別の問題数</h3>"+inventory.map(x=>"<p>"+esc(skillName(x.id))+"　"+x.n+" 問・"+x.f+" 系列・未見 "+x.u+"</p>").join("")+"</section>":"")+"</details>";
   setMotion(cfg.motion);
   main
     .querySelectorAll(".cover")
@@ -391,7 +485,8 @@ function home() {
   main.querySelectorAll(".parts button").forEach((button) =>
     button.setAttribute("aria-pressed", String(button.classList.contains("current"))),
   );
-  settle();
+  if(browse)main.querySelectorAll(".minirow").forEach((box,i)=>browser.minis(groups[i]?.[0]??"Part 2",box))
+ settle();
   drawShelf(
     main,
     groups.map(([, qs]) => qs),
@@ -409,7 +504,7 @@ function home() {
     countInput.value = n ? String(n) : "";
     countInput.required = n !== 0;
     markCount(n);
-    void db.put("data", cfg, "settings");
+    storeSettings();
   }
   markCount(cfg.count);
   countInput.oninput = () => {
@@ -421,12 +516,12 @@ function home() {
     }
     cfg.count = countInput.valueAsNumber;
     markCount(cfg.count);
-    void db.put("data", cfg, "settings");
+    storeSettings();
   };
   goal.oninput = () => {
     if (!goal.validity.valid) return;
     cfg.secondsPerQuestion = goal.valueAsNumber || 0;
-    void db.put("data", cfg, "settings");
+    storeSettings();
   };
   for (const field of [goal, countInput]) {
     field.onkeydown = (e) => {
@@ -443,7 +538,7 @@ function home() {
           ? Number(el.value)
           : el.value;
         if (el.id === "strategy") cfg.skill = "";
-        void db.put("data", cfg, "settings");
+        storeSettings();
         if (el.id === "motion") {
           setMotion(cfg.motion);
           return;
@@ -457,7 +552,7 @@ function home() {
         el.value = String(
           (cfg.delay[i] = Math.max(0, Math.min(10000, Math.round(+el.value)))),
         );
-        void db.put("data", cfg, "settings");
+        storeSettings();
       }),
   );
   foot.innerHTML =
@@ -481,6 +576,29 @@ function home() {
           const raw = JSON.parse(await file.text());
           if (i) {
             const parsed = backup.parse(raw);
+            const incoming = records.parse(
+              raw.records ?? { shown: [], practice: [], audio: [] },
+            );
+            const mergedRec = records.parse({
+              shown: [
+                ...new Map(
+                  [...incoming.shown, ...rec.shown].map((x) => [x.id, x]),
+                ).values(),
+              ],
+              practice: [
+                ...new Map(
+                  [...incoming.practice, ...rec.practice].map((x) => [
+                    x.uid,
+                    x,
+                  ]),
+                ).values(),
+              ],
+              audio: [
+                ...new Map(
+                  [...incoming.audio, ...rec.audio].map((x) => [x.uid, x]),
+                ).values(),
+              ].sort((a, b) => a.at - b.at),
+            });
             const ids = new Map(history.map((a) => [a.attemptId, a]));
             const extra = parsed.history.filter((a) => {
               const old = ids.get(a.attemptId);
@@ -506,7 +624,9 @@ function home() {
             const known = new Set<string>();
             for (const a of merged) {
               check(
-                a.first === !known.has(a.itemId),
+                a.first === undefined ||
+                  a.first === !known.has(a.itemId) ||
+                  (!a.first && mergedRec.shown.some((r) => r.id === a.itemId)),
                 "初見記録が矛盾しています",
               );
               known.add(a.itemId);
@@ -514,14 +634,56 @@ function home() {
             const exclusions = [...new Set([...blocked, ...parsed.blocked])];
             const t = db.transaction(["data", "answers"], "readwrite");
             for (const a of extra) void t.objectStore("answers").add(a);
+            void t.objectStore("data").put(mergedRec, "records");
             void t.objectStore("data").put(exclusions, "blocked");
             await t.done;
+            rec = mergedRec;
+            rec.shown.forEach((x) => seen.add(x.id));
             blocked = exclusions;
             history = merged;
             extra.forEach((a) => seen.add(a.itemId));
           } else {
+            if (raw.part === 2) {
+              check(
+                !(await get("listen")),
+                "中断した音声演習を終了してください",
+              );
+              const b = await audioBook(raw, dev);
+              const rest = voices.filter((x) => x.id !== b.id);
+              const old = voices.find((x) => x.id === b.id);
+              check(!old || b.version > old.version, "教材版が古いです");
+              const audio = spoken([...rest, b]);
+              check(
+                new Set(audio.map((q) => q.id)).size === audio.length &&
+                  audio.every((q) => !questions.has(q.id)),
+                "ID重複",
+              );
+              for (const q of spoken(old ? [old] : [])) {
+                const n = audio.find((x) => x.id === q.id);
+                if (n)
+                  check(
+                    n.audio.src === q.audio.src ||
+                      n.audio.version > q.audio.version,
+                    "音声版を更新してください",
+                  );
+              }
+              await db.put("data", [...rest, b], "voices");
+              voices = [...rest, b];
+              home();
+              notice.textContent = "取込完了";
+              return;
+            }
+            check(
+              raw.schemaVersion !== 2 ||
+                localStorage.getItem("kabosu.p5") !== "off",
+              "Part 5 v2 は停止中です",
+            );
             const next = update(books, parseBook(raw, dev));
             const index = indexBooks(next);
+            check(
+              spoken(voices).every((q) => !index.has(q.id)),
+              "音声ID重複",
+            );
             for (const x of history) {
               const q = index.get(x.itemId);
               if (q)
@@ -559,12 +721,14 @@ async function resetLearning() {
   try {
     main.inert = foot.inert = true;
     const t = db.transaction(["data", "answers"], "readwrite");
-    void t.objectStore("answers").clear();
+    void t.objectStore("answers").clear();for(const k of ["records","listen"])void t.objectStore("data").delete(k);
     void t.objectStore("data").delete("run");
     void t.objectStore("data").put([], "blocked");
     await t.done;
     history = [];
     blocked = [];
+    rec={shown:[],practice:[],audio:[]};
+    clearSelection();
     seen.clear();
     run = undefined;
     home();
@@ -579,7 +743,7 @@ async function resetLearning() {
 function download() {
   const link = document.createElement("a");
   link.href = URL.createObjectURL(
-    new Blob([JSON.stringify({ format: "kabosu-1", history, blocked })], {
+    new Blob([JSON.stringify({ format: "kabosu-1", history, blocked, records:rec })], {
       type: "application/json",
     }),
   );
@@ -610,7 +774,7 @@ function exportResults(rows: Attempt[], mode: string) {
       "- 回答時間: " + seconds(x.ms),
       "- 自分の答え: " + optionLabel(x.choice) + (x.choice ? " " + q.choices[x.choice] : ""),
       "- 正解: " + optionLabel(q.key) + " " + q.choices[q.key],
-      "- 分野: " + skillName(q.skillId) + "（" + (x.first ? "初見" : "既出") + (x.flag ? "・印あり" : "") + "）",
+      "- 分野: " + skillName(q.skillId) + "（" + (x.first === undefined ? "不明" : x.first ? "初見" : "既出") + (x.flag ? "・印あり" : "") + "）",
       docs,
       (q.gapId ? "[" + q.gapId.replace(/^q(\d+)$/, "$1") + "] " : "") + plain(q.stem),
       "",
@@ -675,7 +839,7 @@ function analysis() {
     "<br>初見　" +
     stats(a.filter((x) => x.first)) +
     "<br>既出　" +
-    stats(a.filter((x) => !x.first)) +
+    stats(a.filter((x) => x.first===false)) +
     "<br>誤答・保留の翌日以降の同技能初見　" +
     stats(later) +
     "<br>類題練習　" +
@@ -750,7 +914,7 @@ function begin(mode: Run["mode"], similar?: Question, offset = 0) {
   while (slots.length < limit) {
     let group = "",
       visit = "";
-    for (const q of cycle(p, active(), cfg.strategy, last)) {
+    for (const q of cycle(p, active(), cfg.strategy, last,seen)) {
       if (group !== q.group.id) {
         visit = uid();
         group = q.group.id;
@@ -875,12 +1039,26 @@ function quiz() {
     s = r.slots[r.pos],
     q = questions.get(s.id)!,
     exam = r.mode === "実戦";
+  s.first ??= !seen.has(q.id);
   const scroll = main.querySelector<HTMLElement>(".docs")?.scrollTop ?? 0,
     same = main.dataset.visit === s.visit;
   clear();
   r.phase = "quiz";
-  save();
   if (document.hidden) return paused();
+  save();
+  const saving = present(q, r.mode);
+  pendingPresentation = saving;
+  saving.then(
+    () => {
+      if (pendingPresentation === saving) pendingPresentation = undefined;
+    },
+    (e) => {
+      if (pendingPresentation === saving) {
+        pause();
+        report("提示保存失敗。再開して再試行 " + e);
+      }
+    },
+  );
   main.className = "study quiz";
   main.dataset.visit = s.visit;
   main.innerHTML =
@@ -965,7 +1143,7 @@ function quiz() {
 function makeRows(r: Run, slots: Slot[], order: number) {
   return slots.map((s, i) => {
     const q = questions.get(s.id)!,
-      first = !seen.has(q.id);
+      first = s.first??!seen.has(q.id);
     seen.add(q.id);
     return {
       attemptId: uid(),
@@ -1002,7 +1180,12 @@ function answer(choice: Key | null) {
     performance.now() - lastAnswer < 85
   )
     return;
-  lastAnswer = performance.now();
+  if(pendingPresentation){
+ const saving=pendingPresentation,slot=run!.slots[run!.pos]
+ void saving.then(()=>{if(run?.slots[run.pos]===slot&&run.phase==="quiz")answer(choice)},()=>{})
+ return
+ }
+ lastAnswer = performance.now();
   tick();
   locked = true;
   const r = run!,
@@ -1081,7 +1264,7 @@ function extend(r: Run) {
     remaining.length ? remaining : all,
     active(),
     cfg.strategy,
-    last,
+    last,seen,
   );
   r.pos = r.slots.length;
   let group = "",
@@ -1246,7 +1429,7 @@ function result() {
             " → " +
             optionLabel(x.answer) +
             "<small>" +
-            (x.first ? "初見" : "既出") +
+            (x.first === undefined ? "不明" : x.first ? "初見" : "既出") +
             "　" +
             seconds(x.ms) +
             (mid ? "（基準 " + seconds(mid) + " / " + n + "件）" : "") +
