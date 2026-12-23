@@ -376,3 +376,28 @@ test("reset learning status from settings", async ({ page: p }) => {
   await p.reload();
   await expect(p.locator("main")).toContainText("未見 16 問");
 });
+
+test("export all results as markdown", async ({ page: p }) => {
+  await p.goto("/?demo");
+  await p.locator(".count-5").click();
+  await click(p, "通常演習");
+  for (let i = 1; i <= 5; i++) {
+    await pos(p, i);
+    await ready(p);
+    await press(p, "1");
+  }
+  await expect(p.locator(".results")).toBeVisible();
+  const downloadPromise = p.waitForEvent("download");
+  await click(p, "この結果をエクスポート");
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toMatch(/^kabosu-result-\d+\.md$/);
+  const stream = await download.createReadStream();
+  const chunks: Buffer[] = [];
+  for await (const chunk of stream) chunks.push(chunk as Buffer);
+  const text = Buffer.concat(chunks).toString("utf8");
+  expect(text).toContain("# kabosu 通常 結果");
+  expect(text.match(/^## \d+\./gm)).toHaveLength(5);
+  expect(text).toContain("回答時間:");
+  expect(text).toMatch(/✓ 正解|× 誤答/);
+  expect(text).toContain("**解説:**");
+});

@@ -587,6 +587,61 @@ function download() {
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 2000);
 }
+function exportResults(rows: Attempt[], mode: string) {
+  const plain = (t: string) =>
+    t.replace(/\{\{(.*?)\}\}/g, (_, id) =>
+      id === "gap" ? "_______" : "[" + id.replace(/^q(\d+)$/, "$1") + "]",
+    );
+  const documents = new Set<string>();
+  const body = rows.map((x, i) => {
+    const q = questions.get(x.itemId)!,
+      f = q.feedback,
+      mark = correct(x) ? "✓ 正解" : x.choice ? "× 誤答" : "− 保留";
+    const docs = q.group.documents
+      .filter((d) => !documents.has(d.id))
+      .map((d) => {
+        documents.add(d.id);
+        return "\n" + plain(d.text) + "\n";
+      })
+      .join("");
+    return [
+      "## " + (i + 1) + ". " + mark,
+      "",
+      "- 回答時間: " + seconds(x.ms),
+      "- 自分の答え: " + optionLabel(x.choice) + (x.choice ? " " + q.choices[x.choice] : ""),
+      "- 正解: " + optionLabel(q.key) + " " + q.choices[q.key],
+      "- 分野: " + skillName(q.skillId) + "（" + (x.first ? "初見" : "既出") + (x.flag ? "・印あり" : "") + "）",
+      docs,
+      (q.gapId ? "[" + q.gapId.replace(/^q(\d+)$/, "$1") + "] " : "") + plain(q.stem),
+      "",
+      ...keys.map((k) => "- " + optionLabel(k) + " " + q.choices[k]),
+      "",
+      "**解説:** " + f.summary,
+      ...(x.choice && !correct(x) && f.wrong[x.choice]
+        ? ["", "**選んだ語:** " + f.wrong[x.choice]]
+        : []),
+      "",
+      ...f.steps.map((step, j) => (j + 1) + ". " + step.why),
+      "",
+      "**次の初見問題では:** " + f.transfer,
+    ].join("\n");
+  });
+  const text = [
+    "# kabosu " + mode + " 結果",
+    "",
+    rows.filter(correct).length + " / " + rows.length + " 正解",
+    "",
+    ...body,
+    "",
+  ].join("\n\n");
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(
+    new Blob([text], { type: "text/markdown;charset=utf-8" }),
+  );
+  link.download = "kabosu-result-" + Date.now() + ".md";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 2000);
+}
 function analysis() {
   guardBack();
   clear();
@@ -1167,6 +1222,7 @@ function result() {
           "r",
         )
       : "") +
+    btn("この結果をエクスポート", () => exportResults(rows, r.mode)) +
     btn("ホーム", home, "escape") +
     "</nav><details><summary>詳細　" +
     stats(rows) +
