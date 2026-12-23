@@ -9,6 +9,9 @@ const item = z.object({
   revision: int,
   skillId: id,
   familyId: id,
+  intent: str.optional(),
+  completed: str.optional(),
+  translation: str.optional(),
   level: str,
   stem: z.string(),
   gapId: id.optional(),
@@ -75,7 +78,7 @@ export const attempt = z.object({
   flag: z.boolean(),
   at: int,
   mode: z.enum(["通常", "実戦", "類題"]),
-  first: z.boolean(),
+  first: z.boolean().optional(),
   visit: id,
 });
 export type Attempt = z.infer<typeof attempt>;
@@ -97,6 +100,28 @@ function unique(values: string[], label: string) {
   check(new Set(values).size === values.length, label + " が重複しています");
 }
 export function parseBook(raw: unknown, dev = false) {
+  const input = raw as { schemaVersion?: number; part?: number };
+  check(
+    input?.schemaVersion === undefined || input.schemaVersion === 2,
+    "未対応の教材版",
+  );
+  const legacy = schema.extend({
+    groups: z
+      .array(
+        group.extend({
+          items: z.array(item.extend({ familyId: id.optional() })).min(1),
+        }),
+      )
+      .min(1),
+  });
+  if (input?.schemaVersion === undefined) {
+    const old = legacy.safeParse(raw);
+    if (old.success) {
+      for (const g of old.data.groups)
+        for (const q of g.items) q.familyId ??= q.id;
+      raw = old.data;
+    }
+  }
   const r = schema.safeParse(raw);
   if (!r.success)
     throw Error("教材の形式エラー " + r.error.issues[0].path.join("."));
@@ -109,6 +134,18 @@ export function parseBook(raw: unknown, dev = false) {
     dev || b.approval?.version === b.version,
     "承認記録または版が不一致です",
   );
+  if (input.schemaVersion === 2)
+    for (const g of b.groups) {
+      const q = g.items[0];
+      check(
+        input.part === 5 &&
+          g.part === 5 &&
+          q.intent &&
+          q.translation &&
+          q.completed === q.stem.replace("{{gap}}", q.choices[q.key]),
+        "Part 5 v2 の完成文・訳・狙いが不正",
+      );
+    }
   indexBooks([b]);
   return b;
 }
@@ -248,8 +285,10 @@ export function cycle(
   history: Attempt[],
   strategy: string,
   last = "",
+  presented: Iterable<string> = [],
 ) {
   const seen = new Map(history.map((a) => [a.itemId, a.at]));
+  for (const id of presented) if (!seen.has(id)) seen.set(id, 1);
   const risk = new Map(
     [
       ...buckets(
@@ -295,19 +334,41 @@ export function cycle(
     );
   const used = new Set(),
     out: Question[] = [];
-  let i = 0,
-    j = 0;
+  const families = new Set<string>(),
+    totalFamilies = new Set(
+      pool.filter((q) => q.group.part === 5).map((q) => q.familyId ?? q.id),
+    ).size;
+  let wi = 0,
+    ni = 0;
   while (used.size < rank.length) {
     const boost =
       strategy === "弱点優先"
         ? used.size % 3 !== 2
         : strategy === "混合" && used.size % 3 === 2;
-    let r;
-    do {
-      r = boost ? weak[j++] : normal[i++];
-    } while (used.has(r));
-    used.add(r);
-    out.push(...r.items);
+    const order = boost ? weak : normal;
+    while (used.has(weak[wi])) wi++;
+    while (used.has(normal[ni])) ni++;
+    const r = order[boost ? wi : ni];
+    const q = r.items[0];
+    const pick =
+      q.group.part === 5 &&
+      families.has(q.familyId ?? q.id) &&
+      families.size < totalFamilies
+        ? (order.find(
+            (x) =>
+              !used.has(x) &&
+              x.items[0].group.part === 5 &&
+              x.last === r.last &&
+              x.age === r.age &&
+              x.reserve === r.reserve &&
+              (!boost || x.weak === r.weak) &&
+              !families.has(x.items[0].familyId ?? x.items[0].id),
+          ) ?? r)
+        : r;
+    used.add(pick);
+    if (pick.items[0].group.part === 5)
+      families.add(pick.items[0].familyId ?? pick.items[0].id);
+    out.push(...pick.items);
   }
   return out;
 }
