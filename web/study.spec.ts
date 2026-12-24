@@ -148,7 +148,7 @@ test("audio selection change and pause, no text leakage", async ({
       },
     ],
   });
-  await click(p, "Part 2 音声演習");
+  await click(p, "Part 2　応答問題");
   await click(p, "音声を開始");
   await expect(p.locator("dialog")).not.toContainText("SECRET");
   await click(p, "A");
@@ -174,9 +174,9 @@ test("reject overlapping audio; abort and retry one transaction without double g
   if ("audio" in item) item.audio.A = [50, 300];
   await upload(p, broken);
   await expect(p.locator("#notice")).toContainText("重複");
-  await expect(p.getByText("Part 2 音声演習")).toHaveCount(0);
+  await expect(p.getByText("Part 2　応答問題")).toHaveCount(0);
   await upload(p, data);
-  await click(p, "Part 2 音声演習");
+  await click(p, "Part 2　応答問題");
   await p.getByLabel("音声問題数").fill("1");
   await click(p, "音声を開始");
   await expect(p.locator("dialog")).toContainText("回答待ち");
@@ -211,4 +211,165 @@ test("Part 6 shows one question with the common blanks", async ({
   await expect(p.locator("dialog").last()).toContainText("共通解説");
   await p.keyboard.press("ArrowRight");
   await expect(p.locator("dialog").last()).not.toContainText("正答");
+});
+
+const recordsOf = (p: Page) =>
+  p.evaluate(async () => {
+    return new Promise<any>((resolve) => {
+      const r = indexedDB.open("kabosu-demo");
+      r.onsuccess = () => {
+        const req = r.result
+          .transaction("data")
+          .objectStore("data")
+          .get("records");
+        req.onsuccess = () => {
+          r.result.close();
+          resolve(req.result);
+        };
+      };
+    });
+  });
+test("Part 2 grace, saved selection, hidden retry and reveal history", async ({
+  page: p,
+}) => {
+  await p.goto("/?demo");
+  const data = pilot(2, sound());
+  data.groups.splice(1);
+  data.feedback.splice(1);
+  const item = data.groups[0].items[0];
+  const highlights = [
+    { target: "Q", text: "When", occurrence: 1, role: "focus" },
+    { target: "A", text: "At noon", occurrence: 1, role: "evidence" },
+    { target: "C", text: "chairs", occurrence: 1, role: "distractor" },
+  ];
+  Object.assign(item, { highlights });
+  const chooser = p.waitForEvent("filechooser");
+  await click(p, "Part 2　教材を追加");
+  await (
+    await chooser
+  ).setFiles({
+    name: "test.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(data)),
+  });
+  await expect(p.locator("#notice")).toContainText("取込完了");
+  data.version++;
+  highlights.push(highlights[0]);
+  await upload(p, data);
+  await expect(p.locator("#notice")).toContainText(item.id);
+  await click(p, "Part 2　応答問題");
+  await click(p, "音声を開始");
+  await click(p, "A");
+  await p.keyboard.press("f");
+  await expect(p.locator(".current.speaking")).toHaveCount(0);
+  await expect(p.locator("dialog")).toContainText("変更可");
+  await p.waitForTimeout(250);
+  await p.keyboard.press("Escape");
+  await expect(p.locator("dialog")).toContainText("一時停止");
+  await p.reload();
+  await click(p, "Part 2　応答問題");
+  await expect(p.locator("dialog")).toContainText("中断した音声演習");
+  await p.keyboard.press("Enter");
+  await expect(p.locator("dialog")).toContainText("変更可");
+  await p.keyboard.press("1");
+  await p.keyboard.press("3");
+  await expect(p.locator("dialog")).toContainText("正解 0 / 1");
+  const first = await recordsOf(p);
+  expect(first.audio[0]).toMatchObject({
+    choice: "C",
+    flag: true,
+    initialChoice: "A",
+    changes: 1,
+    finalPhase: "猶予",
+  });
+  expect(first.audio[0].wait).toBeGreaterThanOrEqual(240);
+  await click(p, "誤答・保留");
+  await click(p, "聞き直す");
+  await expect(p.locator("dialog")).not.toContainText(item.stem);
+  await expect(p.locator("dialog")).toContainText("回答待ち");
+  await p.keyboard.press("1");
+  await click(p, "解説を見る");
+  await expect(p.locator(".evidence")).toHaveText("At noon");
+  await expect(p.locator(".distractor")).toHaveText("chairs");
+  await p.keyboard.press("t");
+  await expect(p.locator(".translation").first()).toBeVisible();
+  await p.keyboard.press("r");
+  await expect
+    .poll(
+      async () =>
+        (await recordsOf(p)).practice.filter((x: any) => x.event === "play")
+          .length,
+    )
+    .toBe(2);
+  await p.reload();
+  await click(p, "Part 2　応答問題");
+  await click(p, "前回の結果");
+  await click(p, "保存");
+  await click(p, "聞き直す");
+  await expect(p.locator("dialog")).toContainText("再生中");
+  await p.keyboard.press("Space");
+  await click(p, "解説を見る");
+  const rec = await recordsOf(p);
+  expect(rec.audio).toHaveLength(1);
+  expect(
+    rec.practice
+      .filter((x: any) => x.event === "retry")
+      .map((x: any) => [x.afterReveal, x.firstBlind]),
+  ).toEqual([
+    [false, true],
+    [true, false],
+  ]);
+});
+
+test("Part 2 slots and review stay within three held items out of ten", async ({
+  page: p,
+}) => {
+  await p.goto("/?demo");
+  const data = pilot(2, sound());
+  await upload(p, data);
+  const mini = p.getByRole("button", { name: "Part 2 001–010" });
+  await mini.click();
+  await expect(p.locator(".cell")).toHaveCount(10);
+  await click(p, "001 未回答");
+  const dialog = p.locator("dialog").last();
+  await expect(dialog).not.toContainText(data.groups[0].items[0].stem);
+  await click(p, "解説を見る");
+  await p.keyboard.press("f");
+  await p.keyboard.press("Escape");
+  await expect(p.getByLabel("001 未回答")).toBeFocused();
+  await expect(p.locator(".cell.flagged.viewed")).toHaveCount(1);
+  await p.keyboard.press("Escape");
+  await expect(mini).toBeFocused();
+  await click(p, "Part 2　応答問題");
+  await click(p, "音声を開始");
+  for (let i = 0; i < 10; i++) {
+    await expect(dialog).toContainText("回答待ち");
+    const records = await recordsOf(p);
+    const id = records.shown.at(-1).id;
+    const item = data.groups.find((g) => g.items[0].id === id)!.items[0];
+    await p.keyboard.press(
+      i < 3 ? "Space" : String(1 + "ABC".indexOf(item.key)),
+    );
+    await expect(dialog).not.toContainText("回答待ち");
+  }
+  await expect(dialog).toContainText("正解 7 / 10");
+  await click(p, "誤答・保留");
+  await click(p, "解説を見る");
+  const held = (await recordsOf(p)).audio.slice(0, 3);
+  for (let i = 0; i < 3; i++) {
+    if (i) await p.keyboard.press("ArrowRight");
+    await expect(dialog).toContainText(
+      data.groups.find((g) => g.items[0].id === held[i].id)!.items[0].stem,
+    );
+    if (!i) {
+      await click(p, "反復");
+      await p.keyboard.press("a");
+      await expect(p.locator(".utterance.active")).toHaveCount(1);
+    }
+  }
+  await expect(
+    p.getByRole("button", { name: "終了", exact: true }),
+  ).toBeVisible();
+  await p.keyboard.press("ArrowRight");
+  expect((await recordsOf(p)).audio).toHaveLength(10);
 });

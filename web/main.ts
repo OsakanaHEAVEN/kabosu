@@ -394,7 +394,7 @@ function home() {
       ? btn("通常演習　Enter", () => begin("通常"), "enter", "primary") +
         btn("実戦演習", () => begin("実戦"))
       : "この範囲の教材はありません") +
-    (listening?btn("Part 2 音声演習",()=>listen(audio,rec,seen,db,home,cfg.delay)):"")+
+    (listening?btn("Part 2　応答問題",()=>listen(audio,rec,seen,db,home,cfg.delay)):localStorage.getItem("kabosu.audio")==="off"?"":btn("Part 2　教材を追加",()=>foot.querySelector<HTMLInputElement>("input[type=file]")?.click()))+
     '</nav><small class="hint">通常は毎問判定、実戦は最後にまとめて採点。解説は終了後の復習で確認できます。</small>' +
     (selected.length && skillIds.length > 1 && cfg.part !== 6
       ? '<div class="skills">' +
@@ -582,7 +582,7 @@ function home() {
             const mergedRec = records.parse({
               shown: [
                 ...new Map(
-                  [...incoming.shown, ...rec.shown].map((x) => [x.id, x]),
+                  [...incoming.shown, ...rec.shown].map((x) => [JSON.stringify(x), x]),
                 ).values(),
               ],
               practice: [
@@ -653,18 +653,18 @@ function home() {
               const old = voices.find((x) => x.id === b.id);
               check(!old || b.version > old.version, "教材版が古いです");
               const audio = spoken([...rest, b]);
-              check(
-                new Set(audio.map((q) => q.id)).size === audio.length &&
-                  audio.every((q) => !questions.has(q.id)),
-                "ID重複",
-              );
+              const used = new Set(questions.keys());
+              for (const q of audio) {
+                check(!used.has(q.id), q.id + " ID重複");
+                used.add(q.id);
+              }
               for (const q of spoken(old ? [old] : [])) {
                 const n = audio.find((x) => x.id === q.id);
                 if (n)
                   check(
                     n.audio.src === q.audio.src ||
                       n.audio.version > q.audio.version,
-                    "音声版を更新してください",
+                    q.id+" 音声版を更新してください",
                   );
               }
               await db.put("data", [...rest, b], "voices");

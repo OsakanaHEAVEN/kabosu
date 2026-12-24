@@ -15,8 +15,10 @@
 Part 5の既存承認済み180問は32技能。うち21技能は1系列。Part 6は16問。Part 5の技能別数・系列数・未見数は設定の下に表示。追加原稿はPart 5、Part 2各10問。作問例は fixtures/pilot.ts。いずれも未査読で、製品用の承認件数は各0問。正式版への混入を避けるため開発用に限定する。
 
 - 旧Reading教材で系列未指定の場合は設問IDで補完。Part 5 v2 は教材直下に schemaVersion 2 と part 5 を指定。設問に intent、familyId、completed、translation が必要。空所 {{gap}} を正答で置換した文を completed と照合する。
-- Part 2 は教材直下に schemaVersion 2 と part 2、各groupにpart 2と1問のitemsを置く。choices はA〜C、translation はQ/A/B/C。audio はid、version、音声を埋め込んだsrc（data:audio/wav;base64,... など）、Q/A/B/C ごとの [開始ms,終了ms]。実長はブラウザの音声メタデータで検証。承認済み版ではapprovalに音声査読の audioChecked も必要。音声は教材追加から端末内に取り込む。未登録なら開始ボタンは表示しない。
-- 音声の開始前に件数と初見・既出内訳を確認。A開始以降1〜3で選び直せる。Spaceは保留、Fは印、Escは中断、Enterで再開する。音声の速度変更と反復は復習画面で利用可能。
+- Part 2 は教材直下に schemaVersion 2 と part 2、各groupにpart 2と1問のitemsを置く。choices はA〜C、translation はQ/A/B/C。audio はid、version、音声を埋め込んだsrc（data:audio/wav;base64,... など）、Q/A/B/C ごとの [開始ms,終了ms]。実長はブラウザの音声メタデータで検証。承認済み版ではapprovalに音声査読の audioChecked も必要。音声は教材追加から端末内に取り込む。未登録なら「Part 2　教材を追加」から JSON を選択。登録後は「Part 2　応答問題」で開始。
+- 音声の開始前に件数と初見・既出内訳を確認。A開始以降1〜3で選び直せる。Spaceは保留、Fは保存、Escは中断、Enterで再開する。C 終了時に選択済みなら800msだけ変更可能。未選択なら入力まで待機する。
+- 結果または「前回の結果」で「誤答・保留」「保存」「全問」から対象を選ぶ。「聞き直す」は通常成績と別に記録する。「解説を見る」で左右移動、英文クリックまたは Q・1〜3 で個別再生。A は全体、R は質問＋正答、Space は再生と停止、T は訳、H は着色。反復と0.75倍再生にも対応する。
+- 新規原稿には [設計書](../docs/PC_Part2_Design.md) の highlights を指定する。Q の focus と正答の evidence が必須。誤答の distractor はその誤答を選んだ場合だけ表示する。旧教材では配列を省略できる。音声入り JSON は配布物に含めない。
 - 停止スイッチは同一オリジンの localStorage の kabosu.audio、kabosu.slots、kabosu.p5。値 off でそれぞれ音声、閲覧、追加Part 5を無効化。中断のない状態で変更し再読み込み。再有効化はキーを削除する。
 
 ## 検証

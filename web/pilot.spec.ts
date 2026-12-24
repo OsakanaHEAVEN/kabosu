@@ -20,7 +20,7 @@ test("local audio pilot: ten trials and persistence", async ({ page: p }) => {
     .first()
     .setInputFiles(process.env.KABOSU_PILOT!);
   await expect(p.locator("#notice")).toContainText("取込完了");
-  await p.getByText("Part 2 音声演習").click();
+  await p.getByText("Part 2　応答問題").click();
   await p.getByText("音声を開始").click();
   for (let i = 0; i < 10; i++) {
     await expect(p.locator("dialog").getByText("回答待ち")).toBeVisible({

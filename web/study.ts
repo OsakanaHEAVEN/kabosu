@@ -27,6 +27,16 @@ const speech = z.object({
   choices: z.record(abc, text),
   key: abc,
   translation: z.record(z.enum(["Q", "A", "B", "C"]), text),
+  highlights: z
+    .array(
+      z.object({
+        target: z.enum(["Q", "A", "B", "C"]),
+        text: z.string().refine((s) => !!s.trim(), "空の語句"),
+        occurrence: pos,
+        role: z.enum(["focus", "evidence", "distractor"]),
+      }),
+    )
+    .optional(),
   audio: track,
 });
 const pack = z.object({
@@ -59,7 +69,7 @@ const pack = z.object({
   ),
 });
 type AudioBook = z.infer<typeof pack>;
-type Spoken = z.infer<typeof speech> & {
+export type Spoken = z.infer<typeof speech> & {
   book: string;
   feedback: AudioBook["feedback"][number];
 };
@@ -67,7 +77,22 @@ export type Item = Question | Spoken;
 export const isAudio = (q: Item): q is Spoken => "audio" in q;
 export const card = (q: Item) => (isAudio(q) ? "Part 2" : volume(q));
 export async function audioBook(raw: unknown, dev: boolean) {
-  const b = pack.parse(raw);
+  const parsed = pack.safeParse(raw);
+  if (!parsed.success) {
+    const issue = parsed.error.issues[0],
+      [section, i] = issue.path;
+    const row = (raw as Partial<AudioBook>)?.[
+      section as "groups" | "feedback"
+    ]?.[Number(i)];
+    throw Error(
+      [
+        (row && "items" in row ? row.items?.[0]?.id : row?.id) ?? "",
+        issue.path.join("."),
+        issue.message,
+      ].join(" "),
+    );
+  }
+  const b = parsed.data;
   check(
     dev
       ? b.status === "development"
@@ -76,34 +101,46 @@ export async function audioBook(raw: unknown, dev: boolean) {
   );
   const ids = new Set(),
     groups = new Set();
-  check(b.feedback.length === b.groups.length, "解説数");
+
   for (const g of b.groups) {
     const [q] = g.items,
       f = b.feedback.find((x) => x.id === q.id);
+    const marks = ranges(q);
+    if (q.highlights)
+      check(
+        marks.some((x) => x.role === "focus") &&
+          marks.some((x) => x.role === "evidence"),
+        q.id + " focus と evidence が必要です",
+      );
     check(
       !ids.has(q.id) &&
         !groups.has(g.id) &&
         f &&
         new Set(Object.values(q.choices)).size === 3 &&
         abc.options.every((k) => !!f.wrong[k] === (k !== q.key)),
-      "音声設問・解説の不整合",
+      q.id + " 音声設問・解説の不整合",
     );
     ids.add(q.id);
     groups.add(g.id);
     const a = q.audio;
     let end = 0;
     for (const [s, e] of [a.Q, a.A, a.B, a.C]) {
-      check(s >= end && s < e, "音声区間の重複・逆転");
+      check(s >= end && s < e, q.id + " 音声区間の重複・逆転");
       end = e;
     }
     const el = new Audio();
     await new Promise<void>((resolve, reject) => {
       el.onloadedmetadata = () => resolve();
-      el.onerror = () => reject(Error("音声を読み込めません"));
+      el.onerror = () => reject(Error(q.id + " 音声を読み込めません"));
       el.src = a.src;
     });
-    check(el.duration * 1000 >= end - 0.5, "音声区間が長すぎます");
+    check(el.duration * 1000 >= end - 0.5, q.id + " 音声区間が長すぎます");
   }
+  for (const f of b.feedback)
+    check(
+      ids.has(f.id) && ids.delete(f.id),
+      f.id + " 解説IDの重複または不一致",
+    );
   return b;
 }
 const stamp = z.object({ book: id, id, revision: pos, at: pos, path: text });
@@ -115,6 +152,12 @@ const trial = z.object({
   original: id.optional(),
   segments: z.array(text).optional(),
   afterReveal: z.boolean().optional(),
+  event: z.enum(["retry", "reveal", "play", "bookmark"]).optional(),
+  book: id.optional(),
+  revision: pos.optional(),
+  flag: z.boolean().optional(),
+  correct: z.boolean().optional(),
+  firstBlind: z.boolean().optional(),
 });
 const result = trial.extend({
   sessionId: id,
@@ -128,13 +171,18 @@ const result = trial.extend({
   flag: z.boolean(),
   interrupted: z.boolean(),
   version: pos,
+  initialChoice: abc.optional(),
+  finalChoice: abc.optional(),
+  initialPhase: text.optional(),
+  finalPhase: text.optional(),
+  changes: z.int().nonnegative().optional(),
   initial: z.number().nullable(),
   final: z.number().nullable(),
   wait: z.number().nullable(),
 });
 export const records = z.object({
   shown: z.array(stamp),
-  practice: z.array(trial),
+  practice: z.array(z.union([result, trial])),
   audio: z.array(result),
 });
 export type Records = z.infer<typeof records>;
@@ -165,78 +213,316 @@ function button(t: string, action: () => void, cls = "") {
   b.onclick = action;
   return b;
 }
-export function player(
+
+const lines = ["Q", "A", "B", "C"] as const;
+type Line = (typeof lines)[number];
+function ranges(q: z.infer<typeof speech>) {
+  const found: { target: Line; start: number; end: number; role: string }[] =
+    [];
+  for (const { target, text, occurrence, role } of q.highlights ?? []) {
+    const line = target === "Q" ? q.stem : q.choices[target];
+    check(
+      role === "focus"
+        ? target === "Q"
+        : role === "evidence"
+          ? target === q.key
+          : target !== "Q" && target !== q.key,
+      q.id + " " + role + " の対象が不正です",
+    );
+    let start = 0,
+      end = 0;
+    for (let i = 0; i < occurrence; i++) {
+      start = line.indexOf(text, end);
+      check(
+        start >= 0,
+        q.id + " " + target + " に指定語句がありません " + text,
+      );
+      end = start + text.length;
+    }
+    check(
+      !found.some((x) => x.target === target && x.start < end && start < x.end),
+      q.id + " 着色範囲の重複",
+    );
+    found.push({ target, start, end, role });
+  }
+  return found.sort((x, y) => x.start - y.start);
+}
+export function bookmark(rec: Records, q: Spoken) {
+  const mark = [...rec.practice]
+    .reverse()
+    .find((x) => x.event === "bookmark" && x.id === q.id && x.book === q.book);
+  const answer = [...rec.audio]
+    .reverse()
+    .find((x) => x.id === q.id && x.book === q.book);
+  return mark && (!answer || mark.at >= answer.at)
+    ? !!mark.flag
+    : !!answer?.flag;
+}
+export function review(
   q: Spoken,
   box: HTMLElement,
-  played: (segment: string) => void,
+  rec: Records,
+  seen: Set<string>,
+  save: () => Promise<void>,
+  original?: Records["audio"][number],
 ) {
-  const a = q.audio,
-    m = new Audio(a.src);
-  let stop = 0,
+  const dialog = box.closest("dialog")!,
+    panel = el("section", "", "transcript"),
+    bar = el("div", "", "transport"),
+    msg = el("small");
+  box.append(panel);
+  panel.append(bar, msg);
+  let revealed = false,
     loop = false,
+    speed = 1,
+    translation = localStorage.getItem("kabosu.translation") === "on",
+    highlight = true,
+    marked = bookmark(rec, q);
+  let context: AudioContext | undefined,
+    buffer: Promise<AudioBuffer> | undefined,
+    source: AudioBufferSourceNode | undefined,
+    token = 0,
     frame = 0,
-    alive = true,
-    follow = false;
-  function play([s, e]: number[]) {
-    if (s !== a.Q[0] || e !== a.Q[1]) follow = false;
-    cancelAnimationFrame(frame);
-    stop = e;
-    m.currentTime = s / 1000;
-    m.play()
-      .then(() => {
-        if (alive && box.isConnected) {
-          played(s + "-" + e);
-          tick();
-        }
-      })
-      .catch(() => {
-        if (alive && box.isConnected)
-          msg.textContent = "再生できません。再試行してください";
+    playing = false;
+  const rows = new Map<Line, HTMLElement>();
+  const stamp = { book: q.book, id: q.id, revision: q.revision };
+  function record(event: "play" | "reveal" | "bookmark", segment?: string) {
+    if (event !== "bookmark") {
+      seen.add(q.id);
+      rec.shown.push({
+        ...stamp,
+        path: event === "play" ? "再聴" : "解説",
+        at: Date.now(),
       });
+    }
+    rec.practice.push({
+      ...stamp,
+      at: Date.now(),
+      uid: crypto.randomUUID(),
+      original: original?.uid,
+      choice: null,
+      event,
+      segments: segment ? [segment] : [],
+      flag: marked,
+    });
+    for (const cell of document.querySelectorAll<HTMLElement>(".voice")) {
+      if (cell.dataset.id !== q.id) continue;
+      cell.classList.toggle("flagged", marked);
+      cell.classList.toggle(
+        "viewed",
+        seen.has(q.id) && cell.classList.contains("empty"),
+      );
+    }
+    void save().catch(() => (msg.textContent = "復習記録の保存失敗"));
   }
-  const msg = el("small");
-  function tick() {
-    if (!alive || m.paused) return;
-    if (m.currentTime * 1000 >= stop) {
-      m.pause();
-      if (follow) {
-        follow = false;
-        play(a[q.key]);
-      } else if (loop) play(current);
-    } else frame = requestAnimationFrame(tick);
-  }
-  let current = [a.Q[0], a.C[1]];
-  box.append(
-    button("▶ 全編", () => play((current = [a.Q[0], a.C[1]]))),
-    button("停止", () => m.pause()),
-    button(
-      "原速 / 0.75倍",
-      () => (m.playbackRate = m.playbackRate === 1 ? 0.75 : 1),
-    ),
-    button("反復", () => {
-      loop = !loop;
-      msg.textContent = loop ? "反復中" : "";
-    }),
-    msg,
-  );
-  for (const k of ["Q", "A", "B", "C"] as const)
-    box.append(button("▶ " + k, () => play((current = a[k]))));
-  const answerPair = button("", () => {
-    follow = true;
-    play((current = a.Q));
-  });
-  answerPair.hidden = true;
-  answerPair.className = "pair";
-  box.append(answerPair);
-  return () => {
-    alive = false;
+  type Mode = Line | "全体" | "組";
+  let mode: Mode = "全体";
+  function stop() {
+    token++;
+    playing = false;
     cancelAnimationFrame(frame);
-    m.pause();
-    m.ontimeupdate = null;
-    m.removeAttribute("src");
-    m.load();
+    if (source) {
+      source.onended = null;
+      source.stop();
+      source = undefined;
+    }
+    rows.forEach((r) => r.classList.remove("active"));
+  }
+  async function play(next: Mode, second = false) {
+    stop();
+    mode = next;
+    playing = true;
+    const task = token,
+      a = q.audio,
+      key = next === "組" ? (second ? q.key : "Q") : next;
+    const [start, end] = key === "全体" ? [a.Q[0], a.C[1]] : a[key];
+    try {
+      const ctx = (context ??= new AudioContext());
+      await ctx.resume();
+      if (task !== token) return;
+      const data = await (buffer ??= fetch(a.src)
+        .then((r) => r.arrayBuffer())
+        .then((b) => ctx.decodeAudioData(b)));
+      if (task !== token) return;
+      const node = (source = ctx.createBufferSource()),
+        gain = ctx.createGain();
+      gain.gain.value = Number(localStorage.getItem("kabosu.volume") ?? "0.8");
+      node.buffer = data;
+      node.playbackRate.value = speed;
+      node.connect(gain).connect(ctx.destination);
+      node.onended = () => {
+        if (task !== token) return;
+        if (next === "組" && !second) void play(next, true);
+        else if (loop) void play(next);
+        else stop();
+      };
+      const at = ctx.currentTime;
+      node.start(0, start / 1000, (end - start) / 1000);
+      record("play", start + "-" + end);
+      function paint() {
+        if (task !== token) return;
+        const ms = start + (ctx.currentTime - at) * 1000 * speed;
+        rows.forEach((row, k) =>
+          row.classList.toggle("active", ms >= a[k][0] && ms < a[k][1]),
+        );
+        frame = requestAnimationFrame(paint);
+      }
+      paint();
+    } catch {
+      if (task === token) {
+        buffer = undefined;
+        stop();
+        msg.textContent = "再生できません。再試行してください";
+      }
+    }
+  }
+  const toggle = () => (playing ? stop() : void play(mode));
+  const repeat = button("反復", () => {
+    loop = !loop;
+    repeat.classList.toggle("current", loop);
+  });
+  const rate = button("1倍", () => {
+    speed = speed === 1 ? 0.75 : 1;
+    rate.textContent = speed + "倍";
+    if (playing) void play(mode);
+  });
+  const flag = button("保存 F", () => {
+    marked = !marked;
+    flag.classList.toggle("current", marked);
+    record("bookmark");
+  });
+  flag.classList.toggle("current", marked);
+  const tr = button("訳 T", () => {
+    translation = !translation;
+    localStorage.setItem("kabosu.translation", translation ? "on" : "off");
+    paintOptions();
+  });
+  const hi = button("着色 H", () => {
+    highlight = !highlight;
+    paintOptions();
+  });
+  function paintOptions() {
+    panel.classList.toggle("translated", translation);
+    panel.classList.toggle("colored", highlight);
+    tr.classList.toggle("current", translation);
+    hi.classList.toggle("current", highlight);
+  }
+  const reveal = () => {
+    revealed = true;
+    stop();
+    bar.replaceChildren(
+      button("▶ 全体", () => play("全体")),
+      button("質問＋正答", () => play("組")),
+      button("停止", stop),
+      repeat,
+      rate,
+      tr,
+      hi,
+      flag,
+    );
+    paintOptions();
+    const marks = ranges(q);
+    for (const k of lines) {
+      const row = el("div", "", "utterance"),
+        line = k === "Q" ? q.stem : q.choices[k],
+        run = () => play(k);
+      const script = button("", run, "script");
+      let offset = 0;
+      for (const x of marks.filter(
+        (x) =>
+          x.target === k && (x.role !== "distractor" || original?.choice === k),
+      )) {
+        script.append(
+          line.slice(offset, x.start),
+          el("span", line.slice(x.start, x.end), x.role),
+        );
+        offset = x.end;
+      }
+      script.append(
+        line.slice(offset),
+        el("small", q.translation[k], "translation"),
+      );
+      row.append(
+        button("▶ " + k, run),
+        script,
+        el(
+          "small",
+          (q.key === k ? "✓ 正答 " : "") +
+            (original?.choice === k ? "あなたの回答" : ""),
+        ),
+      );
+      rows.set(k, row);
+      panel.append(row);
+    }
+    if (original?.choice === null)
+      panel.append(el("small", "あなたの回答　保留"));
+    const details = el("details");
+    details.append(
+      el("summary", "詳しく見る"),
+      el("p", q.feedback.summary),
+      ...q.feedback.steps.map((s) => el("p", s.focus + "　" + s.why)),
+      ...Object.entries(q.feedback.wrong).map(([k, v]) =>
+        el("p", k + "　" + v),
+      ),
+    );
+    panel.append(
+      el("h3", "聞き取りのポイント"),
+      el("p", q.feedback.transfer),
+      details,
+    );
+    dialog.focus({ preventScroll: true });
+    record("reveal");
+  };
+  if (original) reveal();
+  else
+    bar.append(
+      button("▶ 全体", () => play("全体")),
+      button("停止", stop),
+      flag,
+      button("解説を見る", reveal),
+    );
+  function key(e: KeyboardEvent) {
+    if (
+      e.target instanceof HTMLInputElement ||
+      e.ctrlKey ||
+      e.altKey ||
+      e.metaKey
+    )
+      return;
+    const actions: Record<string, () => void> = {
+      " ": toggle,
+      a: () => play("全体"),
+      q: () => play("Q"),
+      f: () => flag.click(),
+      "1": () => play("A"),
+      "2": () => play("B"),
+      "3": () => play("C"),
+    };
+    if (revealed)
+      Object.assign(actions, {
+        r: () => play("組"),
+        t: () => tr.click(),
+        h: () => hi.click(),
+      });
+    const action = actions[e.key.toLowerCase()];
+    if (action) {
+      e.preventDefault();
+      if (!e.repeat) action();
+    }
+  }
+  const hide = () => {
+    if (document.hidden) stop();
+  };
+  document.addEventListener("visibilitychange", hide);
+  dialog.addEventListener("keydown", key);
+  return () => {
+    stop();
+    void context?.close();
+    dialog.removeEventListener("keydown", key);
+    document.removeEventListener("visibilitychange", hide);
   };
 }
+
 const chosen = new Set<string>();
 export function clearSelection() {
   chosen.clear();
@@ -259,6 +545,8 @@ export function study(
     cards.get(c)!.push(q);
   }
   const latestAudio = new Map(rec.audio.map((x) => [x.id, x]));
+  const marked = (q: Item) =>
+    isAudio(q) ? bookmark(rec, q) : latest.get(q.id)?.flag;
   const prior = (q: Item) =>
     isAudio(q) ? latestAudio.get(q.id) : latest.get(q.id);
   const state = (q: Item) => {
@@ -392,12 +680,14 @@ export function study(
             "",
             q
               ? state(q) +
-                  (prior(q)?.flag ? " flagged" : "") +
+                  (marked(q) ? " flagged" : "") +
                   (seen.has(id) && !prior(q) ? " viewed" : "")
               : "hole",
           ),
         );
         (b.lastChild as HTMLElement).dataset.id = id;
+        if (q && isAudio(q))
+          (b.lastChild as HTMLElement).classList.add("voice");
       }
       box.append(b);
     }
@@ -592,9 +882,14 @@ export function study(
             },
             "cell " +
               s +
-              (prior(q)?.flag ? " flagged" : "") +
+              (marked(q) ? " flagged" : "") +
               (id === last ? " recent" : ""),
           );
+        if (isAudio(q)) {
+          b.dataset.id = id;
+          b.classList.add("voice");
+          b.classList.toggle("viewed", seen.has(id) && !prior(q));
+        }
         b.setAttribute("aria-label", num(i) + " " + label[s]);
         if (select) b.setAttribute("aria-pressed", String(chosen.has(id)));
         b.disabled = !eligible(id);
@@ -686,12 +981,18 @@ export function study(
             ),
           );
         if (isAudio(q)) {
-          const audioBox = el("div");
-          body.append(audioBox);
-          stop = player(q, audioBox, (s) => {
-            segments.push(s);
-            void expose();
-          });
+          const previous = latestAudio.get(q.id);
+          stop = review(
+            q,
+            body,
+            rec,
+            seen,
+            save,
+            previous?.revision === q.revision ? previous : undefined,
+          );
+          now.focus();
+          v.scrollTop = 0;
+          return;
         } else {
           const t = el("div");
           t.innerHTML = sentence(q);
@@ -704,10 +1005,6 @@ export function study(
         const reveal = async (old = false) => {
           if (submitted) return;
           if (!old) {
-            if (isAudio(q) && !seen.has(q.id)) {
-              err.textContent = "先に再生してください";
-              return;
-            }
             submitted = true;
             answers
               .querySelectorAll("button")
@@ -727,11 +1024,6 @@ export function study(
             }
           }
           if (!answers.isConnected) return;
-          const pair = body.querySelector<HTMLElement>(".pair");
-          if (pair) {
-            pair.hidden = false;
-            pair.textContent = "質問＋正答";
-          }
           answers.replaceChildren();
           now.focus({ preventScroll: true });
           solution.append(
@@ -746,21 +1038,9 @@ export function study(
                 (q.choices as Record<string, string>)[q.key],
             ),
           );
-          if (isAudio(q))
-            solution.append(
-              el(
-                "p",
-                [
-                  q.stem,
-                  ...Object.values(q.choices),
-                  ...Object.values(q.translation),
-                ].join(" / "),
-              ),
-            );
-          if (!isAudio(q) && q.completed)
+          if (q.completed)
             solution.append(el("p", q.completed), el("p", q.translation));
           if (
-            isAudio(q) ||
             q.group.part !== 6 ||
             q.group.items.every((x) => latest.has(x.id))
           )
@@ -778,7 +1058,7 @@ export function study(
         const check = button("答え合わせ", () => void reveal());
         check.disabled = true;
         for (const [k, t] of Object.entries(q.choices)) {
-          const b = button(isAudio(q) ? k : k + " " + t, () => {
+          const b = button(k + " " + t, () => {
             pick = k;
             check.disabled = false;
             answers.querySelector(".current")?.classList.remove("current");

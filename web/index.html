@@ -720,7 +720,39 @@ button.mini{display:grid;grid-template-columns:repeat(5,4px);grid-auto-rows:4px;
 .viewer button:disabled{cursor:default}
 .home .parts>small{margin-left:auto}
 .home .parts>button{min-width:56px;border:1px solid #494949;border-radius:10px}
-  </style>
+
+.viewer.exercise{background:#090a0a;width:100vw;height:100vh;max-width:none;max-height:none;border:0;border-radius:0;text-align:center;padding:0}
+.exercise header{position:absolute;inset:20px 3% auto;display:flex;align-items:center}
+.exercise header button:first-child{margin-right:auto}
+.exercise p:first-of-type{margin:38vh auto 24px;font-size:1rem;color:#b9c4be;line-height:2}
+.exercise .running:before{content:"●";display:inline-block;color:#ade999;margin-right:10px}
+@media(prefers-reduced-motion:no-preference){html:not(.motion-off) .exercise .running:before{animation:pulseVoice .9s infinite alternate}}
+@keyframes pulseVoice{to{opacity:.35}}
+.responses{display:flex;justify-content:center;gap:1vw}
+.responses button{position:relative;width:min(18vw,130px);height:84px;font-size:1.6rem;background:#202323}
+.responses button:last-child{font-size:1rem}
+.responses .current{background:#294331}
+.responses .current:after{content:"✓";position:absolute;top:5px;right:8px;font-size:1rem}
+.keyguide{color:#aaa;font-size:.85rem}
+.viewer .voice.viewed{border-color:#999}
+.mini .voice.held,.viewer .voice.held,.mini .voice.missed,.viewer .voice.missed{color:#ff8a88}
+.mini .voice.flagged,.viewer .voice.flagged{color:#ffda69}
+.voice.flagged:after{border-top-color:#ffda69;border-right-color:#ffda69}
+.transport{position:sticky;top:0;background:#191b1b;z-index:1;padding:8px 0}
+.utterance{display:grid;grid-template-columns:auto 1fr auto;align-items:center;border-radius:8px;text-align:left}
+.utterance.active{background:#303836}
+.utterance button{background:transparent;border:0}
+.utterance .script{text-align:left;font-size:1.15rem;line-height:1.55;padding:6px}
+.utterance small{color:#ced6cf}
+.translation{display:none}
+.translated .translation{display:block;font-size:.85rem}
+.colored .focus{color:#b8ddff}
+.colored .evidence{color:#b1edb0}
+.colored .distractor{text-decoration:underline #ff8888 2px;text-underline-offset:4px}
+.transcript h3{margin:22px 0 4px;color:#ade999;font-size:1rem}
+.transcript p{line-height:1.7;margin:6px 0 18px}
+.transcript summary{cursor:pointer}
+</style>
   <header><button id="logo" aria-label="kabosu ホーム"><img width="36" height="36" alt="">kabosu</button></header>
   <div id="notice" role="alert"></div>
   <main></main>
