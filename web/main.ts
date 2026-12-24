@@ -432,9 +432,9 @@ function home(conditions = false) {
         "</div>"
       : '<nav class="launch">' +
         (listening
-          ? btn("通常演習　Enter", () => startAudio(), "enter", "primary")
+          ? btn("通常演習 <kbd>Enter</kbd>", () => startAudio(), "enter", "primary")
           : p.length
-            ? btn("通常演習　Enter", () => begin("通常"), "enter", "primary") +
+            ? btn("通常演習 <kbd>Enter</kbd>", () => begin("通常"), "enter", "primary") +
               btn("実戦演習", () => begin("実戦"),"","secondary")
             : "この範囲の教材はありません") +
         btn("条件", toggleConditions, "", "conditions-toggle") +
