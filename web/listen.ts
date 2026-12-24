@@ -102,6 +102,7 @@ export async function listen(
   delay: number[],
   ids: string[],
   previous = false,
+  audioLead = 200,
 ) {
   async function savePair(records: Records, next: Session | undefined) {
     const tx = db.transaction("data", "readwrite");
@@ -232,9 +233,9 @@ export async function listen(
   function hold(message = "一時停止") {
     if (!session || busy || paused) return;
     const s = session;
-    if (audio && s.started && audio.readyState >= 1 && !s.trial.full)
-      s.time = audio.currentTime * 1000;
-    if (waiting !== undefined) s.elapsed = elapsed(s);
+    s.time = 0;
+    s.elapsed = 0;
+    s.trial.full = false;
     s.trial.interrupted = true;
     paused = true;
     clear();
@@ -384,7 +385,7 @@ export async function listen(
           {
             ...s,
             elapsed: elapsed(s),
-            time: t.full ? a.C[1] : m.currentTime * 1000,
+            time: 0,
           },
           "listen",
         )
@@ -545,12 +546,26 @@ export async function listen(
     };
     m.onloadedmetadata = async () => {
       if (epoch !== token) return;
-      const pos = s.started ? s.time : a.Q[0];
-      if (s.started && !t.full && pos <= a.Q[0]) t.replay = true;
+      const pos = a.Q[0];
+      s.time = 0;
+      s.elapsed = 0;
+      t.full = false;
+      waiting = undefined;
+      if (s.started) t.replay = true;
       try {
         m.currentTime = pos / 1000;
-        if (!t.full) await m.play();
-        if (s.started && m.currentTime * 1000 + 60 < pos) t.replay = true;
+        const leadMs = Math.max(0, Math.round(audioLead));
+        if (leadMs > 0) {
+          msg.textContent = "準備中";
+          await new Promise<void>((resolve) => {
+            timer = window.setTimeout(resolve, leadMs);
+          });
+          if (epoch !== token) {
+            m.pause();
+            return;
+          }
+        }
+        await m.play();
         if (epoch !== token) {
           m.pause();
           return;
@@ -583,7 +598,7 @@ export async function listen(
           boundary();
           if (waiting === undefined && !busy && token === epoch) {
             if (performance.now() - at > 300) {
-              s.time = m.currentTime * 1000;
+              s.time = 0;
               at = performance.now();
               save();
             }

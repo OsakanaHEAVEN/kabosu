@@ -76,6 +76,7 @@ const cfg = (await get("settings")) ?? {
   skill: "",
   part: 0,
   delay: [250, 900, 150],
+  audioLead: 200,
 };
 followSystem(() => cfg.motion);
 const pendingKey = (dev ? "demo" : "pc") + "-pending-settings";
@@ -360,6 +361,7 @@ function home(conditions = false) {
         cfg.delay,
         audioIds,
         previous,
+        cfg.audioLead ?? 200,
       );
   };
 
@@ -500,6 +502,9 @@ function home(conditions = false) {
           '"> ms</label>',
       )
       .join("") +
+    '<label>Part 2 音声開始ディレイ <input id="audio-lead" type=number min=0 max=5000 value="' +
+    (cfg.audioLead ?? 200) +
+    '"> ms</label>' +
     "</nav><p>" +
     select("アニメーション", "motion", ["システムに従う", "オン", "オフ"]) +
     '<small id="motion-state" role="status"></small></p>' +
@@ -689,13 +694,24 @@ function home(conditions = false) {
       }),
   );
   main.querySelectorAll<HTMLInputElement>("main > details input").forEach(
-    (el, i) =>
-      (el.onchange = () => {
+    (el, i) => {
+      if (el.id === "audio-lead") {
+        el.onchange = () => {
+          el.value = String(
+            (cfg.audioLead = Math.max(0, Math.min(5000, Math.round(+el.value)))),
+          );
+          storeSettings();
+        };
+        return;
+      }
+      if (el.type === "file") return;
+      el.onchange = () => {
         el.value = String(
           (cfg.delay[i] = Math.max(0, Math.min(10000, Math.round(+el.value)))),
         );
         storeSettings();
-      }),
+      };
+    },
   );
   main.querySelectorAll<HTMLInputElement>(".settings-tools input[type=file]").forEach(
     (el, i) =>

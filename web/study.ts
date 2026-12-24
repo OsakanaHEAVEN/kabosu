@@ -410,20 +410,29 @@ export function review(
   const reveal = () => {
     revealed = true;
     stop();
-    bar.replaceChildren(
-      button("▶ 全体", () => play("全体")),
+    const primaryControls = el("div", "", "transport-primary");
+    primaryControls.append(
+      button("▶ 全体", () => play("全体"), "btn-play-main"),
       button("質問＋正答", () => play("組")),
       button("停止", stop),
       repeat,
-      rate,
-      tr,
-      hi,
-      flag,
     );
+    const secondaryControls = el("div", "", "transport-secondary");
+    secondaryControls.append(rate, tr, hi, flag);
+    bar.replaceChildren(primaryControls, secondaryControls);
     paintOptions();
     const marks = ranges(q);
     for (const k of lines) {
-      const row = el("div", "", "utterance"),
+      const isKey = q.key === k,
+        isYours = original?.choice === k;
+      const row = el(
+          "div",
+          "",
+          "utterance" +
+            (k === "Q" ? " utterance-q" : "") +
+            (isKey ? " is-key" : "") +
+            (isYours ? " is-yours" : ""),
+        ),
         line = k === "Q" ? q.stem : q.choices[k],
         run = () => play(k);
       const script = button("", run, "script");
@@ -442,45 +451,52 @@ export function review(
         line.slice(offset),
         el("small", q.translation[k], "translation"),
       );
+      const status = el("div", "", "utterance-status");
+      if (isKey) status.append(el("span", "✓ 正答", "badge-key"));
+      if (isYours)
+        status.append(
+          el("span", isKey ? "あなたの回答" : "× あなたの回答", "badge-yours"),
+        );
       row.append(
-        button(k === "Q" ? "▶ Q" : "▶ (" + k + ")", run),
+        button(k === "Q" ? "▶ Q" : "▶ (" + k + ")", run, "utterance-play"),
         script,
-        el(
-          "small",
-          (q.key === k ? "✓ 正答 " : "") +
-            (original?.choice === k ? "あなたの回答" : ""),
-        ),
+        status,
       );
       rows.set(k, row);
       panel.append(row);
     }
     if (original?.choice === null)
-      panel.append(el("small", "あなたの回答　保留"));
+      panel.append(el("p", "あなたの回答：保留", "hold-summary"));
+    const pointCard = el("div", "", "point-card");
     const details = el("details");
     details.append(
-      el("summary", "詳しく見る"),
+      el("summary", "詳しい解説を見る"),
       el("p", q.feedback.summary),
       ...q.feedback.steps.map((s) => el("p", s.focus + "　" + s.why)),
       ...Object.entries(q.feedback.wrong).map(([k, v]) =>
         el("p", "(" + k + ")　" + v),
       ),
     );
-    panel.append(
+    pointCard.append(
       el("h3", "聞き取りのポイント"),
-      el("p", q.feedback.transfer),
+      el("p", q.feedback.transfer, "point-text"),
       details,
     );
+    panel.append(pointCard);
     dialog.focus({ preventScroll: true });
     record("reveal");
   };
   if (original) reveal();
-  else
-    bar.append(
-      button("▶ 全体", () => play("全体")),
+  else {
+    const primaryControls = el("div", "", "transport-primary");
+    primaryControls.append(
+      button("▶ 全体", () => play("全体"), "btn-play-main"),
       button("停止", stop),
-      flag,
-      button("解説を見る", reveal),
     );
+    const secondaryControls = el("div", "", "transport-secondary");
+    secondaryControls.append(flag, button("解説を見る", reveal));
+    bar.replaceChildren(primaryControls, secondaryControls);
+  }
   function key(e: KeyboardEvent) {
     if (
       e.target instanceof HTMLInputElement ||
