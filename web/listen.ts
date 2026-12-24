@@ -134,9 +134,14 @@ export async function listen(
     d.append(p);
     return p;
   };
-  const btn = (s: string, fn: () => void) => {
+  const btn = (s: string, fn: () => void, key = "") => {
     const b = document.createElement("button");
     b.textContent = s;
+    if (key) {
+      const cap = document.createElement("kbd");
+      cap.textContent = key;
+      b.append("　", cap);
+    }
     b.onclick = fn;
     d.append(b);
     return b;
@@ -234,7 +239,7 @@ export async function listen(
     paused = true;
     clear();
     add(message);
-    btn("再開　Enter", play);
+    btn("再開", play, "Enter");
     btn("中断して戻る", leave);
     db.put("data", s, "listen").catch(() => add("中断保存失敗"));
   }
@@ -346,24 +351,28 @@ export async function listen(
     d.classList.add("exercise");
     const nav = document.createElement("header");
     d.append(nav);
-    const flag = btn("保存 F", () => input("f"));
+    const flag = btn("保存", () => input("f"), "F");
     nav.append(
-      btn("中断 Esc", () => hold()),
+      btn("中断", () => hold(), "Esc"),
       volume,
       flag,
     );
     d.focus();
     const msg = add("読込中"),
-      buttons = abc.map((k, i) => btn(k, () => input(String(i + 1))));
+      buttons = abc.map((k, i) =>
+        btn("(" + k + ")", () => input(String(i + 1))),
+      );
     const group = document.createElement("div");
     group.className = "responses";
     group.append(
       ...buttons,
-      btn("わからない", () => input(" ")),
+      btn("保留", () => input(" "), "Space"),
     );
     d.append(group);
     if (!localStorage.getItem("kabosu.audio.hint")) {
-      const hint = add("1・2・3 で選択　Space で保留　F で保存　Esc で中断");
+      const hint = add(
+        "1・2・3 で選択　保留するとそのまま結果に残り、後で聞き直せます。",
+      );
       hint.className = "keyguide";
       localStorage.setItem("kabosu.audio.hint", "1");
     }

@@ -269,7 +269,7 @@
       background: var(--green);
     }
     .slots .missed i {
-      background: var(--yellow);
+      background: var(--red);
     }
     .slots .held i {
       background: #b0b0b0;
@@ -325,9 +325,9 @@
     .docs {
       position: absolute;
       left: 0;
-      top: 9vh;
+      top: max(76px, 10vh);
       width: 54%;
-      max-height: 82vh;
+      max-height: calc(100dvh - max(76px, 10vh) - 90px);
       overflow: auto;
       white-space: pre-wrap;
       font:
@@ -349,17 +349,16 @@
       font-size: 13px;
     }
     .study:has(.docs) .tools {
-      left: 59%;
+      left: 0;
     }
     .progress { font-variant-numeric: tabular-nums; font-weight:500; }
     .quiz .tools { gap: 8px; }
     #feedback { font-size:12px; color:#ddd; }
     .quiz .tools button { padding:6px 8px; }
-    body:has(.quiz) footer {opacity:0;transition:opacity .15s}
-    body:has(.quiz) footer:is(:hover,:focus-within){opacity:1}
+    body:has(.quiz) footer {color:#eee;gap:10px;justify-content:flex-start}
     .hint,.legend {display:block;line-height:1.6;margin:10px 0 14px;}
     .legend span:first-child {color:var(--green)}
-    .legend span:nth-child(2) {color:var(--yellow)}
+    .legend span:nth-child(2) {color:var(--red)}
     .quiz:not(.pointer) .option:hover:not(.correct,.error,.selected) {background:none;color:inherit}
     .quiz .option.selected { box-shadow:inset 3px 0 #eee; }
     .review .tools {gap:6px;}
@@ -492,7 +491,7 @@
     .slots i {
       width: 100%;
       max-width: 140px;
-      margin: auto auto 7px;
+      margin: auto auto 2px;
     }
     .slots button:hover i {
       outline: 1px solid white;
@@ -539,7 +538,10 @@
       .docs {
         position: static;
         width: 100%;
-        max-height: 36vh;
+        max-height: none;
+        overflow: visible;
+        overflow-wrap:anywhere;
+        padding:0 0 12px;
         border: 0;
         font-size: 17px;
       }
@@ -679,6 +681,64 @@ html:not(.motion-off) #atlas.zoomed .map-grid{animation:map-zoom .18s ease-out;t
  .home .parts button{min-width:auto}
  .home .launch{gap:4px}
  .map-key i{width:14px;height:14px}
+}
+
+.home .launch button.primary,.home .launch button.primary:enabled:hover,.home .empty-audio button{
+ background:#b9e6c3;color:#112819;border-radius:4px;padding:11px 20px;font-weight:650;text-decoration:none}
+.home .launch button.primary:enabled:hover,.home .empty-audio button:enabled:hover{background:#d2f6da;color:#102214}
+.home .launch button.secondary{border:1px solid #767d78;border-radius:4px;padding:11px 18px;color:#edf1ee}
+.home .launch button.secondary:enabled:hover{background:#202924;border-color:#a2cdb0}
+.home .launch .conditions-toggle{font-size:14px;color:#d1d6d2}
+.home .launch .conditions-toggle:after{content:" ⌄"}
+.home .conditions-toggle[aria-expanded=true]:after{content:" ⌃"}
+.mode-help{display:block;text-align:right;color:#b5bcb7;padding-bottom:12px}
+.home .desk:has(.empty-audio){align-items:start;flex-direction:column}
+.empty-audio,.map-empty,.record-empty{padding:30px 0;line-height:1.8;color:#ccd3ce}
+.empty-audio button{margin-left:12px}
+.home .map-empty button{color:#b5e5bf;text-decoration:underline;text-underline-offset:5px}
+.home .district-title:enabled:is(:hover,:focus-visible){background:#1c2a20;box-shadow:0 0 0 5px #1c2a20}
+.district-title small:after{content:" ↗";color:#a6b6aa}
+.zoomed .district-title small:after{content:" ↙"}
+#atlas .cell.picked{background:#194575;color:#fff;outline:2px solid #80c2ff;border-color:#194575;box-shadow:none}
+#atlas .cell.picked:before{content:"✓";position:absolute;top:-4px;left:-3px;background:#92ccff;color:#092745;font:bold 12px/13px sans-serif;width:13px}
+button kbd{display:inline-block;font:500 12px/1.4 Consolas,monospace;border:1px solid currentColor;border-bottom-width:2px;border-radius:4px;padding:1px 5px;color:inherit;margin:0;vertical-align:middle;letter-spacing:0}
+.letter{display:inline-block;font:16px Consolas,monospace;min-width:2.5em}
+.hold-note{order:5;color:#c2cbc5;flex:1 1 300px;font-size:13px}
+body:has(.quiz) footer button,footer .file-action{background:#202320;border:1px solid #505852;color:#eff4ef;border-radius:4px}
+body:has(.quiz) footer button:hover,footer .file-action:hover{background:#304036}
+.inventory{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:26px}
+.inventory h3{grid-column:1/-1}
+.inventory p{margin:0;padding:12px 0;border-top:1px solid var(--line);font-size:14px;overflow-wrap:anywhere}
+.slots .won span{color:var(--green)}
+.slots .missed span{color:var(--red)}
+.slots i{aspect-ratio:auto;height:7px;border-radius:1px}
+.record-link{display:grid;grid-template-columns:175px minmax(0,1fr) auto;align-items:center;gap:14px;border-radius:0;background:none;border-bottom:1px solid var(--line);padding:16px 0}
+.record-link strong{color:#b5e5bf;font-weight:500;font-size:14px}
+.record-link span{overflow-wrap:anywhere}
+.part-progress{position:absolute;top:0;left:0;width:100%;height:3px;border:0;background:#292b2a;accent-color:var(--green)}
+.part-progress::-webkit-progress-bar{background:#292b2a}
+.part-progress::-webkit-progress-value{background:var(--green)}
+.study:has(.docs) .question{min-height:0;margin:0 0 20px;overflow-wrap:anywhere}
+.study:has(.docs) .option{min-width:0;overflow-wrap:anywhere}
+@media(max-width:1050px){.inventory{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:920px){
+ .study:has(.docs){padding:0 0 130px;min-height:auto}
+ .study:has(.docs) .tools{position:static;margin:0;padding:12px 0;border-bottom:1px solid var(--line)}
+ .study:has(.docs) .docs{margin:14px 0;line-height:1.65}
+ .study:has(.docs) .part-progress{display:block;position:static}
+ .study:has(.docs) .question{margin:12px 0}
+ .mode-help{text-align:left}
+}
+@media(max-width:680px),(hover:none),(pointer:coarse){button kbd,.keyguide{display:none}}
+@media(max-width:680px){
+ .inventory,.record-link{grid-template-columns:1fr}
+ .record-link{gap:5px}
+ .home .launch button.primary,.home .launch button.secondary{font-size:15px;padding:10px 12px}
+ body:has(.quiz) footer{position:sticky;bottom:0;left:0;right:0;gap:5px}
+ body:has(.quiz) footer button{font-size:14px;padding:7px}
+ .quiz,.study.quiz:has(.docs){padding-bottom:20px}
+ .hold-note{flex-basis:100%;font-size:12px}
+ .exercise header{font-size:16px}
 }
 </style>
   <header><button id="logo" aria-label="kabosu ホーム"><img width="36" height="36" alt="">kabosu</button></header>

@@ -113,6 +113,8 @@ test("feedback, reload, review and transfer", async ({ page: p }) => {
   await click(p, "ホーム");
   await click(p, "学習記録");
   await expect(p.locator("main")).toContainText("/ 10 正解");
+  await p.locator(".record-link").first().click();
+  await expect(p.locator(".review .letter")).toHaveText(["(A)","(B)","(C)","(D)"]);
 });
 test("100 keyboard answers, exhausted pool, backup and updates", async ({
   page: p,

@@ -56,6 +56,6 @@ test("ten Part 5 v2 items enter normal study; viewed item isn't fresh", async ({
   await expect(p.locator("#fresh")).toHaveText("5");
   await p.reload();
   await expect(p.locator("#fresh")).toHaveText("5");
-  await p.getByText("通常演習　Enter", { exact: true }).click();
+  await p.locator(".launch .primary").click();
   await expect(p.locator(".question")).not.toContainText("The list");
 });

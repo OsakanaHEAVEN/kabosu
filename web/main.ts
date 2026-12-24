@@ -1,4 +1,4 @@
-import {clearSelection,study,card,spoken,records,audioBook,type Item,type Records} from "./study"
+import {review as audioReview,clearSelection,study,card,spoken,records,audioBook,type Item,type Records} from "./study"
 import {listen,listeningConditions} from "./listen"
 import icon from "./kabosu.webp?inline";
 import { followSystem, setMotion, decision, beforeHome, enterStudy, fillResults, guide } from "./motion";
@@ -168,7 +168,7 @@ function btn(label: string, fn: Action, key = "", cls = "") {
     '" data-i="' +
     (actions.push(fn) - 1) +
     '">' +
-    label +
+    label.replace(/　(Enter|Esc|Space|F)$/,'　<kbd>$1</kbd>') +
     "</button>"
   );
 }
@@ -228,7 +228,7 @@ document.onkeydown = (e) => {
   }
 };
 const optionLabel = (key: Key | null) =>
-  key ? keys.indexOf(key) + 1 + " (" + key + ")" : "保留";
+  key ? "(" + key + ")" : "保留";
 const active = () => history.filter((a) => !blocked.includes(a.itemId));
 const enabled=(q:Question)=>!blocked.includes(q.id)&&!(q.intent&&localStorage.getItem("kabosu.p5")==="off"&&q.group.part===5)
 const available = () => [...questions.values()].filter(enabled);
@@ -331,6 +331,7 @@ function home(conditions = false) {
   );
   const browse = localStorage.getItem("kabosu.slots") !== "off";
   const listening = cfg.part === 2;
+  main.dataset.audioCount=String(audio.length);
   const scopeItems: Item[] = listening
     ? audio
     : !cfg.part && !cfg.volume && !cfg.skill
@@ -368,11 +369,13 @@ function home(conditions = false) {
       if (window.history.state?.zoom || window.history.state?.viewer)
         window.history.replaceState(null, "");
     }
+    if(part!==cfg.part)mapView.filter="";
     cfg.part = part;
     cfg.volume = book;
     cfg.skill = "";
     storeSettings();
     home();
+    window.scrollTo(0,0);
   };
   const selected = shown.filter((q) => volume(q) === cfg.volume);
   const skillIds = [
@@ -432,11 +435,13 @@ function home(conditions = false) {
           ? btn("通常演習　Enter", () => startAudio(), "enter", "primary")
           : p.length
             ? btn("通常演習　Enter", () => begin("通常"), "enter", "primary") +
-              btn("実戦演習", () => begin("実戦"))
+              btn("実戦演習", () => begin("実戦"),"","secondary")
             : "この範囲の教材はありません") +
         btn("条件", toggleConditions, "", "conditions-toggle") +
         "</nav>") +
-    '</div><small id="set-summary"></small>' +
+    '</div>' +
+    (!listening&&p.length?'<small class="mode-help">通常は1問ごとに判定し、実戦は最後にまとめて採点します。</small>':"")+
+    '<small id="set-summary"></small>' +
     '<div id="conditions" ' +
     (conditions ? "" : "hidden") +
     '><nav class="start" ' +
@@ -465,7 +470,7 @@ function home(conditions = false) {
     '</nav><nav class="sound-options" ' +
     (listening ? "" : "hidden") +
     "></nav></div>" +
-    (browse ? '<section id="atlas" aria-label="問題マップ"></section>' : "") +
+    (browse && scopeItems.length ? '<section id="atlas" aria-label="問題マップ"></section>' : "") +
     '<div class="row lower">' +
     btn("学習記録", analysis) +
     (listening && rec.audio.length
@@ -557,16 +562,16 @@ function home(conditions = false) {
       seen,
       (ids, summary) => {
         audioIds = ids;
+        if(trigger)trigger.textContent="条件 "+(localStorage.getItem("kabosu.audio.count")??"10")+"問";
         main.querySelector("#set-summary")!.textContent = summary;
       },
     );
   }
-  if (browse) {
+  if (browse && scopeItems.length) {
     const map = browser.mount(
       main.querySelector("#atlas")!,
       new Set(scopeItems.map((q) => q.id)),
       cfg.volume,
-      audioEnabled,
       (part, name) => {
         zoomOrigin = { part: cfg.part, name, y: scrollY };
         scope(part, name);
@@ -585,9 +590,7 @@ function home(conditions = false) {
         window.scrollTo(0, origin?.y ?? 0);
         target?.focus({ preventScroll: true });
       },
-      () => scope(2),
       refreshCounts,
-      addBook,
       mapView,
     );
     disposeMap = map.dispose;
@@ -607,6 +610,7 @@ function home(conditions = false) {
   const countInput = main.querySelector<HTMLInputElement>("#count")!;
   const goal = main.querySelector<HTMLInputElement>("#goal")!;
   function markCount(n: number) {
+    if(!listening&&trigger&&n>=0)trigger.textContent="条件 "+(n?n+"問":"無制限");
     for (const el of main.querySelectorAll<HTMLButtonElement>(".count-preset"))
       el.setAttribute("aria-pressed", String(el.classList.contains("count-" + n)));
   }
@@ -667,9 +671,9 @@ function home(conditions = false) {
       }),
   );
   foot.innerHTML =
-    '<label>教材追加 <input type=file accept=".json"></label>' +
+    btn("教材追加",addBook,"","file-action")+'<input type=file hidden aria-label="教材追加" accept=".json">' +
     btn("履歴を書き出す", download) +
-    '<label>履歴を復元 <input type=file accept=".json"></label>' +
+    btn("履歴を復元",()=>foot.querySelectorAll<HTMLInputElement>("input[type=file]")[1].click(),"","file-action")+'<input type=file hidden aria-label="履歴を復元" accept=".json">' +
     (blocked.length
       ? btn("除外をすべて解除", async () => {
           blocked = [];
@@ -922,7 +926,7 @@ function analysis() {
   clear();
   const all = active(),
     a = all.filter((x) => x.mode !== "類題");
-  const day = (x: Attempt) => new Date(x.at).toLocaleDateString("sv-SE");
+  const day = (x: { at: number }) => new Date(x.at).toLocaleDateString("sv-SE");
   const misses = new Map<string, string>();
   const later = a.filter((x) => {
     const k = x.skillId;
@@ -943,44 +947,99 @@ function analysis() {
       )
       .join("") +
     "</table>";
+  const audio = localStorage.getItem("kabosu.audio") === "off" ? [] : rec.audio;
+  const tracks = new Map(spoken(voices).map((q) => [q.id, q]));
+  const heading = btn("ホーム", home, "escape") + "<h2>学習記録</h2>";
+  if (!all.length && !audio.length) {
+    main.innerHTML =
+      heading +
+      '<p class="record-empty">まだ解答の記録がありません。演習を終えると、ここから誤答と保留を復習できます。</p>';
+    return;
+  }
+  const missed = [
+    ...all.filter((x) => !correct(x)),
+    ...audio.filter((x) => x.choice !== x.answer),
+  ].sort((a, b) => b.at - a.at);
+  const entries = missed
+    .map((x) => {
+      const stamp = day(x) + "　" + (x.choice ? "誤答" : "保留");
+      const link = (part: number, stem: string, action: Action) =>
+        btn(
+          "<small>" +
+            stamp +
+            "　Part " +
+            part +
+            '</small><span lang="en">' +
+            esc(stem.replace(/\{\{.*?\}\}/g, "_______")) +
+            "</span><strong>復習する →</strong>",
+          action,
+          "",
+          "record-link",
+        );
+      const unavailable = "<p>" + stamp + "　この版の教材がありません。</p>";
+      if ("itemId" in x) {
+        const q = questions.get(x.itemId);
+        if (!q || q.revision !== x.revision) return unavailable;
+        const passage = q.group.documents.map((d) => d.text).join(" ");
+        const gap = passage.indexOf("{{" + q.gapId + "}}");
+        const excerpt = passage.slice(
+          Math.max(0, gap - 65),
+          Math.max(0, gap) + 75,
+        );
+        return link(q.group.part, q.stem || excerpt, () => review(x, analysis));
+      }
+      const q = tracks.get(x.id);
+      if (
+        !q ||
+        q.revision !== x.revision ||
+        q.book !== x.book ||
+        q.audio.version !== x.version
+      )
+        return unavailable;
+      return link(2, q.stem, () => {
+        const dialog = document.createElement("dialog"),
+          back = document.createElement("button");
+        dialog.className = "viewer";
+        back.textContent = "学習記録へ戻る";
+        back.onclick = () => dialog.close();
+        dialog.append(back);
+        document.body.append(dialog);
+        dialog.showModal();
+        const dispose = audioReview(q, dialog, rec, seen, persist, x);
+        dialog.onclose = () => {
+          dispose();
+          dialog.remove();
+        };
+      });
+    })
+    .join("");
   main.innerHTML =
-    btn("ホーム", home, "escape") +
-    "<h2>学習記録</h2>通常・実戦　" +
-    stats(a) +
-    "<br>初見　" +
-    stats(a.filter((x) => x.first)) +
-    "<br>既出　" +
-    stats(a.filter((x) => x.first===false)) +
-    "<br>誤答・保留の翌日以降の同技能初見　" +
-    stats(later) +
-    "<br>類題練習　" +
-    stats(all.filter((x) => x.mode === "類題")) +
-    "<h3>技能別（類題を除く）</h3>" +
-    table(buckets(a, (x) => x.skillId)) +
-    "<h3>日別（類題を含む）</h3>" +
-    table(buckets(all, day)) +
+    heading +
+    (audio.length
+      ? "<p>Part 2　" +
+        audio.filter((x) => x.choice === x.answer).length +
+        " / " +
+        audio.length +
+        " 正解</p>"
+      : "") +
+    (all.length
+      ? "通常・実戦　" +
+        stats(a) +
+        "<br>初見　" +
+        stats(a.filter((x) => x.first)) +
+        "<br>既出　" +
+        stats(a.filter((x) => x.first === false)) +
+        "<br>誤答・保留の翌日以降の同技能初見　" +
+        stats(later) +
+        "<br>類題練習　" +
+        stats(all.filter((x) => x.mode === "類題")) +
+        "<h3>技能別（類題を除く）</h3>" +
+        table(buckets(a, (x) => x.skillId)) +
+        "<h3>日別（類題を含む）</h3>" +
+        table(buckets(all, day))
+      : "") +
     "<h3>誤答・保留</h3><div class=grid>" +
-    all
-      .filter((x) => !correct(x))
-      .reverse()
-      .map((x) => {
-        const label =
-          day(x) +
-          "　" +
-          esc(x.itemId) +
-          " v" +
-          x.revision +
-          "　" +
-          optionLabel(x.choice) +
-          " → " +
-          optionLabel(x.answer) +
-          "　" +
-          seconds(x.ms);
-        return questions.get(x.itemId)?.revision === x.revision
-          ? btn(label, () => review(x, analysis))
-          : "<span>" + label + "</span>";
-      })
-      .join("") +
+    (entries || "<p>誤答・保留はまだありません。</p>") +
     "</div>";
 }
 // A single same-document entry gives Back an in-app destination during study.
@@ -1173,6 +1232,7 @@ function quiz() {
   main.className = "study quiz";
   main.dataset.visit = s.visit;
   main.innerHTML =
+    (q.group.part===6 && cfg.count?'<progress class="part-progress" aria-label="演習の進み具合" value="'+(r.pos+1)+'" max="'+r.slots.length+'"></progress>':"")+
     '<div class="tools"><b class="progress">' +
     (s.deferred ? "保留再挑戦" : r.mode) +
     "　" +
@@ -1188,7 +1248,7 @@ function quiz() {
     keys
       .map((k, i) =>
         btn(
-          "<kbd>" + (i + 1) + "</kbd>" + esc(q.choices[k]),
+          '<span class="letter">(' + k + ")</span> " + esc(q.choices[k]),
           () => answer(k),
           String(i + 1),
           "option" + (s.choice === k ? " selected" : ""),
@@ -1203,10 +1263,11 @@ function quiz() {
   };
   if (same && q.group.documents.length)
     main.querySelector(".docs")!.scrollTop = scroll;
+  const canDefer=!s.deferred && r.mode!=="類題" && r.slots.length>1;
   const flagLabel = () => (s.flag ? "★ 印を外す　F" : "☆ 印を付ける　F");
   foot.innerHTML =
     btn(
-      s.deferred ? "保留を確定　Space" : "保留　Space",
+      canDefer ? "保留して後回し　Space" : "保留を確定　Space",
       () => answer(null),
       " ",
     ) +
@@ -1215,13 +1276,14 @@ function quiz() {
       () => {
         if (!locked) {
           s.flag = !s.flag;
-          foot.querySelector(".flag")!.textContent = flagLabel();
+          foot.querySelector(".flag")!.innerHTML = flagLabel().replace("　F","　<kbd>F</kbd>");
           save();
         }
       },
       "f",
       "flag",
     ) +
+    '<small class="hold-note">'+(canDefer?"最後にもう一度出題します。再び保留すると結果に「保留」として残ります。":"結果に「保留」として残り、復習の対象になります。")+"</small>"+
     (exam
       ? btn("回答一覧", () => list())
       : !cfg.count && r.rows.length
@@ -1596,7 +1658,7 @@ function review(x: Attempt, back: Action, step = 0, queue: Attempt[] = [x]) {
     "<div class=grid>" +
     keys
       .map((k, i) => {
-        const word = "<kbd>" + (i + 1) + "</kbd>" + esc(q.choices[k]);
+        const word = '<span class="letter">(' + k + ")</span> " + esc(q.choices[k]);
         return (
           '<span class="option ' +
           (k === q.key ? "correct" : k === x.choice ? "missed" : "") +

@@ -385,11 +385,12 @@ export function review(
     rate.textContent = speed + "倍";
     if (playing) void play(mode);
   });
-  const flag = button("保存 F", () => {
+  const flag = button("保存", () => {
     marked = !marked;
     flag.classList.toggle("current", marked);
     record("bookmark");
   });
+  flag.append(el("kbd", "F"));
   flag.classList.toggle("current", marked);
   const tr = button("訳 T", () => {
     translation = !translation;
@@ -442,7 +443,7 @@ export function review(
         el("small", q.translation[k], "translation"),
       );
       row.append(
-        button("▶ " + k, run),
+        button(k === "Q" ? "▶ Q" : "▶ (" + k + ")", run),
         script,
         el(
           "small",
@@ -461,7 +462,7 @@ export function review(
       el("p", q.feedback.summary),
       ...q.feedback.steps.map((s) => el("p", s.focus + "　" + s.why)),
       ...Object.entries(q.feedback.wrong).map(([k, v]) =>
-        el("p", k + "　" + v),
+        el("p", "(" + k + ")　" + v),
       ),
     );
     panel.append(
@@ -640,12 +641,9 @@ export function study(
     root: HTMLElement,
     scope: Set<string>,
     zoom: string,
-    audioEnabled: boolean,
     enlarge: (part: number, c: string) => void,
     restore: () => void,
-    openAudio: () => void,
     refresh: () => void,
-    addBook: () => void,
     view: { select: boolean; filter: string },
   ) {
     let { select, filter } = view;
@@ -656,7 +654,17 @@ export function study(
       legend = el("aside", "", "map-key");
     const layout = el("div", "", "map-layout");
     layout.append(land, legend);
-    root.append(tools, layout);
+    const empty = el("div", "", "map-empty"),
+      message = el("p");
+    message.setAttribute("role", "status");
+    empty.append(
+      message,
+      button("全問へ戻る", () => {
+        filters[0].click();
+        filters[0].focus();
+      }),
+    );
+    root.append(tools, layout, empty);
     for (const [cls, name] of [
       ["empty", "未見"],
       ["viewed", "閲覧"],
@@ -714,6 +722,11 @@ export function study(
       batch.hidden = reset.hidden = out.hidden = !select;
       out.textContent = "Markdown 出力 " + chosen.size + "件";
       out.disabled = !chosen.size;
+      const noMatches = !!filter && ![...cells.keys()].some(eligible);
+      layout.hidden = noMatches;
+      empty.hidden = !noMatches;
+      message.textContent =
+        filter === "held" ? "保留はまだありません" : "誤答はまだありません";
       for (const [id, b] of cells) {
         b.disabled = !eligible(id);
         b.classList.toggle("picked", select && chosen.has(id));
@@ -732,22 +745,21 @@ export function study(
       return true;
     }
     const names = [
-      ...(audioEnabled ? ["Part 2"] : []),
-      ...Array.from(order.keys()).filter((c) => c !== "Part 2" && cards.has(c)),
+      "Part 2",
+      ...Array.from(order.keys()).filter((c) => c !== "Part 2"),
     ];
     for (const c of names) {
-      if (zoom && zoom !== c) continue;
-      const group = cards.get(c) ?? [],
-        first = group[0],
-        part = first && !isAudio(first) ? first.group.part : 2;
-      const ids = first ? (order.get(c) ?? []) : [];
+      const group = cards.get(c)?.filter((q) => scope.has(q.id));
+      if (!group?.length) continue;
+      const first = group[0],
+        part = isAudio(first) ? 2 : first.group.part;
+      const ids = order.get(c) ?? [];
       const area = el("section", "", "district"),
         grid = el("div", "", "map-grid");
       const heading = button(
         "",
         () => {
-          if (!first) openAudio();
-          else if (zoom) exitZoom();
+          if (zoom) exitZoom();
           else {
             history.pushState({ zoom: c }, "");
             enlarge(part, c);
@@ -759,19 +771,9 @@ export function study(
       heading.append(
         el("small", "Part " + part),
         el("strong", part === 2 ? "応答問題" : c),
-        el(
-          "span",
-          first
-            ? group.filter((q) => prior(q)).length + " / " + group.length
-            : "未登録",
-        ),
+        el("span", group.filter((q) => prior(q)).length + " / " + group.length),
       );
-      if (!first && !document.querySelector(".empty-audio"))
-        grid.append(button("教材を追加", addBook, "add-voice"));
-      area.classList.toggle(
-        "outside",
-        !!first && !group.some((q) => scope.has(q.id)),
-      );
+      heading.title = zoom ? "全体に戻る" : "この分野を表示";
       area.append(heading, grid);
       land.append(area);
       ids.forEach((id, i) => {
@@ -969,10 +971,12 @@ export function study(
               "p",
               (old ? "前回" : "今回") +
                 " " +
-                ((old ? a?.choice : pick) ?? "保留") +
-                "　正答 " +
+                ((old ? a?.choice : pick)
+                  ? "(" + (old ? a?.choice : pick) + ")"
+                  : "保留") +
+                "　正答 (" +
                 q.key +
-                " " +
+                ") " +
                 (q.choices as Record<string, string>)[q.key],
             ),
           );
@@ -986,7 +990,7 @@ export function study(
               el("p", q.feedback.summary),
               ...q.feedback.steps.map((x) => el("p", x.why)),
               ...Object.entries(q.feedback.wrong).map(([k, t]) =>
-                el("p", k + "　" + t),
+                el("p", "(" + k + ")　" + t),
               ),
               el("p", q.feedback.transfer),
             );
@@ -996,7 +1000,7 @@ export function study(
         const check = button("答え合わせ", () => void reveal());
         check.disabled = true;
         for (const [k, t] of Object.entries(q.choices)) {
-          const b = button(k + " " + t, () => {
+          const b = button("(" + k + ") " + t, () => {
             pick = k;
             check.disabled = false;
             answers.querySelector(".current")?.classList.remove("current");

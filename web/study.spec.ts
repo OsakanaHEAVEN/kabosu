@@ -75,12 +75,15 @@ test("stable addresses, first exposure, disclosure and return", async ({
   await click(p, "誤答のみ");
   await expect(p.locator(".cell:enabled")).toHaveCount(0);
   await expect(p.locator(".cell")).toHaveCount(63);
+  await expect(p.locator(".map-layout")).toBeHidden();
+  await expect(p.locator(".map-empty")).toContainText("誤答はまだありません");
+  await click(p, "全問へ戻る");
   expect(await p.locator(".cell").first().boundingBox()).toEqual(box);
-  await click(p, "全問");
   await click(p, "選択");
   await click(p, "001 未回答");
 
   await click(p, "026 未回答");
+  await expect(p.locator(".picked[aria-pressed=true]")).toHaveCount(2);
   p.once("dialog", (d) => d.accept());
   const download = p.waitForEvent("download");
   await click(p, "Markdown 出力 2件");
@@ -153,10 +156,10 @@ test("audio selection change and pause, no text leakage", async ({
   await click(p, "Part 2");
   await click(p, "通常演習　Enter");
   await expect(p.locator("dialog")).not.toContainText("SECRET");
-  await click(p, "A");
+  await click(p, "(A)");
   await p.keyboard.press("Escape");
   await click(p, "再開　Enter");
-  await click(p, "B");
+  await click(p, "(B)");
   await p.keyboard.press("4");
   await expect(p.locator("dialog")).toContainText("正解 1 / 1");
   expect((await recordsOf(p)).audio[0].wait).toBeGreaterThanOrEqual(800);
@@ -179,10 +182,10 @@ test("reject overlapping audio; abort and retry one transaction without double g
   if ("audio" in item) item.audio.A = [50, 300];
   await upload(p, broken);
   await expect(p.locator("#notice")).toContainText("重複");
-  await expect(p.locator(".add-voice")).toBeVisible();
+  await expect(p.locator(".voice")).toHaveCount(0);
   await upload(p, data);
   await click(p, "Part 2");
-  await click(p, "条件");
+  await p.locator(".conditions-toggle").click();
   await p.getByLabel("音声問題数").fill("1");
   await click(p, "通常演習　Enter");
   await expect(p.locator("dialog")).toContainText("回答待ち");
@@ -210,9 +213,18 @@ test("Part 6 shows one question with the common blanks", async ({
 }) => {
   await p.goto("http://127.0.0.1:5190/");
   await expect(p.locator(".cell")).toHaveCount(196);
+  await expect(p.locator(".empty-audio,.add-voice")).toHaveCount(0);
+  await click(p, "Part 6");
+  await expect(p.locator(".district")).toHaveCount(1);
+  await expect(p.locator(".cell")).toHaveCount(16);
+  await expect(p.locator(".district-title")).toContainText("Part 6");
+  await click(p, "Part 5");
+  await expect(p.locator(".cell")).toHaveCount(180);
+  await click(p, "すべて");
   await p.locator(".district-title").filter({ hasText: "長文穴埋め" }).click();
   await click(p, "001 未回答");
   await expect(p.locator(".map-detail .docs u")).toHaveCount(1);
+  await expect(p.locator(".map-answer").first()).toContainText("(A)");
   await click(p, "わからない");
   await expect(p.locator(".map-detail")).toContainText("共通解説");
   await p.keyboard.press("ArrowRight");
@@ -267,7 +279,7 @@ test("Part 2 grace, saved selection, hidden retry and reveal history", async ({
   await expect(p.locator("#notice")).toContainText(item.id);
   await click(p, "Part 2");
   await click(p, "通常演習　Enter");
-  await click(p, "A");
+  await click(p, "(A)");
   await p.keyboard.press("f");
   await expect(p.locator(".current.speaking")).toHaveCount(0);
   await expect(p.locator("dialog")).toContainText("変更可");
@@ -401,24 +413,82 @@ test("Part tabs scope totals, preserve addresses and start with saved conditions
   await upload(p, pilot(2, sound()));
   await expect(p.locator("#total")).toContainText("0 / 10");
   await expect(p.locator("#fresh")).toHaveText("10");
-  await click(p, "条件");
+  await p.locator(".conditions-toggle").click();
   await click(p, "5問");
   await click(p, "弱点優先");
   await click(p, "Part 6");
   await expect(p.locator(".launch")).not.toContainText("Part 2");
-  await expect(p.locator(".launch")).toContainText("この範囲の教材はありません");
+  await expect(p.locator(".launch")).toContainText(
+    "この範囲の教材はありません",
+  );
   await click(p, "Part 5");
   await expect(p.locator(".launch")).toContainText("実戦演習");
-  await expect(p.locator(".voice.cell:enabled")).toHaveCount(0);
+  await expect(p.locator(".voice.cell")).toHaveCount(0);
   await click(p, "すべて");
   await expect(p.locator("#total")).toContainText("0 / 26");
   await click(p, "Part 2");
   await p.reload();
   await expect(p.locator("#conditions")).toBeHidden();
   await expect(p.locator("#set-summary")).toContainText("5問");
-  await click(p, "条件");
+  await expect(p.locator(".conditions-toggle")).toHaveText("条件 5問");
+  await p.locator(".conditions-toggle").click();
   await expect(p.locator(".sound-options .current")).toHaveText("弱点優先");
-  await click(p, "条件");
+  await p.locator(".conditions-toggle").click();
   await click(p, "通常演習　Enter");
   await expect(p.locator(".exercise")).toBeVisible();
+});
+
+test("mobile Part 6 shows the full passage, labels and persistent controls", async ({
+  page: p,
+}) => {
+  await p.setViewportSize({ width: 375, height: 740 });
+  await p.goto("http://127.0.0.1:5190/");
+  await click(p, "Part 6");
+  await expect(p.locator(".launch kbd")).toBeHidden();
+  await p.locator(".launch .primary").click();
+  await expect(p.locator(".part-progress")).toBeVisible();
+  await expect(p.locator(".letter")).toHaveText(["(A)", "(B)", "(C)", "(D)"]);
+  await expect(p.locator("footer")).toHaveCSS("opacity", "1");
+  await expect(p.locator("footer .flag")).toBeInViewport();
+  await expect(p.locator("footer kbd").first()).toBeHidden();
+  expect(
+    await p
+      .locator(".docs")
+      .evaluate(
+        (e) =>
+          e.scrollWidth <= e.clientWidth + 1 &&
+          e.scrollHeight <= e.clientHeight + 1,
+      ),
+  ).toBe(true);
+  expect(
+    await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+  ).toBe(true);
+});
+test("record empty state and audio review link", async ({ page: p }) => {
+  await p.goto("/?demo");
+  await click(p, "学習記録");
+  await expect(p.locator(".record-empty")).toContainText("記録がありません");
+  await click(p, "ホーム");
+  const data = pilot(2, sound());
+  await upload(p, data);
+  await expect(p.locator(".cell.voice")).toHaveCount(10);
+  await click(p, "Part 2");
+  await p.locator(".conditions-toggle").click();
+  await p.getByLabel("音声問題数").fill("1");
+  await p.locator(".launch .primary").click();
+  await expect(p.locator(".exercise")).toContainText("再生中");
+  await p.keyboard.press("Space");
+  await click(p, "ホーム");
+  const before = await p.locator(".cell.held").boundingBox();
+  await click(p, "保留のみ");
+  expect(await p.locator(".cell.held").boundingBox()).toEqual(before);
+  await expect(p.locator(".cell:disabled")).toHaveCount(9);
+  await click(p, "学習記録");
+  const link = p.locator(".record-link");
+  await expect(link).toContainText("復習する");
+  await expect(link).not.toContainText("pilot-2-");
+  await link.click();
+  await expect(p.locator(".utterance")).toHaveCount(4);
+  await click(p, "学習記録へ戻る");
+  await expect(p.locator("dialog")).toHaveCount(0);
 });
