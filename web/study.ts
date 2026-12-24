@@ -678,6 +678,47 @@ export function study(
       legend.append(sample);
     }
     const cells = new Map<string, HTMLButtonElement>();
+    const compact = window.matchMedia("(max-width: 680px)");
+    const colCount = () => (compact.matches ? 5 : 10);
+    const padRow = (n: number) => String(n).padStart(2, "0");
+    const gridRows: { grid: HTMLElement; count: number; isFirst: boolean }[] = [];
+    function applyCoords() {
+      const cols = colCount();
+      root.style.setProperty("--cols", String(cols));
+      for (const entry of gridRows) {
+        entry.grid.querySelectorAll(".col-head,.row-head").forEach((n) => n.remove());
+        if (entry.isFirst) {
+          const corner = el("span", "", "col-head corner");
+          corner.setAttribute("aria-hidden", "true");
+          entry.grid.prepend(corner);
+          for (let col = 1; col <= cols; col++) {
+            const h = el("span", String(col), "col-head");
+            h.setAttribute("aria-hidden", "true");
+            h.style.gridRow = "1";
+            h.style.gridColumn = String(col + 1);
+            entry.grid.append(h);
+          }
+        }
+        const rowOffset = entry.isFirst ? 1 : 0;
+        const totalRows = Math.ceil(entry.count / cols);
+        for (let r = 0; r < totalRows; r++) {
+          const rh = el("span", padRow(r * cols + 1), "row-head");
+          rh.setAttribute("aria-hidden", "true");
+          rh.style.gridRow = String(r + 1 + rowOffset);
+          rh.style.gridColumn = "1";
+          entry.grid.append(rh);
+        }
+        const dataCells = Array.from(
+          entry.grid.querySelectorAll<HTMLElement>(":scope > .cell, :scope > .cell-gap"),
+        );
+        dataCells.forEach((cell, idx) => {
+          cell.style.gridRow = String(Math.floor(idx / cols) + 1 + rowOffset);
+          cell.style.gridColumn = String((idx % cols) + 2);
+        });
+      }
+    }
+    const onResize = () => applyCoords();
+    compact.addEventListener("change", onResize);
     const eligible = (id: string) =>
       scope.has(id) && (!filter || state(by.get(id)!) === filter);
     const selection = button("選択", () => {
@@ -751,6 +792,7 @@ export function study(
     for (const c of names) {
       const group = cards.get(c)?.filter((q) => scope.has(q.id));
       if (!group?.length) continue;
+      const isFirst = gridRows.length === 0;
       const first = group[0],
         part = isAudio(first) ? 2 : first.group.part;
       const ids = order.get(c) ?? [];
@@ -776,15 +818,16 @@ export function study(
       heading.title = zoom ? "全体に戻る" : "この分野を表示";
       area.append(heading, grid);
       land.append(area);
+      gridRows.push({ grid, count: ids.length, isFirst });
       ids.forEach((id, i) => {
         const q = by.get(id);
         if (!q) {
-          grid.append(el("span"));
+          grid.append(el("span", "", "cell-gap"));
           return;
         }
         const st = state(q);
         const b = button(
-          num(i),
+          "",
           () => {
             if (select) {
               if (chosen.has(id)) chosen.delete(id);
@@ -800,16 +843,15 @@ export function study(
             (isAudio(q) ? " voice" : ""),
         );
         b.dataset.id = id;
-        b.setAttribute("aria-label", num(i) + " " + label[st]);
-        b.title = c + " " + num(i) + " " + label[st];
+        b.setAttribute("aria-label", c + " " + num(i) + " " + label[st]);
+        b.title = c + " " + num(i) + " (" + id + ") " + label[st];
         cells.set(id, b);
         grid.append(b);
       });
       grid.onkeydown = (e) => {
         const b = e.target as HTMLButtonElement;
         if (!b.dataset.id) return;
-        const cols =
-          getComputedStyle(grid).gridTemplateColumns.split(" ").length;
+        const cols = colCount();
         const step = (
           {
             ArrowLeft: -1,
@@ -833,6 +875,7 @@ export function study(
         }
       };
     }
+    applyCoords();
     root.classList.toggle("zoomed", !!zoom);
     update();
     function detail(
@@ -890,12 +933,13 @@ export function study(
           }
         };
         const now = el("strong", c + " " + num(i));
+        const qid = el("small", q.id, "detail-id");
         now.tabIndex = -1;
         const prev = button("前", () => move(-1)),
           next = button("次", () => move(1));
         prev.disabled = pos === 0;
         next.disabled = pos === opts.length - 1;
-        body.append(now, prev, next);
+        body.append(now, qid, prev, next);
         v.onkeydown = (e) => {
           if (e.key === "Escape") return;
           e.stopPropagation();
@@ -1024,7 +1068,14 @@ export function study(
 
       draw();
     }
-    return { dispose: () => stop(), closeDetail, shrink };
+    return {
+      dispose: () => {
+        stop();
+        compact.removeEventListener("change", onResize);
+      },
+      closeDetail,
+      shrink,
+    };
   }
   return { mount };
 }

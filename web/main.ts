@@ -340,7 +340,7 @@ function home(conditions = false) {
   const answered = new Set([...latest.keys(), ...rec.audio.map((t) => t.id)]);
   let audioIds: string[] = [];
   const addBook = () =>
-    foot.querySelector<HTMLInputElement>("input[type=file]")?.click();
+    main.querySelector<HTMLInputElement>(".settings-tools input[type=file]")?.click();
   const startAudio = (previous = false) => {
     if (
       !previous &&
@@ -503,6 +503,33 @@ function home(conditions = false) {
     "</nav><p>" +
     select("アニメーション", "motion", ["システムに従う", "オン", "オフ"]) +
     '<small id="motion-state" role="status"></small></p>' +
+    '<div class="settings-tools">' +
+    btn("教材追加", addBook, "", "file-action") +
+    '<input type=file hidden aria-label="教材追加" accept=".json">' +
+    btn("履歴を書き出す", download, "", "file-action") +
+    btn(
+      "履歴を復元",
+      () =>
+        main
+          .querySelectorAll<HTMLInputElement>(".settings-tools input[type=file]")[1]
+          ?.click(),
+      "",
+      "file-action",
+    ) +
+    '<input type=file hidden aria-label="履歴を復元" accept=".json">' +
+    (blocked.length
+      ? btn(
+          "除外をすべて解除",
+          async () => {
+            blocked = [];
+            await db.put("data", blocked, "blocked");
+            home();
+          },
+          "",
+          "file-action",
+        )
+      : "") +
+    "</div>" +
     '<div class="reset-row">' +
     btn("学習状況をリセット", resetLearning, "", "reset") +
     "</div>" +
@@ -670,18 +697,7 @@ function home(conditions = false) {
         storeSettings();
       }),
   );
-  foot.innerHTML =
-    btn("教材追加",addBook,"","file-action")+'<input type=file hidden aria-label="教材追加" accept=".json">' +
-    btn("履歴を書き出す", download) +
-    btn("履歴を復元",()=>foot.querySelectorAll<HTMLInputElement>("input[type=file]")[1].click(),"","file-action")+'<input type=file hidden aria-label="履歴を復元" accept=".json">' +
-    (blocked.length
-      ? btn("除外をすべて解除", async () => {
-          blocked = [];
-          await db.put("data", blocked, "blocked");
-          home();
-        })
-      : "");
-  foot.querySelectorAll("input").forEach(
+  main.querySelectorAll<HTMLInputElement>(".settings-tools input[type=file]").forEach(
     (el, i) =>
       (el.onchange = async () => {
         const file = el.files?.[0];

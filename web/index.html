@@ -136,15 +136,15 @@
       color: white;
     }
     .parts .current {
-      color: white;
+      color: #fff;
     }
     .parts .current::after {
       content: "";
       position: absolute;
       inset: auto 12px -1px;
       height: 3px;
-      border-radius: 3px 3px 0 0;
-      background: currentColor;
+      border-radius: 0;
+      background: #82d49a;
     }
     .trace {
       position: fixed;
@@ -645,26 +645,30 @@
 .district-title strong{font-size:14px}.district-title small{grid-column:1/-1;font:12px/1.4 Consolas,monospace;color:#999f9b;letter-spacing:.05em}
 .district-title span{color:#a9afaa;font-size:12px;font-variant-numeric:tabular-nums}
 .district.outside .district-title:not(:hover){opacity:.55}
-.map-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:4px;align-items:center}
+.map-grid{display:grid;grid-template-columns:28px repeat(var(--cols,10),minmax(0,1fr));gap:4px 5px;align-items:center}
+.map-grid .col-head,.map-grid .row-head{font:11px/1 Consolas,monospace;color:#7f8782;text-align:center;font-variant-numeric:tabular-nums;user-select:none}
+.map-grid .col-head{padding-bottom:3px}
+.map-grid .row-head{text-align:right;padding-right:5px}
 .map-grid .add-voice{grid-column:1/-1;justify-self:start}
-.map-grid .cell,.map-key i{position:relative;border:1px solid #3c413e;background:transparent;color:#b8bfba}
-.map-grid .cell{height:36px;padding:0;font:14px/1 Consolas,monospace;letter-spacing:.02em}
-#atlas .viewed{border-color:#8e9991;color:#eee}
-#atlas .won{background:#9ad3a7;color:#101b13;border-color:#9ad3a7}
-#atlas .missed{background:#efa16b;color:#25160e;border-color:#efa16b}
-#atlas .held{border:2px solid #efcb60;color:#efcb60}
-#atlas .flagged:after{content:"";position:absolute;top:0;right:0;border:5px solid transparent;border-top-color:#fafafa;border-right-color:#fafafa;filter:drop-shadow(-1px 1px 1px #1119)}
-#atlas .cell:disabled{opacity:.22}
-#atlas .cell:enabled:hover,#atlas .cell:focus-visible{outline:2px solid white;outline-offset:0;color:white;background:#343c36}
-#atlas .cell.recent{text-decoration:underline;text-underline-offset:3px}
-#atlas .cell.picked{outline:2px solid #98ccff;outline-offset:0;box-shadow:inset 0 -4px #98ccff}
-.map-key{display:grid;gap:12px;align-self:start;position:sticky;top:20px;padding:14px 0 20px;color:#bbc2bd;font-size:13px}
+.map-grid .cell,.map-key i{position:relative;border:1px solid #343a36;background:#111412;color:#b8bfba;border-radius:1px}
+.map-grid .cell{height:24px;padding:0;min-width:0}
+#atlas .viewed{border-color:#9aa49e;background:#1c211e}
+#atlas .won{background:#74cf8e;border-color:#74cf8e}
+#atlas .missed{background:#eb766c;border-color:#eb766c}
+#atlas .held{border:2px solid #f0c94b;background:#f0c94b1e}
+#atlas .flagged:after{content:"";position:absolute;top:0;right:0;border:4px solid transparent;border-top-color:#ffffff;border-right-color:#ffffff;filter:drop-shadow(-1px 1px 1px #000a)}
+#atlas .cell:disabled{opacity:.18}
+#atlas .cell:enabled:hover,#atlas .cell:focus-visible{outline:2px solid #ffffff;outline-offset:0;filter:brightness(1.16);z-index:1}
+#atlas .cell.recent{outline:1px solid #fff;outline-offset:1px}
+#atlas .cell.picked{outline:2px solid #7dc0ff;outline-offset:0;box-shadow:inset 0 0 0 1px #7dc0ff}
+.map-key{display:grid;gap:12px;align-self:start;position:sticky;top:20px;padding:14px 0 20px;color:#cbd2cd;font-size:13px}
 .map-key span{display:flex;gap:9px;align-items:center}
-.map-key i{width:20px;height:18px}
-#atlas.zoomed .map-grid{grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:7px}
+.map-key i{width:26px;height:12px}
+#atlas.zoomed .map-grid{gap:6px}
 html:not(.motion-off) #atlas.zoomed .map-grid{animation:map-zoom .18s ease-out;transform-origin:top left}
-@keyframes map-zoom{from{transform:scale(.82);opacity:.6}to{transform:scale(1);opacity:1}}
-#atlas.zoomed .cell{height:62px;font-size:19px}
+@keyframes map-zoom{from{transform:scale(.94);opacity:.7}to{transform:scale(1);opacity:1}}
+#atlas.zoomed .cell{height:34px}
+.map-detail .detail-id{color:#8c958f;font:12px Consolas,monospace;margin-right:16px}
 .map-detail{min-width:0;outline:none;scroll-margin:20px}
 .map-detail .question,.map-detail .docs{position:static;width:auto;max-height:none;min-height:0;font-size:1.25rem;line-height:1.65;overflow:auto;border:0;padding:0;margin:16px 0}
 .home .map-answer:not(.cell){display:block;width:100%;padding:12px;text-align:left;border-bottom:1px solid var(--line);font-size:17px}
@@ -680,15 +684,18 @@ html:not(.motion-off) #atlas.zoomed .map-grid{animation:map-zoom .18s ease-out;t
  .home .district-title{display:flex;gap:12px}
  .home .parts button{min-width:auto}
  .home .launch{gap:4px}
- .map-key i{width:14px;height:14px}
+ .map-key i{width:20px;height:10px}
 }
 
+.settings-tools{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 6px}
+.home .settings-tools .file-action:not(.cell){background:#1a1e1c;border:1px solid #48504b;color:#edf1ee;padding:8px 14px;border-radius:2px}
+.home .settings-tools .file-action:not(.cell):enabled:hover{background:#26312a;border-color:#82d49a;color:#fff}
 .home .launch button.primary,.home .launch button.primary:enabled:hover,.home .empty-audio button{
- background:#b9e6c3;color:#112819;border-radius:4px;padding:11px 20px;font-weight:650;text-decoration:none}
+ background:#82d49a;color:#0e1f14;border-radius:2px;padding:10px 20px;font-weight:700;text-decoration:none}
 .home .launch button.primary kbd{margin-left:6px}
-.home .launch button.primary:enabled:hover,.home .empty-audio button:enabled:hover{background:#d2f6da;color:#102214}
-.home .launch button.secondary{border:1px solid #767d78;border-radius:4px;padding:11px 18px;color:#edf1ee}
-.home .launch button.secondary:enabled:hover{background:#202924;border-color:#a2cdb0}
+.home .launch button.primary:enabled:hover,.home .empty-audio button:enabled:hover{background:#9de3b1;color:#0a190f}
+.home .launch button.secondary{border:1px solid #636b66;border-radius:2px;padding:10px 18px;color:#edf1ee}
+.home .launch button.secondary:enabled:hover{background:#1c2520;border-color:#82d49a}
 .home .launch .conditions-toggle{font-size:14px;color:#d1d6d2}
 .home .launch .conditions-toggle:after{content:" ⌄"}
 .home .conditions-toggle[aria-expanded=true]:after{content:" ⌃"}
