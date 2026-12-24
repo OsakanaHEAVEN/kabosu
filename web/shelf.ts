@@ -1,4 +1,3 @@
-import { motionOff } from "./motion";
 import { correct, type Attempt, type Question } from "./core";
 
 const pos = [
@@ -73,30 +72,4 @@ export function volume(q: Question) {
 }
 export function status(x?: Attempt) {
   return !x ? "empty" : !x.choice ? "held" : correct(x) ? "won" : "missed";
-}
-const previous=new Map<string, ReturnType<typeof status>>()
-export function drawShelf(
-  target: HTMLElement,
-  groups: Question[][],
-  latest: Map<string, Attempt>,
-  pool: Question[],
-) {
-  const reduced = motionOff();
-  if (!reduced) {
-    const colors = {
-      empty: "#424242",
-      won: "var(--green)",
-      missed: "var(--yellow)",
-      held: "#b0b0b0",
-    };
-    target.querySelectorAll<HTMLElement>(".matrix i").forEach((cell, i) => {
-      const prior = previous.get(pool[i].id);
-      if (!prior || cell.classList.contains(prior)) return;
-      cell.style.setProperty("--prior", colors[prior]);
-      cell.style.animationDelay =
-        (240 * i) / Math.max(1, pool.length - 1) + "ms";
-      cell.classList.add("changed");
-    });
-  }
-  for(const q of groups.flat())previous.set(q.id,status(latest.get(q.id)))
 }

@@ -45,6 +45,7 @@ const click = (p: Page, s: string) =>
   p.getByRole("button", { name: s }).first().click();
 test("feedback, reload, review and transfer", async ({ page: p }) => {
   await p.goto("/?demo");
+  await click(p,"条件");
   await p.locator(".count-10").click();
   await click(p, "通常演習");
   await pos(p, 1);
@@ -124,6 +125,7 @@ test("100 keyboard answers, exhausted pool, backup and updates", async ({
   await expect(p.locator("#notice")).toContainText("誤答");
   await upload(p, pack());
   await expect(p.locator("#notice")).toContainText("取込完了");
+  await click(p,"条件");
   await p.locator("#count").fill("100");
   await p.locator("summary").click();
   for (const input of await p.locator("details input[type=number]").all()) {
@@ -169,6 +171,7 @@ test("10k exam latency and correction", async ({ page: p, browser }) => {
     timeout: 30000,
   });
   console.log(browser.version(), "10k import ms", Date.now() - t);
+  await click(p,"条件");
   await p.locator("#count").fill("100");
   await click(p, "実戦");
   await p.evaluate(() => {
@@ -251,6 +254,7 @@ test("one review per ID, even for flagged, deferred and repeated questions", asy
 }) => {
   await p.goto("/");
   await upload(p, pack(1));
+  await click(p,"条件");
   await p.locator(".count-10").click();
   await click(p, "実戦演習");
   await ready(p);
@@ -279,6 +283,7 @@ test("per-question clock, pause, next question and deferred time", async ({ page
   await p.goto("/?demo");
   await p.getByRole("button", { name: "Part 5", exact: true }).click();
   await expect(p.locator("#count")).toHaveValue("10");
+  await click(p,"条件");
   await p.locator(".count-5").click();
   await p.locator("#goal").fill("1");
   await click(p, "通常演習");
@@ -327,6 +332,7 @@ test("direct question count, presets, optional goal and persistence", async ({ p
   const count = p.locator("#count");
   const goal = p.locator("#goal");
   await expect(count).toHaveValue("10");
+  await click(p,"条件");
   await p.locator(".count-0").click();
   await expect(count).toHaveValue("");
   await expect(p.locator(".count-0")).toHaveAttribute("aria-pressed", "true");
@@ -338,6 +344,7 @@ test("direct question count, presets, optional goal and persistence", async ({ p
   await p.reload();
   await expect(count).toHaveValue("7");
   await expect(goal).toHaveValue("");
+  await click(p,"条件");
   await count.fill("0");
   await click(p, "通常演習");
   await expect(p.locator(".home")).toBeVisible();
@@ -379,6 +386,7 @@ test("reset learning status from settings", async ({ page: p }) => {
 
 test("export all results as markdown", async ({ page: p }) => {
   await p.goto("/?demo");
+  await click(p,"条件");
   await p.locator(".count-5").click();
   await click(p, "通常演習");
   for (let i = 1; i <= 5; i++) {

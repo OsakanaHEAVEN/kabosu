@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { motionOff } from "./motion";
+
 import { keys, type Question, type Attempt, check } from "./core";
 import { volume } from "./shelf";
 
@@ -222,11 +222,10 @@ function ranges(q: z.infer<typeof speech>) {
   for (const { target, text, occurrence, role } of q.highlights ?? []) {
     const line = target === "Q" ? q.stem : q.choices[target];
     check(
-      role === "focus"
-        ? target === "Q"
-        : role === "evidence"
+      role === "focus" ||
+        (role === "evidence"
           ? target === q.key
-          : target !== "Q" && target !== q.key,
+          : target !== "Q" && target !== q.key),
       q.id + " " + role + " の対象が不正です",
     );
     let start = 0,
@@ -266,7 +265,7 @@ export function review(
   save: () => Promise<void>,
   original?: Records["audio"][number],
 ) {
-  const dialog = box.closest("dialog")!,
+  const dialog = box.closest<HTMLElement>("dialog,.map-detail")!,
     panel = el("section", "", "transcript"),
     bar = el("div", "", "transport"),
     msg = el("small");
@@ -559,19 +558,6 @@ export function study(
           ? "won"
           : "missed";
   };
-  const counts = (qs: Item[]) => {
-    const n = (s: string) => qs.filter((q) => state(q) === s).length;
-    return (
-      qs.length -
-      n("empty") +
-      " / " +
-      qs.length +
-      "　" +
-      Object.entries(label)
-        .map(([k, v]) => v + n(k))
-        .join(" ")
-    );
-  };
   const missing = [...chosen].filter((id) => !by.has(id));
   if (missing.length) {
     if (
@@ -583,137 +569,6 @@ export function study(
     )
       missing.forEach((id) => chosen.delete(id));
     else chosen.clear();
-  }
-  let select = false,
-    last = "",
-    filter = "",
-    stop = () => {};
-  const stack: HTMLDialogElement[] = [];
-  function modal(title: string) {
-    const d = el("dialog", "", "viewer"),
-      base = document.activeElement as HTMLElement,
-      y = scrollY,
-      parent = stack.at(-1),
-      top = parent?.scrollTop;
-    d.setAttribute("aria-label", title);
-    d.append(
-      button("← 戻る", () => history.back()),
-      el("strong", title),
-    );
-    d.oncancel = (e) => {
-      e.preventDefault();
-      history.back();
-    };
-    d.onkeydown = (e) => {
-      e.stopPropagation();
-      if (e.repeat && e.key === "Enter") e.preventDefault();
-    };
-    document.body.append(d);
-    stack.push(d);
-    history.pushState({ viewer: true }, "");
-    d.showModal();
-    window.addEventListener(
-      "popstate",
-      function pop(e) {
-        if (stack.at(-1) !== d) return;
-        e.stopImmediatePropagation();
-        window.removeEventListener("popstate", pop, true);
-        stack.pop();
-        stop();
-        stop = () => {};
-        const finish = () => {
-          base.classList.remove("origin");
-          d.close();
-          d.remove();
-          if (parent) parent.scrollTop = top!;
-          window.scrollTo(0, y);
-          base.focus({ preventScroll: true });
-        };
-        if (d.classList.contains("zoom") && !motionOff() && base.isConnected)
-          animate(d, base, true).finished.then(finish, finish);
-        else finish();
-      },
-      true,
-    );
-    return d;
-  }
-  function animate(d: HTMLElement, b: HTMLElement, reverse = false) {
-    const a = b.getBoundingClientRect(),
-      r = d.getBoundingClientRect();
-    return d.animate(
-      [
-        {
-          transform:
-            "translate(" +
-            (a.x + a.width / 2 - r.x - r.width / 2) +
-            "px," +
-            (a.y + a.height / 2 - r.y - r.height / 2) +
-            "px) scale(" +
-            a.width / r.width +
-            "," +
-            a.height / r.height +
-            ")",
-        },
-        { transform: "none" },
-      ],
-      {
-        duration: 200,
-        easing: "ease-out",
-        direction: reverse ? "reverse" : "normal",
-      },
-    );
-  }
-  function minis(c: string, box: Element) {
-    const ids = order.get(c)!;
-    for (let i = 0; i < ids.length; i += 25) {
-      const b = button("", () => open(c, i, b), "mini");
-      b.disabled = !ids.slice(i, i + 25).some((id) => by.has(id));
-      b.setAttribute(
-        "aria-label",
-        c + " " + num(i) + "–" + num(Math.min(i + 24, ids.length - 1)),
-      );
-      for (const id of ids.slice(i, i + 25)) {
-        const q = by.get(id);
-        b.append(
-          el(
-            "i",
-            "",
-            q
-              ? state(q) +
-                  (marked(q) ? " flagged" : "") +
-                  (seen.has(id) && !prior(q) ? " viewed" : "")
-              : "hole",
-          ),
-        );
-        (b.lastChild as HTMLElement).dataset.id = id;
-        if (q && isAudio(q))
-          (b.lastChild as HTMLElement).classList.add("voice");
-      }
-      box.append(b);
-    }
-  }
-  function overview() {
-    const d = modal("全体");
-    d.append(el("p", counts(items)));
-    for (const part of new Set(
-      items.map((q) => (isAudio(q) ? 2 : q.group.part)),
-    ))
-      d.append(
-        el(
-          "p",
-          "Part " +
-            part +
-            "　" +
-            counts(
-              items.filter((q) => (isAudio(q) ? 2 : q.group.part) === part),
-            ),
-        ),
-      );
-    for (const [c, qs] of cards) {
-      const box = el("div", "", "minirow");
-      d.append(el("p", c + "　" + counts(qs)), box);
-      minis(c, box);
-    }
   }
   function output() {
     const list = items.filter((q) => chosen.has(q.id)),
@@ -780,190 +635,273 @@ export function study(
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
-  function open(c: string, start: number, base: HTMLElement) {
-    if (document.querySelector(".zoom")) return;
-    base.classList.add("origin");
-    base.focus({ preventScroll: true });
-    const ids = order.get(c)!,
-      d = modal(c);
-    d.classList.add("zoom");
-    const top = el("div"),
-      grid = el("div", "", "biggrid");
-    d.append(top, grid);
-    let index = start;
+
+  function mount(
+    root: HTMLElement,
+    scope: Set<string>,
+    zoom: string,
+    audioEnabled: boolean,
+    enlarge: (part: number, c: string) => void,
+    restore: () => void,
+    openAudio: () => void,
+    refresh: () => void,
+    addBook: () => void,
+    view: { select: boolean; filter: string },
+  ) {
+    let { select, filter } = view;
+    let stop = () => {},
+      returnTo: (() => void) | undefined;
+    const tools = el("nav", "", "map-tools"),
+      land = el("div", "", "land"),
+      legend = el("aside", "", "map-key");
+    const layout = el("div", "", "map-layout");
+    layout.append(land, legend);
+    root.append(tools, layout);
+    for (const [cls, name] of [
+      ["empty", "未見"],
+      ["viewed", "閲覧"],
+      ["won", "正解"],
+      ["missed", "誤答"],
+      ["held", "保留"],
+      ["flagged", "印"],
+    ]) {
+      const sample = el("span", name);
+      sample.prepend(el("i", "", cls));
+      legend.append(sample);
+    }
+    const cells = new Map<string, HTMLButtonElement>();
     const eligible = (id: string) =>
-      by.has(id) && (!filter || state(by.get(id)!) === filter);
-    function render() {
-      const opts = ids.filter(eligible),
-        chunk = ids.slice(index, index + 25);
-      const prev = button("前の範囲", () => {
-          index -= 25;
-          render();
-        }),
-        next = button("次の範囲", () => {
-          index += 25;
-          render();
-        });
-      prev.disabled = !index;
-      next.disabled = index + 25 >= ids.length;
-      top.replaceChildren(
-        el(
-          "p",
-          num(index) +
-            "–" +
-            num(index + chunk.length - 1) +
-            "　対象 " +
-            opts.length +
-            "件",
+      scope.has(id) && (!filter || state(by.get(id)!) === filter);
+    const selection = button("選択", () => {
+      select = !select;
+      update();
+    });
+    const batch = button("絞り込み全件", () => {
+      for (const id of cells.keys()) if (eligible(id)) chosen.add(id);
+      update();
+    });
+    const reset = button("全解除", () => {
+      chosen.clear();
+      update();
+    });
+    const out = button("", output);
+    const filters = [
+      ["", "全問"],
+      ["missed", "誤答のみ"],
+      ["held", "保留のみ"],
+    ].map(([k, name]) =>
+      button(name, () => {
+        filter = k;
+        update();
+      }),
+    );
+    if (zoom) tools.append(button("← 全体に戻る", exitZoom));
+    function exitZoom() {
+      if (history.state?.zoom) history.back();
+      else shrink();
+    }
+    tools.append(...filters, selection, batch, reset, out);
+    function update() {
+      Object.assign(view, { select, filter });
+      filters.forEach((b, i) =>
+        b.setAttribute(
+          "aria-pressed",
+          String(["", "missed", "held"][i] === filter),
         ),
-        prev,
-        next,
       );
-      for (const [k, l] of [
-        ["missed", "誤答のみ"],
-        ["held", "保留のみ"],
-        ["", "解除"],
-      ])
-        top.append(
-          button(
-            l,
-            () => {
-              filter = k;
-              render();
-            },
-            filter === k ? "current" : "",
-          ),
-        );
-      top.append(
-        button(select ? "選択終了" : "選択", () => {
-          select = !select;
-          render();
-        }),
-      );
-      if (select) {
-        const batch = (arr: string[]) => {
-          arr.filter(eligible).forEach((id) => chosen.add(id));
-          render();
-        };
-        const out = button("出力 " + chosen.size + "件", output);
-        out.disabled = !chosen.size;
-        top.append(
-          button("範囲一括", () => batch(chunk)),
-          button("絞り込み全件", () => batch(opts)),
-          button("全解除", () => {
-            chosen.clear();
-            render();
-          }),
-          out,
-        );
-      }
-      grid.replaceChildren();
-      d.focus({ preventScroll: true });
-      for (let j = 0; j < 25; j++) {
-        const id = chunk[j],
-          q = by.get(id),
-          i = index + j;
-        if (!q) {
-          grid.append(el("span"));
-          continue;
-        }
-        const s = state(q),
-          b = button(
-            num(i) + " " + symbol[s] + (select && chosen.has(id) ? " ✓" : ""),
-            () => {
-              if (select) {
-                if (chosen.has(id)) chosen.delete(id);
-                else chosen.add(id);
-                render();
-                (grid.children[j] as HTMLElement).focus();
-                return;
-              }
-              detail(i, opts);
-            },
-            "cell " +
-              s +
-              (marked(q) ? " flagged" : "") +
-              (id === last ? " recent" : ""),
-          );
-        if (isAudio(q)) {
-          b.dataset.id = id;
-          b.classList.add("voice");
-          b.classList.toggle("viewed", seen.has(id) && !prior(q));
-        }
-        b.setAttribute("aria-label", num(i) + " " + label[s]);
-        if (select) b.setAttribute("aria-pressed", String(chosen.has(id)));
+      selection.textContent = select ? "選択終了" : "選択";
+      selection.setAttribute("aria-pressed", String(select));
+      batch.hidden = reset.hidden = out.hidden = !select;
+      out.textContent = "Markdown 出力 " + chosen.size + "件";
+      out.disabled = !chosen.size;
+      for (const [id, b] of cells) {
         b.disabled = !eligible(id);
-        b.onkeydown = (e) => {
-          const step: Record<string, number> = {
-            ArrowLeft: -1,
-            ArrowRight: 1,
-            ArrowUp: -5,
-            ArrowDown: 5,
-          };
-          const n = step[e.key];
-          if (!n) return;
-          e.preventDefault();
-          for (let a = j + n; a >= 0 && a < 25; a += n) {
-            const t = grid.children[a];
-            if (t instanceof HTMLButtonElement && !t.disabled) {
-              t.focus();
-              break;
-            }
-          }
-        };
-        grid.append(b);
+        b.classList.toggle("picked", select && chosen.has(id));
+        if (select) b.setAttribute("aria-pressed", String(chosen.has(id)));
+        else b.removeAttribute("aria-pressed");
       }
     }
-    function detail(i: number, opts: string[]) {
-      const v = modal("個別"),
-        body = el("section");
-      v.append(body);
-      v.addEventListener("close", () => {
-        for (const item of grid.querySelectorAll(".cell"))
-          item.classList.toggle(
-            "recent",
-            ids[index + Array.from(grid.children).indexOf(item)] === last,
-          );
+    function shrink() {
+      if (!zoom) return false;
+      restore();
+      return true;
+    }
+    function closeDetail() {
+      if (!returnTo) return false;
+      returnTo();
+      return true;
+    }
+    const names = [
+      ...(audioEnabled ? ["Part 2"] : []),
+      ...Array.from(order.keys()).filter((c) => c !== "Part 2" && cards.has(c)),
+    ];
+    for (const c of names) {
+      if (zoom && zoom !== c) continue;
+      const group = cards.get(c) ?? [],
+        first = group[0],
+        part = first && !isAudio(first) ? first.group.part : 2;
+      const ids = first ? (order.get(c) ?? []) : [];
+      const area = el("section", "", "district"),
+        grid = el("div", "", "map-grid");
+      const heading = button(
+        "",
+        () => {
+          if (!first) openAudio();
+          else if (zoom) exitZoom();
+          else {
+            history.pushState({ zoom: c }, "");
+            enlarge(part, c);
+          }
+        },
+        "district-title",
+      );
+      heading.dataset.name = c;
+      heading.append(
+        el("small", "Part " + part),
+        el("strong", part === 2 ? "応答問題" : c),
+        el(
+          "span",
+          first
+            ? group.filter((q) => prior(q)).length + " / " + group.length
+            : "未登録",
+        ),
+      );
+      if (!first && !document.querySelector(".empty-audio"))
+        grid.append(button("教材を追加", addBook, "add-voice"));
+      area.classList.toggle(
+        "outside",
+        !!first && !group.some((q) => scope.has(q.id)),
+      );
+      area.append(heading, grid);
+      land.append(area);
+      ids.forEach((id, i) => {
+        const q = by.get(id);
+        if (!q) {
+          grid.append(el("span"));
+          return;
+        }
+        const st = state(q);
+        const b = button(
+          num(i),
+          () => {
+            if (select) {
+              if (chosen.has(id)) chosen.delete(id);
+              else chosen.add(id);
+              update();
+              return;
+            }
+            detail(c, ids, i, ids.filter(eligible), area, grid, b);
+          },
+          "cell " +
+            st +
+            (marked(q) ? " flagged" : "") +
+            (isAudio(q) ? " voice" : ""),
+        );
+        b.dataset.id = id;
+        b.setAttribute("aria-label", num(i) + " " + label[st]);
+        b.title = c + " " + num(i) + " " + label[st];
+        cells.set(id, b);
+        grid.append(b);
       });
+      grid.onkeydown = (e) => {
+        const b = e.target as HTMLButtonElement;
+        if (!b.dataset.id) return;
+        const cols =
+          getComputedStyle(grid).gridTemplateColumns.split(" ").length;
+        const step = (
+          {
+            ArrowLeft: -1,
+            ArrowRight: 1,
+            ArrowUp: -cols,
+            ArrowDown: cols,
+          } as Record<string, number>
+        )[e.key];
+        if (!step) return;
+        e.preventDefault();
+        for (
+          let j = ids.indexOf(b.dataset.id) + step;
+          j >= 0 && j < ids.length;
+          j += step
+        ) {
+          const target = cells.get(ids[j]);
+          if (target && !target.disabled) {
+            target.focus();
+            break;
+          }
+        }
+      };
+    }
+    root.classList.toggle("zoomed", !!zoom);
+    update();
+    function detail(
+      c: string,
+      ids: string[],
+      i: number,
+      opts: string[],
+      area: HTMLElement,
+      grid: HTMLElement,
+      origin: HTMLButtonElement,
+    ) {
+      closeDetail();
+      const y = scrollY,
+        v = el("section", "", "map-detail"),
+        body = el("div");
+      v.tabIndex = -1;
+      history.pushState({ viewer: true }, "");
+      grid.hidden = true;
+      land
+        .querySelectorAll<HTMLElement>(".district-title,.map-grid")
+        .forEach((x) => (x.inert = true));
+      tools.inert = true;
+      area.append(v);
+      v.append(
+        button("← 戻る", () => history.back()),
+        body,
+      );
+      returnTo = () => {
+        returnTo = undefined;
+        stop();
+        stop = () => {};
+        v.remove();
+        grid.hidden = false;
+        land
+          .querySelectorAll<HTMLElement>(".district-title,.map-grid")
+          .forEach((x) => (x.inert = false));
+        tools.inert = false;
+        root.querySelector(".recent")?.classList.remove("recent");
+        cells.get(ids[i])?.classList.add("recent");
+        refresh();
+        window.scrollTo(0, y);
+        origin.focus({ preventScroll: true });
+      };
       function draw() {
         stop();
+        stop = () => {};
         body.replaceChildren();
         const q = by.get(ids[i])!,
           a = prior(q);
-        last = q.id;
-        history.replaceState({ viewer: true, c, id: q.id, filter, index }, "");
-        const move = (n: number) => {
-          const id = opts[opts.indexOf(q.id) + n];
-          if (id) {
-            i = ids.indexOf(id);
+        const pos = opts.indexOf(q.id);
+        const move = (step: number) => {
+          if (opts[pos + step]) {
+            i = ids.indexOf(opts[pos + step]);
             draw();
           }
         };
-        const now = button(
-          c +
-            " " +
-            num(Math.floor(i / 25) * 25) +
-            "–" +
-            num(Math.min(ids.length - 1, Math.floor(i / 25) * 25 + 24)) +
-            "　" +
-            num(i),
-          () => {
-            index = Math.floor(i / 25) * 25;
-            render();
-            v.addEventListener("close", () =>
-              (grid.children[i % 25] as HTMLElement).focus(),
-            );
-            history.back();
-          },
-        );
-        body.append(
-          now,
-          button("前", () => move(-1)),
-          button("次", () => move(1)),
-        );
+        const now = el("strong", c + " " + num(i));
+        now.tabIndex = -1;
+        const prev = button("前", () => move(-1)),
+          next = button("次", () => move(1));
+        prev.disabled = pos === 0;
+        next.disabled = pos === opts.length - 1;
+        body.append(now, prev, next);
         v.onkeydown = (e) => {
+          if (e.key === "Escape") return;
           e.stopPropagation();
           if (e.target instanceof HTMLInputElement) return;
+          if (e.repeat) {
+            e.preventDefault();
+            return;
+          }
           if (e.key === "ArrowLeft") move(-1);
           if (e.key === "ArrowRight") move(1);
         };
@@ -991,7 +929,7 @@ export function study(
             previous?.revision === q.revision ? previous : undefined,
           );
           now.focus();
-          v.scrollTop = 0;
+          v.scrollIntoView({ block: "nearest" });
           return;
         } else {
           const t = el("div");
@@ -1064,6 +1002,7 @@ export function study(
             answers.querySelector(".current")?.classList.remove("current");
             b.classList.add("current");
           });
+          b.classList.add("map-answer");
           answers.append(b);
         }
         answers.append(
@@ -1076,20 +1015,12 @@ export function study(
         if (a)
           answers.append(button("前回の解答と解説", () => void reveal(true)));
         now.focus();
-        v.scrollTop = 0;
+        v.scrollIntoView({ block: "nearest" });
       }
+
       draw();
     }
-
-    render();
-    const first = grid.querySelector<HTMLButtonElement>("button:enabled");
-    first?.focus({ preventScroll: true });
-    if (!motionOff()) {
-      const motion = animate(d, base);
-      const resize = () => motion.finish();
-      window.addEventListener("resize", resize, { once: true });
-      motion.finished.then(() => window.removeEventListener("resize", resize));
-    }
+    return { dispose: () => stop(), closeDetail, shrink };
   }
-  return { minis, overview };
+  return { mount };
 }

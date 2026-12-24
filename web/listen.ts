@@ -12,6 +12,87 @@ type Session = {
   originals?: string[];
 };
 const abc = ["A", "B", "C"] as const;
+export function listeningConditions(
+  d: HTMLElement,
+  all: Voice[],
+  rec: Records,
+  seen: Set<string>,
+  onChange: (ids: string[], summary: string) => void,
+) {
+  const btn = (name: string, fn: () => void) => {
+    const b = document.createElement("button");
+    b.textContent = name;
+    b.onclick = fn;
+    d.append(b);
+    return b;
+  };
+  const n = document.createElement("input");
+  n.type = "number";
+  n.required = true;
+  n.min = "1";
+  n.value = localStorage.getItem("kabosu.audio.count") ?? "10";
+  n.setAttribute("aria-label", "音声問題数");
+  d.append("問題数 ", n);
+  for (const k of [5, 10, 25])
+    btn(k + "問", () => {
+      n.value = String(k);
+      update();
+    });
+  let strategy = localStorage.getItem("kabosu.audio.mode") ?? "初見優先",
+    pool: Voice[] = [];
+  const modes = ["初見優先", "弱点優先", "混合"].map((name) =>
+    btn(name, () => {
+      strategy = name;
+      update();
+    }),
+  );
+
+  const volume = document.createElement("input");
+  volume.type = "range";
+  volume.max = "1";
+  volume.step = "0.05";
+  volume.value = localStorage.getItem("kabosu.volume") ?? "0.8";
+  volume.setAttribute("aria-label", "音量");
+  volume.oninput = () => localStorage.setItem("kabosu.volume", volume.value);
+  d.append("音量 ", volume);
+  function update() {
+    modes.forEach((b) =>
+      b.classList.toggle("current", b.textContent === strategy),
+    );
+    const latest = new Map(rec.audio.map((x) => [x.id, x]));
+    function rank(q: Voice) {
+      const t = latest.get(q.id);
+      if (strategy === "弱点優先")
+        return (t && t.choice !== t.answer) || bookmark(rec, q) ? 0 : 1;
+      return strategy === "混合" ? 0 : Number(seen.has(q.id));
+    }
+    pool = all
+      .map((q) => ({ q, rank: rank(q), sort: Math.random() }))
+      .sort((a, b) => a.rank - b.rank || a.sort - b.sort)
+      .slice(0, n.valueAsNumber)
+      .map((x) => x.q);
+    const fresh = pool.filter((q) => !seen.has(q.id)).length;
+    const summary =
+      pool.length +
+      "問　初見 " +
+      fresh +
+      "　既出 " +
+      (pool.length - fresh) +
+      "　最大 " +
+      all.length +
+      " 問";
+    if (n.validity.valid && pool.length) {
+      localStorage.setItem("kabosu.audio.count", n.value);
+      localStorage.setItem("kabosu.audio.mode", strategy);
+    }
+    onChange(
+      pool.map((q) => q.id),
+      summary,
+    );
+  }
+  n.oninput = update;
+  return update;
+}
 export async function listen(
   all: Voice[],
   rec: Records,
@@ -19,6 +100,8 @@ export async function listen(
   db: IDBPDatabase,
   home: () => void,
   delay: number[],
+  ids: string[],
+  previous = false,
 ) {
   async function savePair(records: Records, next: Session | undefined) {
     const tx = db.transaction("data", "readwrite");
@@ -39,7 +122,7 @@ export async function listen(
       throw error;
     }
   }
-  let sample: AudioContext | undefined;
+
   const d = document.createElement("dialog");
   d.className = "viewer";
   document.body.append(d);
@@ -69,10 +152,6 @@ export async function listen(
     back: (() => void) | undefined,
     stop = () => {};
   function clear() {
-    if (sample) {
-      void sample.close();
-      sample = undefined;
-    }
     epoch++;
     stop();
     stop = () => {};
@@ -124,88 +203,6 @@ export async function listen(
       wait: null,
       version: q.audio.version,
     };
-  }
-  function setup() {
-    clear();
-    paused = false;
-    add("Part 2　音声演習");
-    const n = document.createElement("input");
-    n.type = "number";
-    n.min = "1";
-    n.value = localStorage.getItem("kabosu.audio.count") ?? "10";
-    n.setAttribute("aria-label", "音声問題数");
-    d.append(n);
-    for (const k of [5, 10, 25])
-      btn(k + "問", () => {
-        n.value = String(k);
-        update();
-      });
-    let strategy = localStorage.getItem("kabosu.audio.mode") ?? "初見優先",
-      pool: Voice[] = [];
-    const modes = ["初見優先", "弱点優先", "混合"].map((name) =>
-      btn(name, () => {
-        strategy = name;
-        update();
-      }),
-    );
-    const desc = add("");
-    const volume = document.createElement("input");
-    volume.type = "range";
-    volume.max = "1";
-    volume.step = "0.05";
-    volume.value = localStorage.getItem("kabosu.volume") ?? "0.8";
-    volume.setAttribute("aria-label", "音量");
-    volume.oninput = () => localStorage.setItem("kabosu.volume", volume.value);
-    d.append(volume);
-    btn("音量確認", () => {
-      sample ??= new AudioContext();
-      const osc = sample.createOscillator(),
-        gain = sample.createGain();
-      gain.gain.value =
-        0.04 * Number(localStorage.getItem("kabosu.volume") ?? "0.8");
-      osc.connect(gain).connect(sample.destination);
-      osc.start();
-      osc.stop(sample.currentTime + 0.35);
-    });
-
-    const start = btn("音声を開始", () => {
-      localStorage.setItem("kabosu.audio.count", n.value);
-      localStorage.setItem("kabosu.audio.mode", strategy);
-      begin(pool.map((q) => q.id));
-    });
-    function update() {
-      modes.forEach((b) =>
-        b.classList.toggle("current", b.textContent === strategy),
-      );
-      const latest = new Map(rec.audio.map((x) => [x.id, x]));
-      function rank(q: Voice) {
-        const t = latest.get(q.id);
-        if (strategy === "弱点優先")
-          return (t && t.choice !== t.answer) || bookmark(rec, q) ? 0 : 1;
-        return strategy === "混合" ? 0 : Number(seen.has(q.id));
-      }
-      pool = all
-        .map((q) => ({ q, rank: rank(q), sort: Math.random() }))
-        .sort((a, b) => a.rank - b.rank || a.sort - b.sort)
-        .slice(0, n.valueAsNumber)
-        .map((x) => x.q);
-      const fresh = pool.filter((q) => !seen.has(q.id)).length;
-      desc.textContent =
-        pool.length +
-        "問　初見 " +
-        fresh +
-        "　既出 " +
-        (pool.length - fresh) +
-        "　最大 " +
-        all.length +
-        " 問";
-      start.disabled = !pool.length || !n.validity.valid;
-    }
-    n.oninput = update;
-    update();
-    const recent = rec.audio.at(-1);
-    if (recent) btn("前回の結果", () => finish(recent.sessionId));
-    btn("戻る", leave);
   }
   function begin(ids: string[], originals?: string[]) {
     const sessionId = crypto.randomUUID();
@@ -302,7 +299,7 @@ export async function listen(
       btn("中断を解除", async () => {
         await db.delete("data", "listen");
         session = undefined;
-        setup();
+        leave();
       });
       return;
     }
@@ -480,7 +477,7 @@ export async function listen(
         if (t.choice) {
           const remaining = 800 - elapsed(s);
           if (remaining <= 0) {
-            t.wait = 0;
+            t.wait = Math.round(elapsed(s));
             void commit();
             return;
           }
@@ -693,5 +690,6 @@ export async function listen(
     if (originals) choose(source);
   }
   if (session) hold("中断した音声演習");
-  else setup();
+  else if (previous && rec.audio.length) finish(rec.audio.at(-1)!.sessionId);
+  else begin(ids);
 }

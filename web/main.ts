@@ -1,8 +1,8 @@
 import {clearSelection,study,card,spoken,records,audioBook,type Item,type Records} from "./study"
-import {listen} from "./listen"
+import {listen,listeningConditions} from "./listen"
 import icon from "./kabosu.webp?inline";
 import { followSystem, setMotion, decision, beforeHome, enterStudy, fillResults, guide } from "./motion";
-import { volume, skillName, drawShelf, status } from "./shelf";
+import { volume, skillName, status } from "./shelf";
 import { catalog, mergeBooks } from "./bundled";
 import { openDB } from "idb";
 import {
@@ -67,14 +67,9 @@ async function present(q: Item, path: string) {
   }
   await persist();
   if (path !== "閲覧") return;
-  const fresh = main.querySelector("#fresh");
-  if (fresh)
-    fresh.textContent = String(pool().filter((q) => !seen.has(q.id)).length);
-  main.querySelectorAll<HTMLElement>(".mini i").forEach((x) => {
-    if (x.dataset.id === q.id && x.classList.contains("empty"))
-      x.classList.add("viewed");
-  });
+  refreshCounts();
 }
+let refreshCounts=()=>{},disposeMap=()=>{},closeMap=()=>false;
 const cfg = (await get("settings")) ?? {
   count: 10,
   strategy: "混合",
@@ -178,6 +173,7 @@ function btn(label: string, fn: Action, key = "", cls = "") {
   );
 }
 function clear() {
+  disposeMap();disposeMap=()=>{};closeMap=()=>false;
   main.className = "";
   actions = [];
   hot.clear();
@@ -195,6 +191,12 @@ document.onclick = (e) => {
 };
 document.onkeydown = (e) => {
   if(document.querySelector("dialog.viewer[open]"))return
+  if(e.key==="Escape" && !e.repeat && !e.isComposing && main.classList.contains("home")){
+    if(!main.querySelector(".map-detail") && main.querySelector("#conditions:not([hidden])")){main.querySelector<HTMLButtonElement>(".conditions-toggle")?.click();return}
+    if((main.querySelector(".map-detail")&&window.history.state?.viewer)||(cfg.volume&&window.history.state?.zoom)){e.preventDefault();window.history.back();return}
+    if(closeMap()){e.preventDefault();return}
+  }
+  if(main.querySelector(".map-detail"))return
   const el = e.target as HTMLElement;
   if (
     e.isComposing ||
@@ -278,74 +280,119 @@ function select(label: string, k: string, values: (string | number)[]) {
     "</select></label>"
   );
 }
-function home() {
+const mapView = { select: false, filter: "" };
+let zoomOrigin: { part: number; name: string; y: number } | undefined;
+function home(conditions = false) {
   const settle = beforeHome(main);
   clear();
-  if(run)sessionStorage.setItem("kabosu-ended",run.id)
+  if (run) sessionStorage.setItem("kabosu-ended", run.id);
   run = undefined;
   save();
+  if (cfg.part === 2 && localStorage.getItem("kabosu.audio") === "off") {
+    cfg.part = 0;
+    cfg.volume = "";
+  }
   const all = available(),
     p = pool(),
-    a = active(),
-    fresh = p.filter((q) => !seen.has(q.id)).length;
+    a = active();
   main.className = "home";
   const latest = new Map(a.map((x) => [x.itemId, x]));
-  const parts = [5, 6, ...(all.some((q) => q.group.part === 7) ? [7] : [])];
+  const audioEnabled = localStorage.getItem("kabosu.audio") !== "off";
+  const parts = [
+    ...(audioEnabled ? [2] : []),
+    5,
+    6,
+    ...(all.some((q) => q.group.part === 7) ? [7] : []),
+  ];
   const shown = all.filter((q) => !cfg.part || q.group.part === cfg.part);
-  const groups = [...buckets(shown, volume).entries()];
- const audio=localStorage.getItem("kabosu.audio")==="off"?[]:spoken(voices)
- const assigned = new Set([...order.values()].flat());
- for (const q of [...questions.values(), ...audio]) {
-   const c = card(q);
-   if (!order.has(c)) order.set(c, []);
-   const ids = order.get(c)!;
-   if (!assigned.has(q.id)) {
-     ids.push(q.id);
-     assigned.add(q.id);
-   }
- }
- if ([...order.values()].some((ids) => ids.length))
-   void db.put("data", [...order], "order").catch(report);
- const browser = study(
-   [...all, ...audio],
-   order,
-   latest,
-   seen,
-   rec,
-   present,
-   persist,
-   sentence,
- );
- const browse = localStorage.getItem("kabosu.slots") !== "off";
- const listening = audio.length;
 
- const scope = (part: number, book = "") => {
-   cfg.part = part;
-   cfg.volume = book;
-   cfg.skill = "";
-   storeSettings();
-   home();
- };
- const count = (qs: Question[]) =>
-   qs.filter((q) => latest.has(q.id)).length + " / " + qs.length;
- const selected = shown.filter((q) => volume(q) === cfg.volume);
- const skillIds = [
-   ...new Set((selected.length ? selected : shown).map((q) => q.skillId)),
- ];
- const bySkill = buckets(
-   all.filter((q) => q.group.part === 5),
-   (q) => q.skillId,
- );
- const inventory = [...bySkill]
-   .map(([id, qs]) => ({
-     id,
-     n: qs.length,
-     f: new Set(qs.map((q) => q.familyId ?? q.id)).size,
-     u: qs.filter((q) => !seen.has(q.id)).length,
-   }))
-   .sort((a, b) => a.f - b.f || a.n - b.n);
-  const title =
-    cfg.strategy === "分野指定" && cfg.skill
+  const audio = audioEnabled ? spoken(voices) : [];
+  const assigned = new Set([...order.values()].flat());
+  for (const q of [...questions.values(), ...audio]) {
+    const c = card(q);
+    if (!order.has(c)) order.set(c, []);
+    const ids = order.get(c)!;
+    if (!assigned.has(q.id)) {
+      ids.push(q.id);
+      assigned.add(q.id);
+    }
+  }
+  if ([...order.values()].some((ids) => ids.length))
+    void db.put("data", [...order], "order").catch(report);
+  const browser = study(
+    [...all, ...audio],
+    order,
+    latest,
+    seen,
+    rec,
+    present,
+    persist,
+    sentence,
+  );
+  const browse = localStorage.getItem("kabosu.slots") !== "off";
+  const listening = cfg.part === 2;
+  const scopeItems: Item[] = listening
+    ? audio
+    : !cfg.part && !cfg.volume && !cfg.skill
+      ? [...p, ...audio]
+      : p;
+  const answered = new Set([...latest.keys(), ...rec.audio.map((t) => t.id)]);
+  let audioIds: string[] = [];
+  const addBook = () =>
+    foot.querySelector<HTMLInputElement>("input[type=file]")?.click();
+  const startAudio = (previous = false) => {
+    if (
+      !previous &&
+      !main
+        .querySelector<HTMLInputElement>(".sound-options input")
+        ?.reportValidity()
+    )
+      return;
+    if (main.querySelector(".map-detail")) closeMap();
+    if (audioIds.length)
+      void listen(
+        audio,
+        rec,
+        seen,
+        db,
+        () => home(),
+        cfg.delay,
+        audioIds,
+        previous,
+      );
+  };
+
+  const scope = (part: number, book = "") => {
+    if (!book) {
+      zoomOrigin = undefined;
+      if (window.history.state?.zoom || window.history.state?.viewer)
+        window.history.replaceState(null, "");
+    }
+    cfg.part = part;
+    cfg.volume = book;
+    cfg.skill = "";
+    storeSettings();
+    home();
+  };
+  const selected = shown.filter((q) => volume(q) === cfg.volume);
+  const skillIds = [
+    ...new Set((selected.length ? selected : shown).map((q) => q.skillId)),
+  ];
+  const bySkill = buckets(
+    all.filter((q) => q.group.part === 5),
+    (q) => q.skillId,
+  );
+  const inventory = [...bySkill]
+    .map(([id, qs]) => ({
+      id,
+      n: qs.length,
+      f: new Set(qs.map((q) => q.familyId ?? q.id)).size,
+      u: qs.filter((q) => !seen.has(q.id)).length,
+    }))
+    .sort((a, b) => a.f - b.f || a.n - b.n);
+  const title = listening
+    ? "応答問題"
+    : cfg.strategy === "分野指定" && cfg.skill
       ? skillName(cfg.skill)
       : cfg.volume ||
         (cfg.part === 5
@@ -368,97 +415,75 @@ function home() {
         ),
       )
       .join("") +
-    "</nav><small>" +
-    count(shown) +
-    " 問</small>"+(browse?btn("全体",browser.overview):"")+"</div>" +
+    '</nav><small id="total">' +
+    scopeItems.filter((q) => answered.has(q.id)).length +
+    " / " +
+    scopeItems.length +
+    " 問</small></div>" +
     '<div class="desk"><div><h2>' +
     esc(title) +
-    '</h2><small>未見 <span id="fresh">' +
-    fresh +
-    "</span> 問</small></div><div>" +
-    '<nav class="start">' +
+    '</h2><small>未見 <span id="fresh"></span> 問</small></div>' +
+    (listening && !audio.length
+      ? '<div class="empty-audio">音声教材が未登録です。' +
+        btn("教材を追加", addBook) +
+        "</div>"
+      : '<nav class="launch">' +
+        (listening
+          ? btn("通常演習　Enter", () => startAudio(), "enter", "primary")
+          : p.length
+            ? btn("通常演習　Enter", () => begin("通常"), "enter", "primary") +
+              btn("実戦演習", () => begin("実戦"))
+            : "この範囲の教材はありません") +
+        btn("条件", toggleConditions, "", "conditions-toggle") +
+        "</nav>") +
+    '</div><small id="set-summary"></small>' +
+    '<div id="conditions" ' +
+    (conditions ? "" : "hidden") +
+    '><nav class="start" ' +
+    (listening ? "hidden" : "") +
+    ">" +
     '<div class="count-control"><span>問題数</span><div class="count-options">' +
-    [5, 10, 30].map((n) => btn(String(n), () => setCount(n), "", "count-preset count-" + n)).join("") +
+    [5, 10, 30]
+      .map((n) =>
+        btn(String(n), () => setCount(n), "", "count-preset count-" + n),
+      )
+      .join("") +
     '<input id="count" aria-label="指定問題数" type="number" min="1" max="9999" placeholder="無制限" value="' +
-    (cfg.count || "") + '"' + (cfg.count ? " required" : "") + ">" +
+    (cfg.count || "") +
+    '"' +
+    (cfg.count ? " required" : "") +
+    ">" +
     btn("無制限", () => setCount(0), "", "count-preset count-0") +
     "</div></div>" +
     '<label>1問の目標（秒） <input id="goal" type="number" min="1" max="9999" placeholder="例 20" value="' +
-    (cfg.secondsPerQuestion || "") + '"></label>' +
+    (cfg.secondsPerQuestion || "") +
+    '"></label>' +
     select("出題順", "strategy", ["初見優先", "弱点優先", "分野指定", "混合"]) +
     (cfg.strategy === "分野指定"
       ? select("技能", "skill", ["", ...skillIds])
       : "") +
-    '</nav><nav class="launch">' +
-    (p.length
-      ? btn("通常演習　Enter", () => begin("通常"), "enter", "primary") +
-        btn("実戦演習", () => begin("実戦"))
-      : "この範囲の教材はありません") +
-    (listening?btn("Part 2　応答問題",()=>listen(audio,rec,seen,db,home,cfg.delay)):localStorage.getItem("kabosu.audio")==="off"?"":btn("Part 2　教材を追加",()=>foot.querySelector<HTMLInputElement>("input[type=file]")?.click()))+
-    '</nav><small class="hint">通常は毎問判定、実戦は最後にまとめて採点。解説は終了後の復習で確認できます。</small>' +
-    (selected.length && skillIds.length > 1 && cfg.part !== 6
-      ? '<div class="skills">' +
-        skillIds
-          .map((id) =>
-            btn(
-              esc(skillName(id)) +
-                "<small>" +
-                count(selected.filter((q) => q.skillId === id)) +
-                "</small>",
-              () => {
-                cfg.skill = cfg.skill === id ? "" : id;
-                cfg.strategy = "分野指定";
-                storeSettings();
-                home();
-              },
-              "",
-              cfg.strategy === "分野指定" && cfg.skill === id ? "current" : "",
-            ),
-          )
-          .join("") +
-        "</div>"
-      : '<div class="matrix" aria-label="直近の解答">' +
-        p
-          .map((q) => '<i class="' + status(latest.get(q.id)) + '"></i>')
-          .join("") +
-        "</div>") +
-    "</div></div>" +
-    '<div class="shelf">' +
-    groups
-      .map(([name, qs]) =>
-        '<section class="bookcard">'+btn(
-          "<strong>" +
-            esc(name) +
-            '</strong><small>' +
-            (cfg.volume === name ? '<i class="rail" aria-hidden="true"></i>' : "") +
-            count(qs) +
-            "</small>",
-          () => scope(cfg.part, cfg.volume === name ? "" : name),
-          "",
-          "cover" + (cfg.volume === name ? " current" : ""),
-        )+'<div class="minirow"></div></section>',
-      )
-      .join("") +
-    (listening?'<section class="bookcard"><strong>Part 2</strong><div class="minirow"></div></section>':"")+"</div>" +
-    '<div class="row lower">'  +
+    '</nav><nav class="sound-options" ' +
+    (listening ? "" : "hidden") +
+    "></nav></div>" +
+    (browse ? '<section id="atlas" aria-label="問題マップ"></section>' : "") +
+    '<div class="row lower">' +
     btn("学習記録", analysis) +
+    (listening && rec.audio.length
+      ? btn("前回の結果", () => startAudio(true))
+      : "") +
     "<small>" +
-    (dev
-      ? "開発専用 ・ 正式収録 0 問"
-      : fresh < cfg.count || !cfg.count
-        ? "未見不足時は既出を含めて継続します。"
-        : "") +
+    (dev ? "開発専用 ・ 正式収録 0 問" : "") +
     "</small></div>" +
     "<details><summary>設定・教材情報</summary>" +
     "<p>" +
-    [...books,...voices].map((b) => esc(b.id) + " v" + b.version).join(" / ") +
+    [...books, ...voices].map((b) => esc(b.id) + " v" + b.version).join(" / ") +
     "　除外 " +
     blocked.length +
     " 問</p>" +
     "初見（類題を除く）　" +
     stats(a.filter((x) => x.first && x.mode !== "類題")) +
     "<br>既出　" +
-    stats(a.filter((x) => x.first===false)) +
+    stats(a.filter((x) => x.first === false)) +
     "<p>フィードバック時間</p><nav>" +
     ["正解", "誤答", "保留"]
       .map(
@@ -470,29 +495,115 @@ function home() {
           '"> ms</label>',
       )
       .join("") +
-    '</nav><p>' +
+    "</nav><p>" +
     select("アニメーション", "motion", ["システムに従う", "オン", "オフ"]) +
     '<small id="motion-state" role="status"></small></p>' +
     '<div class="reset-row">' +
     btn("学習状況をリセット", resetLearning, "", "reset") +
-    "</div>"+(inventory.length?"<section class=inventory><h3>Part 5 技能別の問題数</h3>"+inventory.map(x=>"<p>"+esc(skillName(x.id))+"　"+x.n+" 問・"+x.f+" 系列・未見 "+x.u+"</p>").join("")+"</section>":"")+"</details>";
+    "</div>" +
+    (inventory.length
+      ? "<section class=inventory><h3>Part 5 技能別の問題数</h3>" +
+        inventory
+          .map(
+            (x) =>
+              "<p>" +
+              esc(skillName(x.id)) +
+              "　" +
+              x.n +
+              " 問・" +
+              x.f +
+              " 系列・未見 " +
+              x.u +
+              "</p>",
+          )
+          .join("") +
+        "</section>"
+      : "") +
+    "</details>";
   setMotion(cfg.motion);
+  const panel = main.querySelector<HTMLElement>("#conditions")!;
+  const trigger = main.querySelector<HTMLButtonElement>(".conditions-toggle");
+  function toggleConditions() {
+    if (!panel.hidden && panel.querySelector("input:invalid")) {
+      panel.querySelector<HTMLInputElement>("input:invalid")!.reportValidity();
+      return;
+    }
+    panel.hidden = !panel.hidden;
+    trigger?.setAttribute("aria-expanded", String(!panel.hidden));
+  }
+  trigger?.setAttribute("aria-controls", "conditions");
+  trigger?.setAttribute("aria-expanded", String(!panel.hidden));
   main
-    .querySelectorAll(".cover")
+    .querySelectorAll(".parts button")
     .forEach((b) =>
       b.setAttribute("aria-pressed", String(b.classList.contains("current"))),
     );
-  main.querySelectorAll(".parts button").forEach((button) =>
-    button.setAttribute("aria-pressed", String(button.classList.contains("current"))),
-  );
-  if(browse)main.querySelectorAll(".minirow").forEach((box,i)=>browser.minis(groups[i]?.[0]??"Part 2",box))
- settle();
-  drawShelf(
-    main,
-    groups.map(([, qs]) => qs),
-    latest,
-    p,
-  );
+  let updateAudio = () => {};
+  refreshCounts = () => {
+    if (!main.querySelector("#fresh")) return;
+    updateAudio();
+    main.querySelector("#fresh")!.textContent = String(
+      scopeItems.filter((q) => !seen.has(q.id)).length,
+    );
+    main
+      .querySelectorAll<HTMLElement>(".cell.empty")
+      .forEach((b) => b.classList.toggle("viewed", seen.has(b.dataset.id!)));
+  };
+  if (listening && audio.length) {
+    updateAudio = listeningConditions(
+      main.querySelector(".sound-options")!,
+      audio,
+      rec,
+      seen,
+      (ids, summary) => {
+        audioIds = ids;
+        main.querySelector("#set-summary")!.textContent = summary;
+      },
+    );
+  }
+  if (browse) {
+    const map = browser.mount(
+      main.querySelector("#atlas")!,
+      new Set(scopeItems.map((q) => q.id)),
+      cfg.volume,
+      audioEnabled,
+      (part, name) => {
+        zoomOrigin = { part: cfg.part, name, y: scrollY };
+        scope(part, name);
+        const region = main.querySelector<HTMLElement>(".zoomed .map-grid");
+        region
+          ?.querySelector<HTMLElement>("button:enabled")
+          ?.focus({ preventScroll: true });
+        window.scrollTo(0, 0);
+      },
+      () => {
+        const origin = zoomOrigin;
+        scope(origin?.part ?? 0);
+        const target = Array.from(
+          main.querySelectorAll<HTMLElement>(".district-title"),
+        ).find((b) => b.dataset.name === origin?.name);
+        window.scrollTo(0, origin?.y ?? 0);
+        target?.focus({ preventScroll: true });
+      },
+      () => scope(2),
+      refreshCounts,
+      addBook,
+      mapView,
+    );
+    disposeMap = map.dispose;
+    closeMap = () => {
+      if (map.closeDetail()) return true;
+      if (cfg.volume) return map.shrink();
+      if (!panel.hidden) {
+        toggleConditions();
+        trigger?.focus();
+        return true;
+      }
+      return false;
+    };
+  }
+  refreshCounts();
+  settle();
   const countInput = main.querySelector<HTMLInputElement>("#count")!;
   const goal = main.querySelector<HTMLInputElement>("#goal")!;
   function markCount(n: number) {
@@ -531,7 +642,7 @@ function home() {
       }
     };
   }
-  main.querySelectorAll("select").forEach(
+  main.querySelectorAll<HTMLSelectElement>(".start select,#motion").forEach(
     (el) =>
       (el.onchange = () => {
         cfg[el.id] = el.id === "part"
@@ -543,10 +654,10 @@ function home() {
           setMotion(cfg.motion);
           return;
         }
-        home();
+        home(true);
       }),
   );
-  main.querySelectorAll<HTMLInputElement>("details input").forEach(
+  main.querySelectorAll<HTMLInputElement>("main > details input").forEach(
     (el, i) =>
       (el.onchange = () => {
         el.value = String(
@@ -728,7 +839,7 @@ async function resetLearning() {
     history = [];
     blocked = [];
     rec={shown:[],practice:[],audio:[]};
-    clearSelection();
+    clearSelection();mapView.select=false;mapView.filter=""
     seen.clear();
     run = undefined;
     home();
@@ -893,7 +1004,7 @@ function leaveSet() {
 }
 document.querySelector<HTMLButtonElement>("#logo")!.onclick = leaveSet;
 window.addEventListener("popstate", () => {
-  if (!run && main.classList.contains("home")) return;
+  if (!run && main.classList.contains("home")) {if(!document.querySelector("dialog[open]"))closeMap();return;}
   if (main.classList.contains("review")) hot.get("escape")?.();
   else if (run?.phase === "quiz") pause();
   else if (run?.phase === "check") paused();

@@ -30,7 +30,6 @@ export function beforeHome(root: HTMLElement) {
   if (!desk && !returning) return () => {};
   const height = desk?.getBoundingClientRect().height;
   const label = desk?.firstElementChild?.textContent;
-  const from = root.querySelector(".current .rail")?.getBoundingClientRect();
   return () => {
     if (returning) {
       reveal(root.querySelector(".desk"), 155);
@@ -39,7 +38,6 @@ export function beforeHome(root: HTMLElement) {
     const next = root.querySelector<HTMLElement>(".desk")!;
     if (label === next.firstElementChild?.textContent) return;
     reveal(next.firstElementChild, 230, 0.1);
-    reveal(next.querySelector(".skills,.matrix"), 260, 0.1);
     const end = next.getBoundingClientRect().height;
     if (height && height !== end)
       next.animate(
@@ -49,19 +47,6 @@ export function beforeHome(root: HTMLElement) {
         ],
         { duration: 255, easing: ease },
       );
-    const rail = root.querySelector(".current .rail");
-    if (!rail) return;
-    const to = rail.getBoundingClientRect();
-    // The shelf already moves vertically with the expanding desk.
-    const dx = from ? from.left - to.left : 0;
-    const dy = from ? from.top - to.top : 0;
-    rail.animate(
-      [
-        { transform: from ? `translate(${dx}px,${dy}px)` : "scaleX(0)" },
-        { transform: "none" },
-      ],
-      { duration: 300, easing: ease },
-    );
   };
 }
 
