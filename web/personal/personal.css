@@ -1,0 +1,193 @@
+dialog.viewer.lr {
+  background: var(--bg);
+  width: 100vw;
+  height: 100vh;
+  border: 0;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  inset: 0;
+  outline: none;
+}
+.lr > section {
+  width: min(90%, 1180px);
+  margin: 0 auto;
+  padding: 26px 0 60px;
+}
+.lr nav {
+  margin: 10px 0;
+  gap: 6px;
+}
+.lr button {
+  margin: 0;
+  min-height: 38px;
+}
+.lr .primary {
+  background: var(--green);
+  color: var(--bg);
+}
+.lr .primary:hover {
+  background: #acd5bc;
+  color: var(--bg);
+}
+.lr button:disabled {
+  opacity: 0.38;
+}
+.lr .row {
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.lr .row small {
+  margin-left: auto;
+}
+.lr .split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 4vw;
+  align-items: start;
+}
+.lr .solo {
+  max-width: 770px;
+  margin: 5vh auto 0;
+}
+.lr .lr-doc {
+  font:
+    18px/1.65 "Segoe UI",
+    sans-serif;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin-bottom: 25px;
+}
+.lr img {
+  display: block;
+  max-width: 100%;
+  max-height: 58vh;
+  object-fit: contain;
+  margin: auto;
+}
+.lr .material {
+  position: sticky;
+  top: 12px;
+  max-height: 81vh;
+  overflow-y: auto;
+  padding-right: 12px;
+}
+.lr .prompt {
+  font-size: 21px;
+  line-height: 1.55;
+  margin: 12px 0 22px;
+}
+.lr button.opt {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border-top: 1px solid var(--line);
+  padding: 13px 6px;
+  font-size: 18px;
+}
+.lr button.opt:hover,
+.lr .selected {
+  background: #1d211f;
+}
+.lr .opt b {
+  color: #aaa;
+  display: inline-block;
+  min-width: 2em;
+}
+.lr .rail {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 18px 0;
+}
+.lr .rail button {
+  background: #191919;
+  color: #bbb;
+}
+.lr .rail .hit,
+.lr .hit {
+  color: var(--green);
+}
+.lr .rail .miss,
+.lr .miss {
+  color: var(--red);
+}
+.lr .rail .held,
+.lr .held {
+  color: var(--yellow);
+}
+.lr .rail button.marked {
+  border-bottom: 2px solid var(--yellow);
+}
+.lr .rail button.seen {
+  border: 1px solid #777;
+}
+.lr details {
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+}
+.lr summary {
+  font-size: 15px;
+  cursor: pointer;
+  margin-bottom: 12px;
+}
+.lr .lesson {
+  margin-top: 22px;
+  font-size: 16px;
+}
+.lr .lesson h3 {
+  font-size: 17px;
+  margin: 12px 0;
+}
+.lr .lesson p {
+  white-space: pre-line;
+}
+.lr .script-line {
+  display: block;
+  text-align: left;
+  padding: 8px 4px;
+  width: 100%;
+  font-size: 17px;
+}
+.lr .script-line small {
+  display: block;
+  margin-top: 6px;
+}
+.lr .bar {
+  height: 3px;
+  background: var(--green);
+  transform-origin: left;
+  margin: 12px 0;
+}
+.lr .late {
+  color: var(--red);
+}
+.lr .bar.late {
+  background: var(--red);
+}
+.lr mark {
+  color: var(--green);
+  background: #20332a;
+  padding: 0 3px;
+}
+.lr [hidden] {
+  display: none !important;
+}
+.lr .err {
+  color: var(--red);
+}
+@media (max-width: 850px) {
+  .lr .split {
+    display: block;
+  }
+  .lr .material {
+    position: static;
+    max-height: 40vh;
+    margin-bottom: 20px;
+  }
+  .lr .lr-doc {
+    font-size: 16px;
+  }
+}

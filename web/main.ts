@@ -132,6 +132,17 @@ if (!dev && !(import.meta.env.DEV && import.meta.env.VITE_EMPTY_TEST === "1")) {
     materialError = "教材の自動更新を見送りました。 " + String(error);
   }
 }
+const personal = import.meta.env.MODE === "personal" ? await import("./personal/app") : undefined;
+let personalPack: import("./personal/pack").Pack | undefined;
+if (personal) {
+  try {
+    const loaded = await personal.load(db, voices, new Set(questions.keys()));
+    personalPack = loaded.pack;
+    voices = loaded.voices;
+  } catch (e) {
+    materialError = "個人教材を更新できませんでした。 " + String(e);
+  }
+}
 const main = document.querySelector("main")!,
   foot = document.querySelector("footer")!,
   notice = document.querySelector<HTMLElement>("#notice")!;
@@ -409,6 +420,9 @@ function home(conditions = false) {
               : "全教材");
   main.innerHTML =
     '<div class="row parts"><nav aria-label="出題範囲">' +
+    (personal && personalPack ? btn("個人教材", () => {
+      void personal.openStudy(db, personalPack!, () => scope(2), cfg.delay).catch(report);
+    }, "p", "primary") : "") +
     btn("すべて", () => scope(0), "", !cfg.part ? "current" : "") +
     parts
       .map((part) =>
