@@ -57,8 +57,8 @@ class AcceptanceTest {
         val day = snapshot.day("2026-12-11")
         assertEquals(100, day.am_answered)
         assertEquals(100, day.pm_answered)
-        assertEquals(20, day.am_new)
-        assertEquals(40, day.new_introduced)
+        assertEquals(100, day.am_new)
+        assertEquals(200, day.new_introduced)
         assertTrue(day.quota_met)
         assertEquals(200, snapshot.progress.values.sumOf { it.total_answered })
     }
@@ -71,27 +71,32 @@ class AcceptanceTest {
         assertEquals(listOf(weak, old, id), start(snapshot).slots.take(3).map { it.id })
     }
 
-    @Test fun acceptance03RelativeRetry() {
-        val empty = Snapshot()
-        val first = start(empty)
-        val wrong = answer(empty, first, Answer.WRONG)
-        val retryIndex = wrong.session.slots.indexOfFirst { it.id == id && it.retry }
-        assertTrue(retryIndex in 3..5)
-        assertNotEquals(wrong.session.results.single().question.format, wrong.session.slots[retryIndex].format)
-        var turn = wrong
-        while (turn.session.results.size < retryIndex) turn = answer(turn.snapshot, turn.session)
-        turn = answer(turn.snapshot, turn.session, Answer.WRONG)
-        assertEquals(1, turn.session.slots.count { it.id == id && it.retry })
-        assertTrue(turn.snapshot.carry.none { it.sense_id == id })
-        at("2026-12-12T08:00:00+09:00")
-        assertEquals(id, start(turn.snapshot).slots.first().id)
+    @Test fun acceptance03RetrySurvivesUntilSeparatedByOtherQuestions() {
+        val wrong = answer(Snapshot(), start(Snapshot()), Answer.WRONG)
+        var state = wrong.snapshot
+        assertEquals(listOf(id), state.carry.map { it.sense_id })
+        repeat(2) {
+            var next = start(state)
+            assertTrue(next.slots.none { it.id == id })
+            while (!next.done) {
+                val turn = answer(state, next)
+                state = turn.snapshot
+                next = turn.session
+            }
+        }
+        val review = start(state)
+        assertEquals(id, review.slots.first().id)
+        state = answer(state, review).snapshot
+        assertTrue(state.carry.isEmpty())
+        assertEquals(State.weak, state.progress(id).state)
+        assertEquals("2026-12-12", state.progress(id).due_date)
     }
 
     @Test fun acceptance04QuotaCalendarAndCountedAnswers() {
         at("2026-12-11T11:59:59+09:00")
         val snapshot = answer(Snapshot(), start(Snapshot(), options.copy(mode = Mode.CARD)), Answer.CARD_KNOWN).snapshot
         assertTrue(snapshot.daily.isEmpty())
-        assertEquals(100, engine.eligible(snapshot, options).size)
+        assertEquals(1000, engine.eligible(snapshot, options).size)
         assertTrue(snapshot.daily.isEmpty())
         val morning = start(snapshot)
         at("2026-12-11T12:00:00+09:00")
@@ -110,7 +115,7 @@ class AcceptanceTest {
         var snapshot = Snapshot(progress = curriculum.byId.keys.associateWith {
             Progress(it, State.learning, interval_days = 3, due_date = "2026-12-14")
         })
-        var session = start(snapshot, options.copy(size = 100))
+        var session = start(snapshot, options.copy(size = 100, reviewStage = true))
         repeat(100) {
             val turn = answer(snapshot, session)
             snapshot = turn.snapshot
@@ -131,47 +136,36 @@ class AcceptanceTest {
         assertEquals(3, start(limited).slots.size)
     }
 
-    @Test fun acceptance06GraduationNeedsDifferentFormats() {
+    @Test fun acceptance06SameDayAndCardCannotGraduate() {
         val first = answerInFormat(Snapshot(), Format.en_ja)
         val repeated = answerInFormat(first, Format.en_ja)
         val card = answerInFormat(repeated, Format.card, Answer.CARD_KNOWN)
         assertEquals(State.learning, card.progress(id).state)
-        assertEquals(setOf(Format.en_ja), card.progress(id).fast_correct_formats)
-        assertEquals(State.graduated, answerInFormat(card, Format.cloze).progress(id).state)
+        assertEquals(first.progress(id).recall.spaced, card.progress(id).recall.spaced)
+        assertEquals(1, answerInFormat(card, Format.cloze).progress(id).recall.spaced)
         assertEquals(emptySet<Format>(), answerInFormat(card, Format.cloze, Answer.WRONG).progress(id).fast_correct_formats)
     }
 
-    @Test fun acceptance07GraduationChecks() {
-        val graduate = answerInFormat(answerInFormat(Snapshot(), Format.en_ja), Format.cloze)
-        assertEquals("2027-01-10", graduate.progress(id).confirm_due_date)
+    @Test fun acceptance07LegacyGraduationChecks() {
+        val graduate = Snapshot().withProgress(Progress(id, State.graduated, confirm_due_date = "2027-01-10"))
+        assertTrue(start(graduate).slots.none { it.id == id })
         at("2027-01-10T09:00:00+09:00")
         assertEquals(id, start(graduate).slots.first().id)
-        assertEquals("2027-04-10", answerInFormat(graduate, Format.en_ja).progress(id).confirm_due_date)
+        assertEquals("2027-03-11", answerInFormat(graduate, Format.en_ja).progress(id).confirm_due_date)
         val failed = answerInFormat(graduate, Format.en_ja, Answer.WRONG).progress(id)
-        assertEquals(State.learning, failed.state)
+        assertEquals(State.weak, failed.state)
         assertEquals(1, failed.interval_days)
         assertEquals("2027-01-11", failed.due_date)
     }
 
-    @Test fun acceptance08ChapterUnlock() {
-        fun runRound(count: Int): Snapshot {
-            var snapshot = Snapshot()
-            var session = start(snapshot, options.copy(chapter = 1, chapterTest = true))
-            assertEquals(10, session.slots.map { it.id }.distinct().size)
-            repeat(10) {
-                val turn = answer(snapshot, session, if (it < count) Answer.CORRECT else Answer.WRONG, 1000)
-                snapshot = turn.snapshot
-                session = turn.session
-            }
-            return snapshot
+    @Test fun acceptance08EveryChapterAndScopeAvailableWithoutTests() {
+        val state = Snapshot().withProgress(Progress(id, State.weak, bookmarked = true))
+        assertEquals(100, engine.eligible(state, options.copy(chapter = 10)).size)
+        assertEquals(10, start(state, options.copy(chapter = 10)).slots.size)
+        for (scope in listOf(Scope.SAVED, Scope.WEAK)) {
+            assertEquals(id, start(state, options.copy(scope = scope)).slots.single().id)
         }
-        assertEquals(setOf(1), runRound(7).unlocked)
-        val passed = runRound(8)
-        assertEquals(setOf(1, 2), passed.unlocked)
-        assertTrue(passed.progress.values.none { it.state == State.graduated })
-        assertEquals(100, engine.eligible(passed, options.copy(chapter = 2)).size)
-        assertEquals(10, engine.start(passed, options.copy(chapter = 2, chapterTest = true)).session?.slots?.size)
-        assertTrue(engine.eligible(passed, options.copy(chapter = 3)).isEmpty())
+        assertEquals(999, engine.eligible(state, options.copy(scope = Scope.NEW)).size)
     }
 
     @Test fun acceptance09FirstTimeoutGracePeriod() {
@@ -201,8 +195,8 @@ class AcceptanceTest {
             session = turn.session
         }
         assertEquals(100, positions.size)
-        assertTrue(positions.windowed(3).all { it.distinct().size > 1 })
-        assertEquals(20, snapshot.day("2026-12-11").new_introduced)
+        assertEquals((0..3).toSet(), positions.toSet())
+        assertEquals(100, snapshot.day("2026-12-11").new_introduced)
     }
 
     @Test fun acceptance11CurriculumValidation() {
@@ -264,7 +258,8 @@ class AcceptanceTest {
                     val session = Session(settings.copy(direction = format), engine.date(), true,
                         listOf(Slot(sense.sense_id, format)))
                     val question = engine.question(available, session)
-                    assertEquals(correct, question.options[question.correctIndex])
+                    assertEquals(if (question.absent) "どれでもない" else correct, question.options[question.correctIndex])
+                    assertEquals(!question.absent, correct in question.options)
                     assertEquals(4, question.options.distinct().size)
                 }
             }
@@ -291,11 +286,11 @@ class AcceptanceTest {
         val json = ProgressTransfer.export(snapshot, engine.now())
         assertEquals(snapshot, ProgressTransfer.read(json))
         assertThrows(IllegalArgumentException::class.java) {
-            ProgressTransfer.read(json.replace("\"progress_schema_version\": 1", "\"progress_schema_version\": 5"))
+            ProgressTransfer.read(json.replace("\"progress_schema_version\": 2", "\"progress_schema_version\": 5"))
         }
     }
 
-    @Test fun acceptance13LateRetriesAndOverflow() {
+    @Test fun acceptance13PendingReviewsStayWithinTheSpecifiedScope() {
         var snapshot = Snapshot()
         var session = start(snapshot)
         repeat(10) {
@@ -305,38 +300,50 @@ class AcceptanceTest {
         }
         val past = snapshot.carry.map { it.sense_id }
         assertEquals(4, past.size)
-        at("2026-12-11T12:01:00+09:00")
-        session = start(snapshot)
-        assertEquals(10, session.slots.size)
-        assertEquals(past.take(3), session.slots.take(3).map { it.id })
-        repeat(3) {
-            val turn = answer(snapshot, session)
-            snapshot = turn.snapshot
-            session = turn.session
-        }
-        assertEquals(listOf(past.last()), snapshot.carry.map { it.sense_id })
+        at("2026-12-12T12:01:00+09:00")
+        assertTrue(start(snapshot, options.copy(chapter = 3)).slots.none { it.id in past })
+        val weak = start(snapshot, options.copy(scope = Scope.WEAK))
+        assertEquals(past.toSet(), weak.slots.map { it.id }.toSet())
+        assertEquals(3, answer(snapshot, weak).snapshot.carry.size)
     }
 
-    @Test fun acceptance14SlowCorrectPreservesFastFormats() {
-        val fast = answerInFormat(Snapshot(), Format.en_ja)
-        val slow = answerInFormat(fast, Format.cloze, elapsed = 10000)
-        assertEquals(State.learning, slow.progress(id).state)
-        assertEquals(2, slow.progress(id).interval_days)
-        assertEquals(setOf(Format.en_ja), slow.progress(id).fast_correct_formats)
-        assertEquals(State.graduated, answerInFormat(slow, Format.cloze).progress(id).state)
-        assertTrue(answerInFormat(slow, Format.cloze, Answer.WRONG).progress(id).fast_correct_formats.isEmpty())
+    @Test fun acceptance14RelativePaceAndIndependentEvidence() {
+        val session = start(Snapshot(), options.copy(mode = Mode.CHOICE))
+        val question = engine.question(Snapshot(), session)
+        assertEquals(question, engine.question(Snapshot(), session))
+        val direct = question.copy(correctIndex = 0)
+        val absent = question.copy(correctIndex = 3)
+        val first = engine.answer(Snapshot(), session, direct, Answer.CORRECT, 1000, 0)
+        val none = engine.answer(Snapshot(), session, absent, Answer.CORRECT, 1000, 3)
+        assertEquals(1, none.snapshot.progress(id).recall.evidence)
+        assertEquals(3, first.snapshot.progress(id).recall.evidence)
+        assertEquals(Answer.WRONG, engine.answer(Snapshot(), session, direct, Answer.CORRECT, 1000, 3)
+            .session.results.single().answer)
+        assertEquals(Answer.UNKNOWN, answer(Snapshot(), session, Answer.UNKNOWN).session.results.single().answer)
+        assertEquals(1, first.snapshot.pace.size)
+        assertTrue(Pace(direct, first.snapshot.pace).fastMs < Pace(direct, emptyMap()).fastMs)
+        val sentence = direct.copy(format = Format.cloze)
+        assertEquals(8000L, Pace(sentence, first.snapshot.pace).fastMs)
+        val slow = answerInFormat(first.snapshot, Format.cloze, elapsed = 10000)
+        assertEquals(first.snapshot.progress(id).recall.evidence, slow.progress(id).recall.evidence)
+        at("2026-12-13T09:00:00+09:00")
+        val different = answerInFormat(first.snapshot, Format.cloze)
+        assertEquals(7, different.progress(id).recall.evidence)
     }
 
     @Test fun acceptance15TwentyQuestionsAndApportionment() {
         val snapshot = Snapshot(progress = curriculum.byId.keys.associateWith {
             Progress(it, State.learning, interval_days = 3, due_date = "2026-12-11")
         })
-        val session = start(snapshot, options.copy(size = 20))
+        // Supply enough verified exercises regardless of how ties are drawn.
+        val exerciseIds = curriculum.senses.filter { it.word_form_available }.map { it.sense_id } +
+            curriculum.senses.first { it.cloze != null && !it.word_form_available }.sense_id
+        val session = start(snapshot, options.copy(size = 20, onlyIds = exerciseIds.toSet()))
         assertEquals(mapOf(Format.en_ja to 6, Format.ja_en to 6, Format.cloze to 6, Format.word_form to 2),
             session.slots.groupingBy { it.format }.eachCount())
         assertEquals(listOf(3, 1, 3, 0), StudyEngine.apportion(listOf(4, 2, 4, 0), 7))
         val missed = answer(snapshot, session, Answer.UNKNOWN)
-        assertTrue(missed.session.slots.indexOfFirst { it.retry } in 3..5)
+        assertEquals(1, missed.snapshot.carry.size)
         assertEquals(20, missed.session.slots.size)
     }
 
@@ -354,7 +361,7 @@ class AcceptanceTest {
             assertEquals(Level.WEAK, turn.snapshot.progress(id).spectrum)
         }
         val next = answer(turn.snapshot, session)
-        assertEquals(Level.FAINT, next.snapshot.progress(id).spectrum)
+        assertEquals(Level.WEAK, next.snapshot.progress(id).spectrum)
         assertEquals(Level.WEAK, answer(next.snapshot, session, Answer.TIMEOUT, 99999).snapshot.progress(id).spectrum)
     }
 }

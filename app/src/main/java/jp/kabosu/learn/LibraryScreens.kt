@@ -17,10 +17,10 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -40,7 +40,7 @@ import jp.kabosu.engine.*
     val title = when {
         options.reviewStage -> "復習ステージ"
         options.chapter != null -> chapterName(checkNotNull(options.chapter))
-        else -> currentChapter(engine.curriculum, model.snapshot)?.let(::chapterName) ?: "学習設定"
+        else -> "学習設定"
     }
     Column(Modifier.fillMaxSize()) {
         BackTitle(title, model::back)
@@ -56,8 +56,11 @@ import jp.kabosu.engine.*
                     }
                 }
             }
-            if (defaultCard) Text("復習期限が来た語義を優先し、余った枠に新しい語義を出題します。",
-                color = SecondaryText, style = MaterialTheme.typography.bodySmall)
+            if (defaultCard) Text(
+                if (options.reviewStage) "学習済みの語義から、復習が必要なものを優先します。"
+                else "習熟度に合わせて、新しい語義と復習する語義の割合を調整します。",
+                color = SecondaryText, style = MaterialTheme.typography.bodySmall
+            )
             if (options.reviewStage) {
                 Section("習熟度")
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -111,7 +114,7 @@ import jp.kabosu.engine.*
     }
 }
 
-@Composable private fun SelectChip(
+@Composable internal fun SelectChip(
     label: String,
     selected: Boolean,
     modifier: Modifier = Modifier,
@@ -122,7 +125,8 @@ import jp.kabosu.engine.*
     Row(
         modifier.heightIn(min = 48.dp).clip(shape)
             .glassSurface(if (selected) GlassDepth.Surface else GlassDepth.Quiet, 14.dp,
-                edge = if (selected) AccentLine else Line, interactive = true)
+                edge = if (selected) AccentLine else Line, interactive = true,
+                face = if (selected) AccentWash else Deep)
             .then(if (selected && reflectSelection) Modifier.prismRim(14.dp, 1.55.dp, .84f, seed = label.hashCode()) else Modifier)
             .selectable(selected, role = Role.RadioButton, onClick = onClick)
             .padding(horizontal = 12.dp, vertical = 7.dp),
@@ -142,23 +146,24 @@ import jp.kabosu.engine.*
         Body { Title("未提供", "このチャプターの教材は今後追加されます。") }
         return
     }
+    var query by rememberSaveable(chapter) { mutableStateOf("") }
+    val matching = remember(senses, query) {
+        val key = query.trim()
+        if (key.isEmpty()) senses else senses.filter {
+            it.lemma.contains(key, true) || it.meaning_ja.contains(key) || it.phrase.en.contains(key, true) ||
+                it.word?.ja?.contains(key) == true || it.phrase.ja?.contains(key) == true
+        }
+    }
     LazyColumn(contentPadding = PaddingValues(horizontal = 20.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         item {
-            val unlocked = chapter == null || chapter in model.snapshot.unlocked
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(senses.size.toString() + " 語義" + if (unlocked) "" else "  ·  🔒 ロック中", color = SecondaryText)
-                if (unlocked) Primary("学習設定") { model.show(Page.Setup(model.preferences.options(chapter))) }
-                if (chapter != null) {
-                    OutlinedButton(onClick = { model.start(model.preferences.options(chapter).copy(chapterTest = true)) },
-                        enabled = senses.size >= 10 && !model.busy, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-                        Text("チャプター確認テスト  10問", color = SecondaryText)
-                    }
-                    Text(if (chapter == 10) "8問以上の正解で合格" else "8問以上の正解で次のチャプターを解放",
-                        color = SecondaryText, style = MaterialTheme.typography.bodySmall)
-                }
+                OutlinedTextField(query, { query = it }, Modifier.fillMaxWidth(), singleLine = true,
+                    label = { Text("単語・意味を検索") })
+                Text(matching.size.toString() + " 語義", color = SecondaryText)
+                Primary("学習設定") { model.show(Page.Setup(model.preferences.options(chapter))) }
             }
         }
-        items(senses, key = { it.sense_id }) { sense -> SenseRow(model, sense) }
+        items(matching, key = { it.sense_id }) { sense -> SenseRow(model, sense) }
     }
 }
 
@@ -301,7 +306,7 @@ import jp.kabosu.engine.*
 }
 
 @Composable private fun MasteryCard(rank: Map<Mastery, Int>) {
-    val colors = listOf(Color(0xFF49494F), Color(0xFF67676D), Color(0xFF85858D), Color(0xFFA7A7AE), Accent)
+    val colors = LocalPalette.current.mastery
     Pane {
         Section("習熟度")
         Row(Modifier.fillMaxWidth().height(8.dp).clip(CircleShape).background(Line),
@@ -340,6 +345,7 @@ internal fun duration(ms: Long): String {
     val prefs = model.preferences
     Body {
         Title("マイページ")
+        ThemeSettings(model)
         Pane {
             Section("ノルマ")
             NumberSetting("午前", prefs.morningGoal, 1..500, "問") { model.savePreferences(model.preferences.copy(morningGoal = it)) }
@@ -391,7 +397,7 @@ internal fun duration(ms: Long): String {
         }
     }
     if (reset) GlassAlertDialog(onDismissRequest = { reset = false }, title = { Text("学習進捗をリセットしますか？") },
-        text = { Text("習熟度、学習記録、チャプターの解放、ブックマークを初期状態に戻します。") },
+        text = { Text("習熟度、学習記録、ブックマークを初期状態に戻します。") },
         confirmButton = { TextButton(onClick = { reset = false; model.reset() }) { Text("リセット", color = Miss) } },
         dismissButton = { TextButton(onClick = { reset = false }) { Text("キャンセル") } })
     if (confirmImport) GlassAlertDialog(onDismissRequest = { confirmImport = false }, title = { Text("学習進捗をインポート") },
@@ -414,7 +420,7 @@ internal fun duration(ms: Long): String {
             Switch(checked, onCheckedChange = onChange, enabled = enabled,
                 modifier = Modifier.semantics { contentDescription = label },
                 colors = SwitchDefaults.colors(
-                    checkedThumbColor = Accent, checkedTrackColor = Color(0xFF28282C), checkedBorderColor = AccentLine
+                    checkedThumbColor = OnAccent, checkedTrackColor = Accent, checkedBorderColor = AccentLine
                 ))
             if (checked && enabled) {
                 // The track is centered inside Material's minimum interactive bounds.

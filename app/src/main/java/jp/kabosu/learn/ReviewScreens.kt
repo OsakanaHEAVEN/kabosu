@@ -59,9 +59,17 @@ import jp.kabosu.engine.Sense
     val correct = firstSet.results.count { it.correct }
     val total = firstSet.results.size
     val fromCards = firstSet.settings.mode == Mode.CARD
-    val canContinue = !fromCards && !firstSet.settings.chapterTest
     val day = model.snapshot.day(model.today)
     val missed = remember(firstSet) { run.missed }
+    val explanations = remember(firstSet) {
+        firstSet.results.filter {
+            it.question.isTranslationChoice && (it.question.correctIndex == 3 || it.selected == 3)
+        }.associateBy({ it.question.sense.sense_id }, { it.question.sense })
+    }
+    val correctNone = remember(firstSet) {
+        val missedIds = missed.mapTo(hashSetOf()) { it.sense_id }
+        explanations.values.filterNot { it.sense_id in missedIds }
+    }
     Column(Modifier.fillMaxSize()) {
         BackTitle("学習結果", model::quizFinishedBack)
         LazyColumn(
@@ -73,9 +81,7 @@ import jp.kabosu.engine.Sense
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         val rating = when {
-                            correct == total -> "完璧！"
-                            firstSet.settings.chapterTest && correct >= 8 -> "合格！"
-                            firstSet.settings.chapterTest -> "あと " + (8 - correct) + " 問で合格"
+                            correct == total -> "全問正解！"
                             correct * 2 >= total -> "よくできました！"
                             else -> "一歩ずつ、着実に"
                         }
@@ -126,11 +132,18 @@ import jp.kabosu.engine.Sense
                 }
             }
             items(missed, key = { it.sense_id }) { sense ->
-                MissedWordRow(model, sense, run.remaining.none { it.sense_id == sense.sense_id })
+                ResultWordRow(model, sense, reviewed = run.remaining.none { it.sense_id == sense.sense_id },
+                    explain = sense.sense_id in explanations)
+            }
+            if (correctNone.isNotEmpty()) {
+                item { Section("「どれでもない」で正解した語") }
+                items(correctNone, key = { it.sense_id }) { sense ->
+                    ResultWordRow(model, sense, reviewed = false, explain = true)
+                }
             }
         }
         FixedAction {
-            if (canContinue) Primary("次のセット", enabled = !model.busy) { model.start(firstSet.settings) }
+            if (!fromCards) Primary("次のセット", enabled = !model.busy) { model.start(firstSet.settings) }
             TextButton(onClick = model::finishStudy, modifier = Modifier.align(Alignment.CenterHorizontally)) {
                 Text("教材へ戻る")
             }
@@ -138,12 +151,13 @@ import jp.kabosu.engine.Sense
     }
 }
 
-@Composable private fun MissedWordRow(model: KabosuViewModel, sense: Sense, reviewed: Boolean) {
+@Composable private fun ResultWordRow(model: KabosuViewModel, sense: Sense, reviewed: Boolean, explain: Boolean) {
     val progress = model.snapshot.progress(sense.sense_id)
     Pane(Modifier.clickable { model.show(Page.Word(sense.headword_id)) }, padding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text(sense.lemma, style = MaterialTheme.typography.titleLarge)
+                if (explain) AnswerDetails(sense)
                 Text(progress.mastery.label, color = SecondaryText, style = MaterialTheme.typography.labelMedium,
                     modifier = Modifier.border(1.dp, Line, CircleShape).padding(horizontal = 8.dp, vertical = 2.dp))
                 if (reviewed) Text("復習済み", color = Correct, style = MaterialTheme.typography.labelMedium)

@@ -16,6 +16,7 @@ import jp.kabosu.engine.Progress
 import jp.kabosu.engine.Snapshot
 import jp.kabosu.engine.kabosuJson
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
 
 @Entity(tableName = "sense_progress")
 data class SenseRow(@PrimaryKey val senseId: String, val payload: String)
@@ -33,6 +34,8 @@ data class SessionWrite(@PrimaryKey val sessionId: String, val sequence: Int)
     @Query("SELECT * FROM sense_progress") suspend fun senses(): List<SenseRow>
     @Query("SELECT * FROM daily_progress") suspend fun days(): List<DailyRow>
     @Query("SELECT * FROM study_metadata WHERE id = 1") suspend fun metadata(): MetadataRow?
+    @Query("SELECT * FROM study_metadata WHERE id = 2") suspend fun checkpoint(): MetadataRow?
+    @Query("DELETE FROM study_metadata WHERE id = 2") suspend fun clearCheckpoint()
     @Query("SELECT * FROM study_writes WHERE sessionId = :id") suspend fun write(id: String): SessionWrite?
     @Upsert suspend fun upsertSenses(rows: List<SenseRow>)
     @Upsert suspend fun upsertDays(rows: List<DailyRow>)
@@ -48,12 +51,23 @@ data class SessionWrite(@PrimaryKey val sessionId: String, val sequence: Int)
 abstract class ProgressDatabase : RoomDatabase() {
     abstract fun progressDao(): ProgressDao
     companion object {
+        // A lifecycle pause may still be writing when the next Activity opens.
+        // Keep one transaction queue for the process, including across recreation.
+        private val instances = mutableMapOf<String, ProgressDatabase>()
+        @Synchronized fun shared(context: Context, isolated: Boolean): ProgressDatabase {
+            val name = if (isolated) "acceptance.db" else "kabosu.db"
+            return instances.getOrPut(name) { open(context, name) }
+        }
+
         fun open(context: Context, name: String = "kabosu.db"): ProgressDatabase =
             Room.databaseBuilder(context.applicationContext, ProgressDatabase::class.java, name).build()
     }
 }
 
-@Serializable private data class Metadata(val unlocked: Set<Int> = setOf(1), val carry: List<Carry> = emptyList())
+@Serializable private data class Metadata(
+    val unlocked: Set<Int> = setOf(1), val carry: List<Carry> = emptyList(), val pace: Map<String, Long> = emptyMap(),
+    val speeds: Map<String, List<Long>> = emptyMap(), val resume: String? = null, val examResume: String? = null
+)
 
 class ProgressRepository(private val database: ProgressDatabase) {
     private val dao = database.progressDao()
@@ -65,7 +79,23 @@ class ProgressRepository(private val database: ProgressDatabase) {
         change(before).also { save(before, it) }
     }
 
-    suspend fun <T> record(sessionId: String, sequence: Int, change: (Snapshot) -> Pair<Snapshot, T>): Pair<Snapshot, T>? =
+    // Row 2 is private to this installation and intentionally excluded from exports.
+    private val compact = Json { ignoreUnknownKeys = true }
+    suspend fun checkpoint(): QuizCheckpoint? = dao.checkpoint()?.let { compact.decodeFromString(it.payload) }
+
+    suspend fun saveCheckpoint(value: QuizCheckpoint) {
+        dao.upsertMetadata(MetadataRow(2, compact.encodeToString(value)))
+    }
+
+    suspend fun pause(id: String, sequence: Int, elapsed: Long, feedbackMs: Long) = database.withTransaction {
+        val current = checkpoint() ?: return@withTransaction
+        if (current.id == id && current.sequence == sequence) {
+            saveCheckpoint(current.copy(elapsedMs = elapsed, feedbackMs = feedbackMs))
+        }
+    }
+
+    suspend fun <T> record(sessionId: String, sequence: Int,
+        resume: ((T) -> QuizCheckpoint?)? = null, change: (Snapshot) -> Pair<Snapshot, T>): Pair<Snapshot, T>? =
         database.withTransaction {
             require(sequence >= 0)
             val previous = dao.write(sessionId)?.sequence
@@ -74,6 +104,10 @@ class ProgressRepository(private val database: ProgressDatabase) {
             val before = load()
             val (after, result) = change(before)
             save(before, after)
+            if (resume != null) {
+                val next = resume(result)
+                if (next == null) dao.clearCheckpoint() else saveCheckpoint(next)
+            }
             dao.upsertWrite(SessionWrite(sessionId, sequence))
             after to result
         }
@@ -91,7 +125,7 @@ class ProgressRepository(private val database: ProgressDatabase) {
         return Snapshot(
             dao.senses().associate { it.senseId to kabosuJson.decodeFromString<Progress>(it.payload) },
             dao.days().associate { it.date to kabosuJson.decodeFromString<Daily>(it.payload) },
-            meta.unlocked, meta.carry
+            meta.unlocked, meta.carry, meta.pace, meta.speeds
         )
     }
 
@@ -100,8 +134,11 @@ class ProgressRepository(private val database: ProgressDatabase) {
         val days = after.daily.values.filter { it != before.daily[it.date] }
         if (senses.isNotEmpty()) dao.upsertSenses(senses.map { SenseRow(it.sense_id, kabosuJson.encodeToString(it)) })
         if (days.isNotEmpty()) dao.upsertDays(days.map { DailyRow(it.date, kabosuJson.encodeToString(it)) })
-        if (before.unlocked != after.unlocked || before.carry != after.carry) {
-            dao.upsertMetadata(MetadataRow(payload = kabosuJson.encodeToString(Metadata(after.unlocked, after.carry))))
+        if (before.unlocked != after.unlocked || before.carry != after.carry || before.pace != after.pace ||
+            before.speeds != after.speeds) {
+            val old = dao.metadata()?.let { compact.decodeFromString<Metadata>(it.payload) } ?: Metadata()
+            val meta = old.copy(unlocked = after.unlocked, carry = after.carry, pace = after.pace, speeds = after.speeds)
+            dao.upsertMetadata(MetadataRow(payload = compact.encodeToString(meta)))
         }
     }
 }

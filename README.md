@@ -2,6 +2,12 @@
 
 TOEIC 600点を目指す個人用のAndroid単語学習アプリです。全10章に各100語義を収録し、午前・午後それぞれ100問を既定値にしています。学習データは端末内のRoomに保存し、インターネット権限なしで動作します。Android 8.0（API 26）以上が対象です。
 
+## 通常学習
+
+「はじめる」で全章から復習と未学習の語義を出題します。確認テストや章の解除は不要です。英日・日英では3候補と「どれでもない」から選びます。「わからない」は保留として記録します。中断したときは同じボタンから続きに戻れます。特定の章や保存済みの語義を練習するには学習設定を開きます。
+
+[Android版の出題・記憶モデルと比較実験](docs/android/continuous-study.md) に採用理由、検証条件、既存データの扱いを記載しています。
+
 ## ビルドとインストール
 
 JDK 17、Android SDK Platform 35、Android SDK Build-Tools 35.0.0、Platform-Toolsを用意してください。Android Studioでこのディレクトリを開くか、Android SDKの場所を`ANDROID_HOME`または`local.properties`の`sdk.dir`で設定します。Gradle Wrapperは8.11.1を使います。初回のビルドでは依存ライブラリを取得します。
@@ -17,7 +23,7 @@ adb install -r app\build\outputs\apk\debug\app-debug.apk
 
 ランチャーアイコンには、提供された `kabosu.png` を使用します。アダプティブアイコンの前景を表示範囲に対する比率で配置し、文字と顔を大きく表示します。素材の背景とアダプティブアイコンの背景を同色にし、端末側のマスクで輪郭を整えます。
 
-アプリのガラス面は、最背面#0D0E12、背景#121318、ガラス本体#1A1B21を基準にしています。Android 13以上のハードウェア描画では、下部ナビゲーションが背後のページをサンプリングしてぼかしと屈折を描画します。英数字はInter、日本語はNoto Sans JPで表示し、数値は等幅です。書体はアプリに同梱し、ライセンス文は `app/src/main/assets/font-licenses/` に収録しています。[Inter](https://github.com/google/fonts/tree/main/ofl/inter)、[Noto Sans JP](https://github.com/google/fonts/tree/main/ofl/notosansjp)
+マイページの外観でシステム連動、ライト、ダークを切り替えられます。Android 13以上のハードウェア描画では、下部ナビゲーションが背後のページをサンプリングしてぼかしと屈折を描画します。英数字はInter、日本語はNoto Sans JPで表示し、数値は等幅です。書体はアプリに同梱し、ライセンス文は `app/src/main/assets/font-licenses/` に収録しています。[Inter](https://github.com/google/fonts/tree/main/ofl/inter)、[Noto Sans JP](https://github.com/google/fonts/tree/main/ofl/notosansjp)
 
 縦長画面のクイズでは、問題カードを中央より上に置き、下部に54dpの操作余白を設けています。既定の英日4択は英単語・問題番号・保存アイコンを表示します。設定でミックスや例文を選ぶと、対象問題の穴埋め文が表示されます。上部のゲージと秒数は、その問題の締切と一時停止に同期します。セットの進捗はカード内の問題番号に表示し、正誤は選択肢に原則550ms表示します。解答後に正解語を発音する場合は再生開始までの時間と音声長に50msを加え、最長1.5秒で自動遷移します。「次へ」で即座に進めます。
 
@@ -33,7 +39,7 @@ Android端末またはエミュレーターを接続した状態で、Roomと画
 
 ## テスト結果
 
-- JVM受入テストは、設計書第10節の15項目と、全1000語義の英日・日英出題、確認句からの出題形式の切り替えを含みます。
+- JVMテストでは全1,000語義の両方向、正答不在・位置の分布、ランダム回答、日付境界、忘却、旧形式の進捗などを検証します。
 - Android LintとAndroid 35エミュレーターでの結果は[全1000語義の反映レポート](../kabosu-vocabulary-1000-report.md)に記録しています。端末テストには全10章の一覧、解答後の即時復習、設定を引き継ぐ次セット、Roomの往復が含まれます。
 - 機内モードでデバッグAPKをインストールして学習し、アプリを終了・再起動しても10問の記録が表示されることを確認しました。APKの署名を検証し、マニフェストにインターネット権限が含まれていないことも確認しました。
 - 提供アイコンを反映したAPKをUSB接続のXperia（Android 14）にインストールし、起動後に教材画面と100語義の読み込みを確認しました。
@@ -42,11 +48,11 @@ Android端末またはエミュレーターを接続した状態で、Roomと画
 
 ## 仕様と教材
 
-- 実装の正規仕様は、Read_Usの`main`上のApp_Design_v3.mdです。[App_Design_v3.md](https://github.com/OsakanaHEAVEN/Read_Us/blob/main/Projects/kabosu/Proposals/App_Design_v3.md)
+- 初期設計の参照先です。通常学習の変更点は上記の比較実験の文書を参照してください。[App_Design_v3.md](https://github.com/OsakanaHEAVEN/Read_Us/blob/main/Projects/kabosu/Proposals/App_Design_v3.md)
 - 教材の語義、確認句、章順は指定コミットの全章収録台帳に従います。[TOEIC_600_All_1000_Senses.md](https://github.com/OsakanaHEAVEN/Read_Us/blob/90c5a3d6e58e37f72969468b82ed17d860b530b4/Projects/kabosu/Deliverables/TOEIC_600_All_1000_Senses.md)
 - 要求と操作性の参照資料です。[Requirements_and_Decisions.md](https://github.com/OsakanaHEAVEN/Read_Us/blob/main/Projects/kabosu/Context/Requirements_and_Decisions.md)、[Mikan_Word_Requirements.md](https://github.com/OsakanaHEAVEN/Read_Us/blob/main/Projects/kabosu/Evidence/Mikan_Word_Requirements.md)
 
-教材は`app/src/main/assets/curriculum/toeic_600_all_senses.json`にあります。既存の202語義と進捗保存のIDを保っています。各章は台帳どおり100語義で、章の解放条件は既存の確認テストに従います。
+教材は`app/src/main/assets/curriculum/toeic_600_all_senses.json`にあります。全10章各100語義を進捗保存用のIDで区別します。
 
 4択とカードは全語義に対応します。用例で意味を区別する語は、英日で確認句を示し、日英では確認句を選びます。例文モードは検証済みの穴埋め90語義を対象にし、ミックスでは使える形式で出題します。確認用のメールと掲示は[語彙・場面読解チェック](../kabosu-toeic-reading-check.html)から開けます。
 
@@ -61,10 +67,9 @@ Android端末またはエミュレーターを接続した状態で、Roomと画
 
 ## 境界条件の扱い
 
-- 繰り越しは発生順に次の対象セットの先頭3問に入れ、超過分はその後のセットに残します。アプリ本編では、同一セット中に誤答で問題を差し替える処理をセット終了後の即時復習に移しました。途中で閉じても未消化の再出題はRoomに残ります。
-- 繰り越しと再出題では形式を変えます。単一モードの通常問題は指定の形式で出題します。ミックスの比率は通常枠を編成するときの目標で、再出題、品詞型の候補不足、同一語義の形式連続を避ける調整により、実際の比率が変わる場合があります。
-- 午前中の新規は最大20語義、午後は1日の上限40語義の残りを使います。チャプター確認テストはいつでも受けられ、ノルマと習熟度に反映します。通常セットの新規導入枠は消費しません。
-- 日付とノルマの時間帯は日本時間です。ノルマはセット開始時点に、復習・確認の期限は実際に解答した日付に紐付けます。中断したセットは次回に作り直し、回答ごとの保存済みレコードは再計上しません。
+- 誤答、保留、時間切れは即時復習に回せます。間隔を置いた復習でも確認します。通常学習の新規導入数は復習負荷に応じて変わります。
+- ミックスは検証済みの例文・品詞型がある語義だけをその形式で出題します。候補が足りないときは英日・日英に振り替えます。
+- 日付とノルマの時間帯は日本時間です。ノルマはセット開始時点、復習期限は実際に解答した日付を使います。中断したセットの選択肢と回答はRoomに保存し、再開時に二重計上しません。
 - 進捗インポートは形式を検証した後、1トランザクションで現在の記録を置き換えます。教材から削除された語義の進捗も保持します。
 - リマインダーは日本時間を指定します。Androidの省電力設定により通知が遅れる場合があります。発音は発音記号で表示します。
 

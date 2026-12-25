@@ -74,11 +74,12 @@ private val colors = listOf(
 }
 
 @Composable private fun SpectrumBar(palette: List<Color>, fraction: Float, sweep: Float) {
+    val track = if (SecondaryText.luminance() > .32f) Color.White.copy(.08f) else SecondaryText.copy(.14f)
     val gloss = remember { Brush.verticalGradient(0f to Color.White.copy(.22f),
         .12f to Color.White.copy(.1f), .65f to Color.Transparent, 1f to Color.Black.copy(.08f)) }
     Canvas(Modifier.fillMaxWidth().height(13.dp)) {
         val radius = CornerRadius(size.height / 2)
-        drawRoundRect(Color.White.copy(.08f), cornerRadius = radius)
+        drawRoundRect(track, cornerRadius = radius)
         val width = size.width * fraction
         if (width <= 0f) return@Canvas
         val fill = Size(width, size.height)

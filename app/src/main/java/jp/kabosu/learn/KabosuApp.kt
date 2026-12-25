@@ -7,6 +7,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -17,44 +18,35 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.rememberGraphicsLayer
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.Velocity
 import jp.kabosu.engine.*
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-internal val Deep = Color(0xFF0D0E12)
-internal val Ink = Color(0xFF121318)
-internal val Panel = Color(0xFF1A1B21)
-internal val Line = Color.White.copy(alpha = .07f)
-internal val Accent = Color(0xFFE5E5EB)
-internal val AccentWash = Color.White.copy(alpha = .055f)
-internal val AccentLine = Color.White.copy(alpha = .16f)
-internal val OnAccent = Color(0xFF171719)
-internal val Paper = Color(0xFFF5F5F7)
-internal val SecondaryText = Color(0xFFA5A6B0)
-internal val Quiet = Color(0xFF686A75)
-internal val Miss = Color(0xFFDE9298)
-internal val Correct = Color(0xFF91C8AC)
 internal val Corner = RoundedCornerShape(18.dp)
 @Composable fun KabosuApp(model: KabosuViewModel, staticGlass: Boolean = false, stillPrism: Boolean = false) {
     val snackbar = remember { SnackbarHostState() }
@@ -100,17 +92,7 @@ internal val Corner = RoundedCornerShape(18.dp)
             if (page == Page.Quiz) showClose(true) else model.back()
         }
     }
-    MaterialTheme(
-        typography = KabosuType,
-        colorScheme = darkColorScheme(
-            primary = Accent, onPrimary = OnAccent, primaryContainer = Color(0xFF242428),
-            onPrimaryContainer = Accent, background = Ink, onBackground = Paper,
-            surface = Panel, onSurface = Paper, surfaceVariant = Panel, onSurfaceVariant = SecondaryText,
-            surfaceContainer = Panel, surfaceContainerHigh = Color(0xFF202024),
-            error = Miss, onError = Ink, outline = Quiet, outlineVariant = Line,
-            secondary = Accent, onSecondary = OnAccent, secondaryContainer = Color(0xFF242428), onSecondaryContainer = Accent
-        )
-    ) {
+    KabosuTheme(model.preferences.theme) {
         CompositionLocalProvider(
             LocalGlassMotion provides motion,
             LocalPrismTime provides prismTime,
@@ -123,7 +105,7 @@ internal val Corner = RoundedCornerShape(18.dp)
                     val captured = if (showTabs && sampleBackdrop) Modifier.recordBackdrop(backdrop) else Modifier
                     val scroll = if (showTabs && motion) Modifier.nestedScroll(scrollObserver) else Modifier
                     Box(Modifier.fillMaxSize().then(captured).then(scroll)
-                        .background(Brush.verticalGradient(listOf(Deep, Ink, Deep))), contentAlignment = Alignment.TopCenter) {
+                        .background(Deep), contentAlignment = Alignment.TopCenter) {
                         Column(Modifier.widthIn(max = 640.dp).fillMaxWidth().fillMaxHeight()) {
                             val engine = model.engine
                             if (engine == null) {
@@ -154,7 +136,7 @@ internal val Corner = RoundedCornerShape(18.dp)
                     }
                 }
             }
-            if (closeQuiz) GlassAlertDialog(
+            if (closeQuiz && page == Page.Quiz) GlassAlertDialog(
                 onDismissRequest = { showClose(false) },
                 title = { Text("このセットを中断しますか？") },
                 text = { Text("解答済みの問題は保存されます。") },
@@ -230,11 +212,11 @@ internal val Corner = RoundedCornerShape(18.dp)
 }
 
 @Composable internal fun Primary(text: String, modifier: Modifier = Modifier, enabled: Boolean = true,
-    prism: Boolean = false, emphasized: Boolean = false, onClick: () -> Unit) {
+    prism: Boolean = false, onClick: () -> Unit) {
     val shape = RoundedCornerShape(17.dp)
     Button(onClick = onClick, enabled = enabled, shape = shape,
-        colors = ButtonDefaults.buttonColors(containerColor = if (emphasized) Color.White.copy(alpha = .09f) else Color.Transparent,
-            contentColor = Paper, disabledContainerColor = Panel, disabledContentColor = Quiet),
+        colors = ButtonDefaults.buttonColors(containerColor = Accent, contentColor = OnAccent,
+            disabledContainerColor = Panel, disabledContentColor = Quiet),
         modifier = modifier.fillMaxWidth().heightIn(min = 54.dp).clip(shape)
             .glassSurface(GlassDepth.Raised, 17.dp, prism = prism, interactive = enabled)) {
         Text(text, style = MaterialTheme.typography.titleMedium)
@@ -254,9 +236,6 @@ internal fun chapterName(chapter: Int): String = "チャプター " + chapter + 
     in 8..9 -> "必須"
     else -> "発展"
 }
-
-internal fun currentChapter(curriculum: Curriculum, snapshot: Snapshot): Int? =
-    curriculum.chapters.keys.filter { it in snapshot.unlocked }.maxOrNull()
 
 internal fun partName(pos: String) = when (pos) {
     "verb" -> "動詞"
@@ -286,99 +265,141 @@ internal fun partName(pos: String) = when (pos) {
 
 @Composable internal fun ProgressTrack(value: Float, height: androidx.compose.ui.unit.Dp) {
     val amount = value.coerceIn(0f, 1f)
+    val palette = LocalPalette.current
     Canvas(Modifier.fillMaxWidth().height(height).clip(CircleShape).semantics {
         progressBarRangeInfo = ProgressBarRangeInfo(amount, 0f..1f)
     }) {
-        drawRect(Line)
-        if (amount > 0) drawRoundRect(Brush.horizontalGradient(Spectrum, endX = size.width * amount),
+        drawRect(palette.outline)
+        if (amount > 0) drawRoundRect(palette.accent,
             size = Size(size.width * amount, size.height), cornerRadius = CornerRadius(size.height / 2))
     }
 }
 
-@Composable private fun PrismMark() {
-    Canvas(Modifier.size(38.dp)) {
-        val d = size.width
-        drawCircle(Color(0xFF19191E))
-        drawCircle(Brush.sweepGradient(Spectrum.map { it.copy(alpha = .32f) } + Spectrum.first().copy(alpha = .32f)),
-            radius = d * .47f, style = Stroke(1.dp.toPx()))
-        val facet = Path().apply {
-            moveTo(d * .23f, d * .60f)
-            lineTo(d * .36f, d * .32f)
-            lineTo(d * .61f, d * .28f)
-            lineTo(d * .78f, d * .51f)
-            lineTo(d * .66f, d * .73f)
-            lineTo(d * .39f, d * .77f)
-            close()
-        }
-        drawPath(facet, Brush.linearGradient(Spectrum.map { it.copy(alpha = .51f) }))
-        val leaf = Path().apply {
-            moveTo(d * .51f, d * .31f)
-            quadraticTo(d * .55f, d * .14f, d * .72f, d * .16f)
-            quadraticTo(d * .68f, d * .29f, d * .51f, d * .31f)
-        }
-        drawPath(leaf, Color(0xFFB7B1BF))
-    }
+@Composable private fun HomeHeading(text: String, size: Int, modifier: Modifier = Modifier) {
+    androidx.compose.material3.Text(text, modifier, fontFamily = FontFamily.Serif, fontSize = size.sp,
+        fontWeight = FontWeight.Normal, lineHeight = (size * 1.22f).sp, letterSpacing = (-.35).sp)
 }
 
 @Composable private fun HomeScreen(model: KabosuViewModel, engine: StudyEngine) = Body {
     val curriculum = engine.curriculum
-    val total = curriculum.senses.size
-    val known = curriculum.senses.count { model.snapshot.progress(it.sense_id).state == State.graduated }
-    val next = currentChapter(curriculum, model.snapshot)
-    val day = model.snapshot.day(model.today)
+    val prefs = model.preferences
+    val snapshot = model.snapshot
+    val day = snapshot.day(model.today)
     val am = model.morning
-    val goal = if (am) model.preferences.morningGoal else model.preferences.afternoonGoal
-    val count = day.count(am)
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-        Text("kabosu", style = MaterialTheme.typography.headlineMedium)
-        PrismMark()
-    }
-    Pane {
-        Text("TOEIC 600 単語", style = MaterialTheme.typography.titleLarge)
-        Text(if (am) "午前のノルマ" else "午後のノルマ", color = SecondaryText, style = MaterialTheme.typography.labelLarge)
-        Text(if (day.met(am, goal)) "達成済み" else "あと ${(goal - count).coerceAtLeast(0)} 問",
-            style = MaterialTheme.typography.displayMedium)
-        Quota(day, model.preferences)
-        Spacer(Modifier.height(8.dp))
-        Primary("はじめる" + if (next != null) "  ·  " + chapterName(next) else "",
-            enabled = next != null, prism = true, emphasized = true) {
-            model.show(Page.Setup(model.preferences.options()))
+    val chapters = remember(curriculum, snapshot.progress) {
+        curriculum.chapters.mapValues { (_, senses) ->
+            snapshot.distribution(senses.mapTo(hashSetOf()) { it.sense_id })
         }
     }
-    Pane(depth = GlassDepth.Quiet) {
-        Text("卒業した語義  $known / $total", style = MaterialTheme.typography.labelLarge)
-        ProgressTrack(if (total == 0) 0f else known.toFloat() / total, 4.dp)
-    }
-    Section("チャプター")
-    for (chapter in 1..10) {
-        val senses = curriculum.chapters[chapter].orEmpty()
-        val unlocked = chapter in model.snapshot.unlocked
-        val available = senses.isNotEmpty() && unlocked
-        Pane(padding = PaddingValues(horizontal = 14.dp, vertical = 9.dp), depth = GlassDepth.Quiet) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Box(Modifier.size(36.dp).background(if (available) AccentWash else Ink, CircleShape)
-                    .border(1.dp, if (available) AccentLine else Line, CircleShape),
-                    contentAlignment = Alignment.Center) {
-                    Text(chapter.toString(), color = if (available) Accent else SecondaryText,
-                        style = MaterialTheme.typography.labelLarge)
-                }
-                Column(Modifier.weight(1f).alpha(if (available) 1f else .72f)) {
-                    Text(chapterName(chapter), style = MaterialTheme.typography.titleSmall)
-                    Text(when {
-                        senses.isEmpty() -> "未提供"
-                        !unlocked -> "🔒 ロック中"
-                        else -> senses.count { model.snapshot.progress(it.sense_id).state == State.graduated }.toString() +
-                            " / " + senses.size + " 覚えた"
-                    }, color = SecondaryText, style = MaterialTheme.typography.bodySmall)
-                }
-                TextButton(onClick = { model.show(Page.Words(chapter)) }) {
-                    Text("詳細", color = if (available) Accent else SecondaryText)
+    val current = chapters.entries.firstOrNull { it.value.learned < it.value.total } ?: chapters.entries.lastOrNull()
+    Row(Modifier.fillMaxWidth().padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+        HomeHeading("kabosu", 27, Modifier.weight(1f))
+        IconButton(onClick = { model.show(Page.Setup(prefs.options())) }, enabled = !model.busy,
+            modifier = Modifier.semantics { contentDescription = "学習設定" }) {
+            val color = Paper
+            Canvas(Modifier.size(24.dp)) {
+                val unit = size.minDimension / 24
+                drawCircle(color, 7.2f * unit, style = Stroke(1.7f * unit))
+                drawCircle(color, 1.8f * unit)
+                repeat(8) {
+                    rotate(it * 45f) {
+                        drawLine(color, center - Offset(0f, 7.5f * unit), center - Offset(0f, 9.7f * unit), 1.6f * unit)
+                    }
                 }
             }
         }
     }
-    OutlinedButton(onClick = { model.show(Page.Setup(model.preferences.options().copy(reviewStage = true))) },
+    if (current != null) {
+        Spacer(Modifier.height(6.dp))
+        ChapterSummary(current.key, current.value)
+    }
+    val period = if (am) "午前" else "午後"
+    val goal = if (am) prefs.morningGoal else prefs.afternoonGoal
+    Text("$period  ${day.count(am)} / $goal    ·    今日  ${day.answered} / ${prefs.morningGoal + prefs.afternoonGoal} 問",
+        Modifier.padding(top = 10.dp), style = MaterialTheme.typography.bodyMedium)
+    Button(onClick = model::begin, enabled = current != null && !model.busy,
+        shape = RoundedCornerShape(7.dp), modifier = Modifier.fillMaxWidth().heightIn(min = 54.dp)) {
+        Text(if (model.hasCheckpoint) "はじめる  ·  続きから" else "はじめる",
+            style = MaterialTheme.typography.titleMedium)
+    }
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        val mode = Mode.entries.firstOrNull { it.name == prefs.normalMode } ?: Mode.CHOICE
+        val format = if (mode != Mode.CHOICE) mode.label else
+            if (prefs.normalDirection == Format.ja_en.name) "日英" else "英日・日英"
+        val seconds = if (mode == Mode.CLOZE) prefs.sentenceSeconds else prefs.wordSeconds
+        Text("$format  ·  ${seconds}秒", Modifier.weight(1f), color = SecondaryText)
+        TextButton(onClick = { model.show(Page.Words(null)) }) { Text("単語一覧") }
+    }
+    val perfect = chapters.values.sumOf { it.counts.first() }
+    HomeHeading("完璧  $perfect / ${curriculum.senses.size}", 17)
+    Column {
+        chapters.forEach { (chapter, distribution) ->
+            ChapterRow(chapter, distribution, chapter == current?.key, chapter == chapters.keys.first(),
+                chapter == chapters.keys.last()) { model.show(Page.Words(chapter)) }
+        }
+    }
+    OutlinedButton(onClick = { model.show(Page.Setup(prefs.options().copy(reviewStage = true))) },
         modifier = Modifier.fillMaxWidth().heightIn(min = 54.dp)) { Text("復習ステージ") }
+}
+
+@Composable private fun ChapterSummary(chapter: Int, dist: Distribution) {
+    val palette = LocalPalette.current
+    val labels = listOf("完璧", "ちょっとわかる", "うろ覚え", "苦手")
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Box(Modifier.heightIn(min = 34.dp), contentAlignment = Alignment.CenterStart) {
+            HomeHeading("Chapter " + chapter.toString().padStart(2, '0'), 24)
+        }
+        Canvas(Modifier.fillMaxWidth().height(9.dp)) {
+            drawRect(palette.outline)
+            var left = 0f
+            dist.counts.forEachIndexed { i, count ->
+                val width = size.width * dist.fraction(count.toFloat())
+                drawRect(palette.spectrum[i], Offset(left, 0f), Size(width, size.height))
+                left += width
+            }
+        }
+        Text("学習済み  ${dist.learned} / ${dist.total}語    ·    未学習 ${dist.total - dist.learned}",
+            color = SecondaryText, style = MaterialTheme.typography.bodyLarge)
+        Column {
+            for (pair in labels.indices.chunked(2)) {
+                Row(Modifier.fillMaxWidth()) {
+                    for (i in pair) {
+                        Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
+                            Box(Modifier.size(8.dp).background(palette.spectrum[i]))
+                            Spacer(Modifier.width(7.dp))
+                            Text("${labels[i]}  ${dist.counts[i]}", style = MaterialTheme.typography.bodySmall)
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable private fun ChapterRow(chapter: Int, dist: Distribution, current: Boolean, first: Boolean,
+    last: Boolean, open: () -> Unit) {
+    val line = Line
+    Row(Modifier.fillMaxWidth().heightIn(min = 62.dp)
+        .semantics { contentDescription = "第${chapter}章の詳細" }
+        .clickable(role = Role.Button, onClick = open)
+        .drawBehind {
+            val x = 16.dp.toPx()
+            val half = size.height / 2
+            if (!first) drawLine(line, Offset(x, 0f), Offset(x, half - x), 1.dp.toPx())
+            if (!last) {
+                drawLine(line, Offset(x, half + x), Offset(x, size.height), 1.dp.toPx())
+                drawLine(line, Offset(48.dp.toPx(), size.height), Offset(size.width, size.height), .5.dp.toPx())
+            }
+        }, verticalAlignment = Alignment.CenterVertically) {
+        val badge = RoundedCornerShape(3.dp)
+        Box(Modifier.size(32.dp).background(if (current) AccentWash else Deep, badge)
+            .border(1.dp, if (current) Accent else Line, badge), contentAlignment = Alignment.Center) {
+            HomeHeading(chapter.toString().padStart(2, '0'), 15)
+        }
+        Spacer(Modifier.width(16.dp))
+        Text(chapterName(chapter).substringAfter(" · "), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+        HomeHeading("${dist.counts.first()} / ${dist.total}", 16)
+    }
 }
 
 @Composable private fun FinishedScreen(model: KabosuViewModel) = Body {

@@ -18,12 +18,16 @@ val kabosuJson = Json { ignoreUnknownKeys = true; encodeDefaults = true; prettyP
 ) {
     val answer get() = options[answer_index]
 }
+// Optional headword-wide glosses from Android 0.2 are useful for search.
+// Questions and progress always use the individual sense.
+@Serializable data class Word(val pos: String? = null, val ja: String? = null)
 @Serializable data class Sense(
     val sense_id: String, val headword_id: String, val lemma: String, val pos: String? = null,
     val meaning_ja: String, val level: String, val chapter: Int, val source: String,
     val tags: List<String>, val phrase: Phrase, val cloze: Exercise? = null, val distractors_ja: List<String>,
     val distractors_en: List<String>, val word_form_available: Boolean, val word_form: Exercise? = null,
-    val prompt_en: String? = null, val answer_en: String? = null, val related_phrases: List<Phrase> = emptyList()
+    val prompt_en: String? = null, val answer_en: String? = null, val related_phrases: List<Phrase> = emptyList(),
+    val word: Word? = null
 ) {
     val englishAnswer get() = answer_en ?: lemma
 }

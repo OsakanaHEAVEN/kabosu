@@ -16,15 +16,14 @@ import android.os.Build
 import android.os.Bundle
 import android.os.SystemClock
 import androidx.activity.ComponentActivity
-import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.core.content.edit
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import java.time.Clock
 import java.time.LocalTime
@@ -43,8 +42,6 @@ class MainActivity : ComponentActivity() {
     private val model: KabosuViewModel by viewModels()
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val transparent = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
-        enableEdgeToEdge(statusBarStyle = transparent, navigationBarStyle = transparent)
         setContent {
             KabosuApp(model,
                 staticGlass = BuildConfig.DEBUG && intent.getBooleanExtra("staticGlass", false),
@@ -66,7 +63,9 @@ class MainActivity : ComponentActivity() {
     val morningGoal: Int = 100, val afternoonGoal: Int = 100,
     val memorizationSheet: Boolean = false, val sound: Boolean = false, val haptic: Boolean = true,
     val reminder: String? = null,
-    val voice: Boolean = true, val autoVoice: Boolean = true, val voiceVolume: Int = 100
+    val voice: Boolean = true, val autoVoice: Boolean = true, val voiceVolume: Int = 100,
+    val theme: ThemeMode = ThemeMode.SYSTEM, val pinned: Int? = null,
+    val normalMode: String = "CHOICE", val normalDirection: String = "en_ja"
 ) {
     fun options(chapter: Int? = null) = StudyOptions(chapter = chapter, size = setSize, mode = Mode.CHOICE,
         wordSeconds = wordSeconds, sentenceSeconds = sentenceSeconds, amGoal = morningGoal, pmGoal = afternoonGoal)
@@ -89,7 +88,9 @@ data class ActiveQuiz(
     val id: String, val session: Session, val question: Question, val result: Result? = null,
     val phaseStartedAt: Long = SystemClock.elapsedRealtime(), val spentBeforePause: Long = 0,
     val sheet: Boolean, val feedbackMs: Long = 550L
-)
+) {
+    val sequence get() = session.results.size * 2 - if (result == null) 1 else 2
+}
 
 internal fun feedbackDuration(elapsed: Long, duration: Int): Long =
     if (duration <= 0) 550L else (elapsed + duration + 50L).coerceIn(550L, 1500L)
@@ -110,10 +111,12 @@ data class StudyRun(
     }
 }
 
-class KabosuViewModel(application: Application) : AndroidViewModel(application) {
-    private val database = ProgressDatabase.open(application)
+class KabosuViewModel(application: Application, state: SavedStateHandle) : AndroidViewModel(application) {
+    // Device acceptance runs must never contribute answers to the learner's history.
+    private val isolated = BuildConfig.DEBUG && state.get<Boolean>("isolatedStudy") == true
+    private val database = ProgressDatabase.shared(application, isolated)
     private val repo = ProgressRepository(database)
-    private val store = application.getSharedPreferences("settings", Context.MODE_PRIVATE)
+    private val store = application.getSharedPreferences(if (isolated) "qa-settings" else "settings", Context.MODE_PRIVATE)
     private var pages by mutableStateOf<List<Page>>(listOf(Page.Home))
     val page get() = pages.last()
     var engine by mutableStateOf<StudyEngine?>(null)
@@ -124,7 +127,7 @@ class KabosuViewModel(application: Application) : AndroidViewModel(application) 
         private set
     var morning by mutableStateOf(true)
         private set
-    var preferences by mutableStateOf(readPreferences(application))
+    var preferences by mutableStateOf(if (isolated) Preferences() else readPreferences(application))
         private set
     internal val voice = PronunciationPlayer(application, viewModelScope, ::onVoiceStarted).apply { configure(preferences) }
     var quiz by mutableStateOf<ActiveQuiz?>(null)
@@ -138,6 +141,8 @@ class KabosuViewModel(application: Application) : AndroidViewModel(application) 
         private set
     var foreground by mutableStateOf(false)
         private set
+    var hasCheckpoint by mutableStateOf(false)
+        private set
     private var interruptionPrompt by mutableStateOf(false)
     val timing get() = foreground && !interruptionPrompt
 
@@ -146,7 +151,8 @@ class KabosuViewModel(application: Application) : AndroidViewModel(application) 
             val curriculum = withContext(Dispatchers.IO) { application.assets.loadCurriculum() }
             voice.load()
             snapshot = repo.read()
-            engine = StudyEngine(curriculum, Clock.systemUTC(), Random.Default)
+            hasCheckpoint = repo.checkpoint() != null
+            engine = withContext(Dispatchers.Default) { StudyEngine(curriculum, Clock.systemUTC(), Random.Default) }
             tickDate()
         }
     }
@@ -166,6 +172,11 @@ class KabosuViewModel(application: Application) : AndroidViewModel(application) 
         voice.foreground = value
         changeTiming { foreground = value }
         if (value) tickDate()
+        else quiz?.let { current ->
+            viewModelScope.launch {
+                repo.pause(current.id, current.sequence, current.spentBeforePause, current.feedbackMs)
+            }
+        }
     }
 
     fun onInterruptionPrompt(value: Boolean) = changeTiming {
@@ -191,7 +202,7 @@ class KabosuViewModel(application: Application) : AndroidViewModel(application) 
         preferences = next
         voice.configure(next)
         store.edit { putString("values", kabosuJson.encodeToString(next)) }
-        if (changed) Reminders.schedule(getApplication(), next.reminder)
+        if (changed && !isolated) Reminders.schedule(getApplication(), next.reminder)
     }
 
     fun setBookmark(id: String) = perform("ブックマークの保存に失敗しました") {
@@ -200,10 +211,29 @@ class KabosuViewModel(application: Application) : AndroidViewModel(application) 
 
     private var initialDistribution = Distribution(emptyList(), 0)
 
+    fun begin() {
+        if (!hasCheckpoint) {
+            val mode = Mode.entries.firstOrNull { it.name == preferences.normalMode } ?: Mode.CHOICE
+            val reverse = preferences.normalDirection == Format.ja_en.name
+            start(preferences.options().copy(mode = mode, alternateDirections = !reverse,
+                direction = if (reverse) Format.ja_en else Format.en_ja))
+            return
+        }
+        perform("学習を再開できませんでした") {
+            val study = engine ?: return@perform
+            val saved = checkNotNull(repo.checkpoint())
+            initialDistribution = saved.before
+            run = saved.review(study, snapshot)
+            quiz = saved.restore(study)
+            show(Page.Quiz)
+            if (saved.feedback && saved.round.settings.mode == Mode.CARD) advanceQuiz()
+        }
+    }
+
     fun start(settings: StudyOptions) = perform("セットを開始できませんでした") {
         val study = engine ?: return@perform
         var planned: Start? = null
-        snapshot = repo.update { state -> study.start(state, settings.copy(reviewAtEnd = true)).also { planned = it }.snapshot }
+        snapshot = repo.update { state -> study.start(state, settings).also { planned = it }.snapshot }
         tickDate()
         val start = checkNotNull(planned)
         val session = start.session
@@ -221,15 +251,15 @@ class KabosuViewModel(application: Application) : AndroidViewModel(application) 
         pages = pages.dropLastWhile { it == Page.Results || it == Page.Quiz || it == Page.Finished } + Page.Quiz
     }
 
-    fun startImmediateReview() {
-        val summary = run ?: return
-        val study = engine ?: return
-        if (busy || (page != Page.ImmediateReview && page != Page.Results)) return
+    fun startImmediateReview() = perform("復習を開始できませんでした") {
+        val summary = run ?: return@perform
+        val study = engine ?: return@perform
+        if (page != Page.ImmediateReview && page != Page.Results) return@perform
         val words = summary.remaining
-        if (words.isEmpty()) return
+        if (words.isEmpty()) return@perform
         val now = study.now()
         val options = summary.firstSet.settings.copy(
-            mode = Mode.CHOICE, direction = Format.en_ja, chapterTest = false, reviewAtEnd = true
+            mode = Mode.CHOICE, direction = Format.en_ja, alternateDirections = false
         )
         openQuiz(study, Session(options, now.toLocalDate(), now.hour < 12,
             words.map { Slot(it.sense_id, Format.en_ja, retry = true) }))
@@ -240,9 +270,20 @@ class KabosuViewModel(application: Application) : AndroidViewModel(application) 
         if (page == Page.ImmediateReview) pages = pages.dropLast(1) + Page.Results
     }
 
-    private fun openQuiz(study: StudyEngine, session: Session) {
-        quiz = ActiveQuiz(UUID.randomUUID().toString(), session, study.question(snapshot, session),
+    private fun checkpoint(active: ActiveQuiz, session: Session, feedback: Boolean): QuizCheckpoint {
+        val summary = run
+        return QuizCheckpoint(active.id, SavedRound(session), initialDistribution, active.sheet, feedback,
+            original = summary?.firstSet?.let(::SavedRound), resultId = summary?.resultId ?: active.id,
+            answerMs = summary?.answerTimeMs ?: 0)
+    }
+
+    private suspend fun openQuiz(study: StudyEngine, session: Session) {
+        val prepared = study.prepare(snapshot, session)
+        val current = ActiveQuiz(UUID.randomUUID().toString(), prepared, study.question(snapshot, prepared),
             sheet = preferences.memorizationSheet && run == null)
+        repo.saveCheckpoint(checkpoint(current, prepared, false))
+        hasCheckpoint = true
+        quiz = current.copy(phaseStartedAt = SystemClock.elapsedRealtime())
     }
 
     fun submit(outcome: Answer, selected: Int? = null) {
@@ -254,7 +295,8 @@ class KabosuViewModel(application: Application) : AndroidViewModel(application) 
         perform("解答を保存できませんでした") {
             val isCard = current.question.format == Format.card
             val sequence = current.session.results.size * 2
-            val write = repo.record(current.id, sequence) { state ->
+            val write = repo.record<Session>(current.id, sequence,
+                resume = { session -> checkpoint(current, session, true) }) { state ->
                 val turn = study.answer(state, current.session, current.question, outcome, elapsed, selected)
                 study.withStudyTime(turn.snapshot, turn.session, elapsed) to turn.session
             } ?: return@perform
@@ -281,26 +323,29 @@ class KabosuViewModel(application: Application) : AndroidViewModel(application) 
         perform("出題を続けられませんでした") { advanceQuiz() }
     }
 
-    private suspend fun advanceQuiz(interrupt: Boolean = false) {
+    private suspend fun advanceQuiz() {
         val current = quiz ?: return
         val study = engine ?: return
         if (current.result == null) return
         // Feedback time is recorded separately from the reaction time, using the same set date.
         val feedback = elapsed(current)
-        val write = repo.record(current.id, current.session.results.size * 2 - 1) { state ->
+        val write = repo.record<Unit>(current.id, current.session.results.size * 2 - 1, resume = {
+            if (current.session.done) null else checkpoint(current, current.session, false)
+        }) { state ->
             study.withStudyTime(state, current.session, feedback) to Unit
         }
         if (write != null) {
             snapshot = write.first
         }
         voice.stop()
-        if (interrupt) return
         if (current.session.done) {
+            hasCheckpoint = false
             val missed = StudyRun.missedWords(current.session)
             val previous = run
             run = if (previous == null) StudyRun(current.session, missed,
                 current.id, initialDistribution, snapshot.distribution(study.curriculum.byId.keys)) else previous.copy(
-                remaining = missed, answerTimeMs = previous.answerTimeMs + current.session.results.sumOf { it.elapsedMs }
+                remaining = missed, after = snapshot.distribution(study.curriculum.byId.keys),
+                answerTimeMs = previous.answerTimeMs + current.session.results.sumOf { it.elapsedMs }
             )
             quiz = null
             val review = missed.isNotEmpty() && current.session.settings.mode != Mode.CARD
@@ -313,20 +358,11 @@ class KabosuViewModel(application: Application) : AndroidViewModel(application) 
 
     fun interrupt() = perform("中断を保存できませんでした") {
         try {
-            val activeRoundOnInterrupt = quiz?.session
-            if (quiz?.result != null) advanceQuiz(interrupt = true)
+            val current = quiz ?: return@perform
+            repo.pause(current.id, current.sequence, elapsed(current), current.feedbackMs)
             quiz = null
-            val summary = run
-            if (summary != null) {
-                // Answers already saved still clear or retain the corresponding items when a retry is interrupted.
-                val returned = summary.remaining
-                val round = activeRoundOnInterrupt
-                val cleared = round?.results.orEmpty().filter { it.correct }.mapTo(hashSetOf()) { it.question.sense.sense_id }
-                val remaining = returned.filterNot { it.sense_id in cleared }
-                run = summary.copy(remaining = remaining,
-                    answerTimeMs = summary.answerTimeMs + round?.results.orEmpty().sumOf { it.elapsedMs })
-                pages = pages.dropLast(1) + if (remaining.isEmpty()) Page.Results else Page.ImmediateReview
-            } else back()
+            run = null
+            tab(Page.Home)
         } finally {
             onInterruptionPrompt(false)
         }
@@ -349,12 +385,14 @@ class KabosuViewModel(application: Application) : AndroidViewModel(application) 
             ProgressTransfer.read(contents)
         }
         repo.replace(state)
+        hasCheckpoint = false
         snapshot = repo.read()
         error = "進捗を読み込みました。"
     }
 
     fun reset() = perform("進捗をリセットできませんでした") {
         repo.replace(Snapshot())
+        hasCheckpoint = false
         snapshot = repo.read()
     }
 
@@ -374,7 +412,7 @@ class KabosuViewModel(application: Application) : AndroidViewModel(application) 
         }
     }
 
-    override fun onCleared() { voice.stop(); database.close() }
+    override fun onCleared() { voice.stop() }
 }
 
 internal fun readPreferences(context: Context): Preferences = runCatching {

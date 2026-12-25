@@ -68,7 +68,13 @@ private val GlassEasing = CubicBezierEasing(.22f, .61f, .36f, 1f)
     prism: Boolean = false,
     edge: Color = Line,
     interactive: Boolean = false,
-    specularEdge: Boolean = true
+    specularEdge: Boolean = true,
+    face: Color = when (depth) {
+        GlassDepth.Raised -> LocalPalette.current.dialog
+        GlassDepth.Lens -> AccentWash
+        GlassDepth.Surface -> Panel
+        GlassDepth.Quiet, GlassDepth.Backdrop -> Deep
+    }
 ): Modifier {
     val motion = LocalGlassMotion.current
     var pressed by remember { mutableStateOf(false) }
@@ -86,7 +92,6 @@ private val GlassEasing = CubicBezierEasing(.22f, .61f, .36f, 1f)
     return this.then(input).drawWithCache {
         val r = radius.toPx().coerceAtMost(size.minDimension / 2f)
         val bounds = CornerRadius(r)
-        val face = Brush.verticalGradient(listOf(Color(0xFF252730), Panel, Color(0xFF14151A)))
         val perimeter = Path().apply {
             addRoundRect(RoundRect(0.5.dp.toPx(), .5.dp.toPx(), size.width - .5.dp.toPx(),
                 size.height - .5.dp.toPx(), bounds))
@@ -99,12 +104,10 @@ private val GlassEasing = CubicBezierEasing(.22f, .61f, .36f, 1f)
             .49f to Color.Transparent, end = Offset(size.width, size.height * .65f))
         val dispersion = Brush.horizontalGradient(0f to Color.Transparent, .18f to Spectrum[0],
             .34f to Spectrum[3], .62f to Color.Transparent, .8f to Spectrum[1], 1f to Color.Transparent)
-        val contact = Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = .28f)),
-            startY = size.height * .76f, endY = size.height)
         onDrawWithContent {
             val amount = if (motion) press.value else 0f
-            drawRoundRect(face, cornerRadius = bounds, alpha = depth.opacity)
-            drawRoundRect(contact, cornerRadius = bounds)
+            val opacity = if (depth == GlassDepth.Backdrop || depth == GlassDepth.Lens) depth.opacity else 1f
+            drawRoundRect(face, cornerRadius = bounds, alpha = opacity)
             if (amount > 0f) drawRoundRect(Color.Black, cornerRadius = bounds, alpha = .13f * amount)
             drawRoundRect(edge, cornerRadius = bounds, style = Stroke(1.dp.toPx()))
             if (specularEdge) drawPath(top, specular, alpha = depth.reflection * (1f - .42f * amount),

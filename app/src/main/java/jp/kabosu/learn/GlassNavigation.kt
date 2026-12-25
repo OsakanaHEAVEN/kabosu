@@ -8,6 +8,7 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -67,10 +68,13 @@ internal fun Modifier.recordBackdrop(layer: GraphicsLayer) = drawWithContent {
         if (motion) position.animateTo(index.toFloat(), tween(210))
         else position.snapTo(index.toFloat())
     }
-    val shape = RoundedCornerShape(24.dp)
+    // The installed navigation is flat at rest. Retain the existing transition and press effects.
+    val highlight = {
+        if (motion) maxOf(rimPressure.value, abs(position.value - index)).coerceIn(0f, 1f) else 0f
+    }
     BoxWithConstraints(
-        Modifier.widthIn(max = 592.dp).fillMaxWidth().padding(horizontal = 14.dp, vertical = 8.dp)
-            .height(66.dp).clip(shape).selectableGroup()
+        Modifier.fillMaxWidth().background(Deep).padding(vertical = 8.dp)
+            .height(66.dp).selectableGroup()
             .pointerInput(Unit) {
                 awaitEachGesture { touch = awaitFirstDown(false, PointerEventPass.Initial).position }
             }
@@ -79,12 +83,14 @@ internal fun Modifier.recordBackdrop(layer: GraphicsLayer) = drawWithContent {
         val density = LocalDensity.current
         val tabPixels = with(density) { tabWidth.toPx() }
         val inset = with(density) { 5.dp.toPx() }
-        GlassBackdrop(source, staticOnly, Modifier.matchParentSize())
-        Box(Modifier.matchParentSize().glassSurface(GlassDepth.Backdrop, 24.dp))
+        GlassBackdrop(source, staticOnly, Modifier.matchParentSize().graphicsLayer { alpha = highlight() * .25f })
         Box(Modifier.offset {
             IntOffset((tabWidth.toPx() * position.value + 5.dp.toPx()).roundToInt(), 5.dp.roundToPx())
         }.width(tabWidth - 10.dp).height(56.dp)
-            .graphicsLayer { scaleX = if (motion) 1f + abs(position.value - index).coerceAtMost(1f) * .055f else 1f }
+            .graphicsLayer {
+                alpha = highlight()
+                scaleX = if (motion) 1f + abs(position.value - index).coerceAtMost(1f) * .055f else 1f
+            }
             .clip(RoundedCornerShape(19.dp))
             .glassSurface(GlassDepth.Lens, 19.dp, specularEdge = false)
             .prismRim(19.dp, 1.85.dp, 1f,
@@ -99,9 +105,9 @@ internal fun Modifier.recordBackdrop(layer: GraphicsLayer) = drawWithContent {
                     selected = selected, interactionSource = tabPresses, indication = null, role = Role.Tab
                 ) { go(target) }
                 Column(item, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-                    icon(target, if (selected) Paper else SecondaryText)
-                    Spacer(Modifier.height(3.dp))
-                    Text(label, color = if (selected) Paper else SecondaryText, style = MaterialTheme.typography.labelMedium)
+                    icon(target, if (selected) Accent else SecondaryText)
+                    Spacer(Modifier.height(8.dp))
+                    Text(label, color = if (selected) Accent else SecondaryText, style = MaterialTheme.typography.labelMedium)
                 }
             }
         }

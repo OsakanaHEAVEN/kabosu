@@ -31,6 +31,9 @@ import androidx.compose.ui.unit.dp
 import jp.kabosu.engine.*
 import kotlinx.coroutines.delay
 
+internal val Question.isTranslationChoice: Boolean
+    get() = format == Format.en_ja || format == Format.ja_en
+
 @Composable internal fun Mascot(modifier: Modifier = Modifier) {
     Image(painterResource(R.drawable.ic_kabosu), contentDescription = null, modifier = modifier)
 }
@@ -92,7 +95,8 @@ import kotlinx.coroutines.delay
             Column(Modifier.fillMaxSize().then(viewport).padding(horizontal = 20.dp, vertical = 10.dp)) {
                 Box(Modifier.weight(1f).fillMaxWidth()) {
                     key(current.id, index) {
-                        Prompt(model, question, index, card, revealed) { revealed = !revealed }
+                        val explain = result != null && question.isTranslationChoice
+                        Prompt(model, question, index, card, revealed, explain) { revealed = !revealed }
                     }
                 }
                 if (!card) {
@@ -154,8 +158,22 @@ import kotlinx.coroutines.delay
     }
 }
 
+@Composable internal fun AnswerDetails(sense: Sense, align: TextAlign = TextAlign.Start) {
+    val width = Modifier.fillMaxWidth()
+    Text(sense.meaning_ja, width, textAlign = align, style = MaterialTheme.typography.titleMedium)
+    if (sense.englishAnswer != sense.lemma && sense.englishAnswer != sense.phrase.en) {
+        Text(sense.englishAnswer, width, textAlign = align, style = MaterialTheme.typography.bodyMedium)
+    }
+    if (sense.phrase.en != sense.lemma) {
+        Text(sense.phrase.en, width, textAlign = align, style = MaterialTheme.typography.bodyMedium)
+    }
+    sense.phrase.ja?.takeIf { it != sense.meaning_ja }?.let {
+        Text(it, width, textAlign = align, color = SecondaryText, style = MaterialTheme.typography.bodySmall)
+    }
+}
+
 @Composable private fun Prompt(model: KabosuViewModel, question: Question, index: Int,
-    card: Boolean, revealed: Boolean, flip: () -> Unit) {
+    card: Boolean, revealed: Boolean, explain: Boolean, flip: () -> Unit) {
     val sense = question.sense
     val onSwipe by rememberUpdatedState<(Answer) -> Unit>({ model.submit(it) })
     val interaction = if (!card) Modifier else Modifier.clickable(role = Role.Button, onClickLabel = "カードをめくる", onClick = flip)
@@ -177,9 +195,14 @@ import kotlinx.coroutines.delay
         Format.word_form -> checkNotNull(sense.word_form).en
     }
     Pane(interaction.fillMaxSize().testTag("quiz-prompt"), PaddingValues(horizontal = 16.dp, vertical = 8.dp)) {
-        Column(Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()),
+        val promptScroll = key(explain) { rememberScrollState() }
+        Column(Modifier.fillMaxWidth().weight(1f).verticalScroll(promptScroll),
             verticalArrangement = Arrangement.Center) {
-            Box(Modifier.fillMaxWidth().heightIn(min = 76.dp), contentAlignment = Alignment.Center) {
+            if (explain) {
+                Text(sense.lemma, Modifier.fillMaxWidth(), textAlign = TextAlign.Center,
+                    style = MaterialTheme.typography.titleLarge)
+                AnswerDetails(sense, TextAlign.Center)
+            } else Box(Modifier.fillMaxWidth().heightIn(min = 76.dp), contentAlignment = Alignment.Center) {
                 Text(if (card && revealed) sense.meaning_ja else clue, textAlign = TextAlign.Center,
                     style = when {
                         question.format.sentence -> MaterialTheme.typography.headlineSmall
@@ -187,7 +210,7 @@ import kotlinx.coroutines.delay
                         else -> MaterialTheme.typography.displayMedium
                     })
             }
-            if (question.format == Format.en_ja || card && !revealed) {
+            if (!explain && (question.format == Format.en_ja || card && !revealed)) {
                 // Reserve the same line even when the short context is absent.
                 Text(sense.prompt_en.orEmpty(), modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center,
                     color = Paper, style = MaterialTheme.typography.bodyLarge)
@@ -234,11 +257,13 @@ import kotlinx.coroutines.delay
 
 @Composable private fun AnswerOption(height: androidx.compose.ui.unit.Dp, index: Int, value: String, status: Boolean?, dim: Boolean, enabled: Boolean, choose: () -> Unit) {
     val shape = RoundedCornerShape(16.dp)
-    val border = when (status) { true -> Correct.copy(alpha = .65f); false -> Miss.copy(alpha = .4f); null -> Line }
+    val palette = LocalPalette.current
+    val border = when (status) { true -> Correct.copy(alpha = .65f); false -> Miss.copy(alpha = .4f); null -> palette.choiceOutline }
+    val face = when (status) { true -> palette.correctWash; false -> palette.missWash; null -> palette.elevated }
     val color = when (status) { true -> Correct; false -> Miss; null -> SecondaryText }
     Row(
         Modifier.fillMaxWidth().height(height).clip(shape)
-            .glassSurface(if (dim) GlassDepth.Quiet else GlassDepth.Surface, 16.dp, edge = border, interactive = enabled)
+            .glassSurface(if (dim) GlassDepth.Quiet else GlassDepth.Surface, 16.dp, edge = border, interactive = enabled, face = face)
             .semantics { if (status != null) stateDescription = if (status) "正解" else "誤答" }
             .clickable(enabled = enabled, role = Role.Button, onClick = choose).padding(horizontal = 14.dp, vertical = 2.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)
