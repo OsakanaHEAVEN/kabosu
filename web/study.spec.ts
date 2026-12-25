@@ -492,3 +492,29 @@ test("record empty state and audio review link", async ({ page: p }) => {
   await click(p, "学習記録へ戻る");
   await expect(p.locator("dialog")).toHaveCount(0);
 });
+
+test("Part 2 script visibility is independent of audio and history", async ({ page: p }) => {
+  await p.goto("/?demo");
+  await upload(p, pilot(2, sound()));
+  await click(p, "Part 2");
+  await p.locator(".cell").first().click();
+  await click(p, "解説を見る");
+  await expect(p.locator(".point-card")).toBeVisible();
+  await p.keyboard.press("t");
+  await expect(p.locator(".translation").first()).toBeVisible();
+  const before = await recordsOf(p);
+  const bounds = await p.locator(".utterance").first().boundingBox();
+  await p.keyboard.press("s");
+  await expect(p.locator(".script-copy").first()).toBeHidden();
+  await expect(p.locator(".badge-key")).toBeHidden();
+  await expect(p.locator(".point-card")).toBeHidden();
+  await expect(p.locator(".utterance-play").first()).toBeVisible();
+  expect(await p.locator(".utterance").first().boundingBox()).toEqual(bounds);
+  expect(await recordsOf(p)).toEqual(before);
+  await p.keyboard.press("h");
+  await p.keyboard.press("h");
+  await p.keyboard.press("s");
+  await expect(p.locator(".translation").first()).toBeVisible();
+  await expect(p.locator(".point-card")).toBeVisible();
+  expect(await recordsOf(p)).toEqual(before);
+});

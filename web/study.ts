@@ -276,6 +276,7 @@ export function review(
     speed = 1,
     translation = localStorage.getItem("kabosu.translation") === "on",
     highlight = true,
+    scriptHidden = false,
     marked = bookmark(rec, q);
   let context: AudioContext | undefined,
     buffer: Promise<AudioBuffer> | undefined,
@@ -401,7 +402,19 @@ export function review(
     highlight = !highlight;
     paintOptions();
   });
+  const sh = button("原文 S", () => {
+    scriptHidden = !scriptHidden;
+    paintOptions();
+  });
   function paintOptions() {
+    panel.classList.toggle("script-hidden", scriptHidden);
+    sh.classList.toggle("current", scriptHidden);
+    sh.setAttribute("aria-pressed", String(scriptHidden));
+    for (const [k, row] of rows) {
+      const script = row.querySelector(".script");
+      if (scriptHidden) script?.setAttribute("aria-label", k + " を再生");
+      else script?.removeAttribute("aria-label");
+    }
     panel.classList.toggle("translated", translation);
     panel.classList.toggle("colored", highlight);
     tr.classList.toggle("current", translation);
@@ -418,7 +431,7 @@ export function review(
       repeat,
     );
     const secondaryControls = el("div", "", "transport-secondary");
-    secondaryControls.append(rate, tr, hi, flag);
+    secondaryControls.append(rate, tr, hi, sh, flag);
     bar.replaceChildren(primaryControls, secondaryControls);
     paintOptions();
     const marks = ranges(q);
@@ -436,21 +449,23 @@ export function review(
         line = k === "Q" ? q.stem : q.choices[k],
         run = () => play(k);
       const script = button("", run, "script");
+      const copy = el("span", "", "script-copy");
       let offset = 0;
       for (const x of marks.filter(
         (x) =>
           x.target === k && (x.role !== "distractor" || original?.choice === k),
       )) {
-        script.append(
+        copy.append(
           line.slice(offset, x.start),
           el("span", line.slice(x.start, x.end), x.role),
         );
         offset = x.end;
       }
-      script.append(
+      copy.append(
         line.slice(offset),
         el("small", q.translation[k], "translation"),
       );
+      script.append(copy);
       const status = el("div", "", "utterance-status");
       if (isKey) status.append(el("span", "✓ 正答", "badge-key"));
       if (isYours)
@@ -519,6 +534,7 @@ export function review(
         r: () => play("組"),
         t: () => tr.click(),
         h: () => hi.click(),
+        s: () => sh.click(),
       });
     const action = actions[e.key.toLowerCase()];
     if (action) {
