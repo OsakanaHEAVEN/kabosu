@@ -11,6 +11,8 @@ const upload = (p: Page, data: unknown) =>
     });
 const click = (p: Page, name: string) =>
   p.getByRole("button", { name, exact: true }).click();
+const mapQuestion = (p: Page, number: string) =>
+  p.getByRole("button", { name: new RegExp(`\\b${number} 未回答$`) });
 test("stable addresses, first exposure, disclosure and return", async ({
   page: p,
 }) => {
@@ -45,7 +47,7 @@ test("stable addresses, first exposure, disclosure and return", async ({
   await expect(p.locator(".cell")).toHaveCount(63);
   await mini.click();
   await expect(p.locator(".cell")).toHaveCount(63);
-  await click(p, "037 未回答");
+  await mapQuestion(p, "037").click();
   await expect(p.locator(".map-detail")).not.toContainText(
     demo.feedback[0].summary,
   );
@@ -60,8 +62,8 @@ test("stable addresses, first exposure, disclosure and return", async ({
   );
   await p.keyboard.press("Escape");
   await expect(p.getByLabel("037 未回答")).toBeFocused();
-  await expect(p.locator(".recent")).toContainText("039");
-  await click(p, "050 未回答");
+  await expect(p.locator(".recent")).toHaveAccessibleName(/\b039\b/);
+  await mapQuestion(p, "050").click();
   await p.keyboard.press("ArrowRight");
   await expect(p.locator(".map-detail")).toContainText("051");
   await p.goBack();
@@ -80,9 +82,9 @@ test("stable addresses, first exposure, disclosure and return", async ({
   await click(p, "全問へ戻る");
   expect(await p.locator(".cell").first().boundingBox()).toEqual(box);
   await click(p, "選択");
-  await click(p, "001 未回答");
+  await mapQuestion(p, "001").click();
 
-  await click(p, "026 未回答");
+  await mapQuestion(p, "026").click();
   await expect(p.locator(".picked[aria-pressed=true]")).toHaveCount(2);
   p.once("dialog", (d) => d.accept());
   const download = p.waitForEvent("download");
@@ -222,7 +224,7 @@ test("Part 6 shows one question with the common blanks", async ({
   await expect(p.locator(".cell")).toHaveCount(180);
   await click(p, "すべて");
   await p.locator(".district-title").filter({ hasText: "長文穴埋め" }).click();
-  await click(p, "001 未回答");
+  await mapQuestion(p, "001").click();
   await expect(p.locator(".map-detail .docs u")).toHaveCount(1);
   await expect(p.locator(".map-answer").first()).toContainText("(A)");
   await click(p, "わからない");
@@ -350,7 +352,7 @@ test("Part 2 slots and review stay within three held items out of ten", async ({
   const mini = p.locator('.district-title[data-name="Part 2"]');
   await mini.click();
   await expect(p.locator(".cell")).toHaveCount(10);
-  await click(p, "001 未回答");
+  await mapQuestion(p, "001").click();
   const dialog = p.locator("dialog");
   await expect(p.locator(".map-detail")).not.toContainText(
     data.groups[0].items[0].stem,

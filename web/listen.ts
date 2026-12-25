@@ -665,6 +665,10 @@ export async function listen(
       if (index + 1 < group.length)
         btn("次 →", () => explain(group, index + 1));
       else btn("終了", result);
+      if (import.meta.env.MODE === "personal") {
+        const next = all.find(x => x.skillId === q.skillId && x.familyId !== q.familyId && !seen.has(x.id));
+        if (next) btn("未見の類題", () => begin([next.id]));
+      }
       const body = document.createElement("section");
       d.append(body);
       const dispose = review(

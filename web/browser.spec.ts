@@ -143,6 +143,7 @@ test("100 keyboard answers, exhausted pool, backup and updates", async ({
   }
   await click(p, "ホーム");
   await expect(p.locator("main")).toContainText("未見 0 問");
+  await p.getByText("設定・教材情報", { exact: true }).click();
   const download = p.waitForEvent("download");
   await click(p, "履歴を書き出す");
   const path = await (await download).path();

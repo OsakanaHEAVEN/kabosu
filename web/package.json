@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1 --strictPort",
     "build": "tsc --noEmit && vite build",
-    "test": "vitest run core.test.ts",
+    "test": "vitest run core.test.ts personal.test.ts",
     "validate": "node validate.ts",
     "e2e": "playwright test",
     "start": "vite preview --host 127.0.0.1 --port 5173 --strictPort --open",

@@ -87,6 +87,12 @@ export function parsePack(raw: unknown) {
     groups: [],
     feedback: [],
   };
+  for (const m of p.media) {
+    check(
+      m.file.endsWith(".mp3") === (m.duration !== undefined),
+      m.file + " 音声の実尺またはファイル種別が不正です",
+    );
+  }
   for (const g of p.groups) {
     const { part, items, images, lines, documents } = g,
       n = items.length;
@@ -139,6 +145,18 @@ export function parsePack(raw: unknown) {
                     : items[0].choices[l.speaker as Key]),
             ),
           g.id + " 発話と選択肢が不一致",
+        );
+      } else {
+        const prompts = lines.slice(-n);
+        check(
+          lines.length > n &&
+            !lines.slice(0, -n).some((l) => /^Q\d+$/.test(l.speaker)) &&
+            items.every(
+              (q, i) =>
+                prompts[i].speaker === "Q" + q.source.number &&
+                prompts[i].en === q.stem,
+            ),
+          g.id + " 設問音声の番号または原稿が一致しません",
         );
       }
     } else check(!g.audio && !lines.length, g.id + " 不要な音源");

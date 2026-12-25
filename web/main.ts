@@ -141,6 +141,12 @@ if (personal) {
     voices = loaded.voices;
   } catch (e) {
     materialError = "個人教材を更新できませんでした。 " + String(e);
+    try {
+      personalPack = await personal.restore(db);
+      if (personalPack) materialError += " 保存済みの版で再開できます。";
+    } catch (restoreError) {
+      materialError += " " + String(restoreError);
+    }
   }
 }
 const main = document.querySelector("main")!,
@@ -737,6 +743,9 @@ function home(conditions = false) {
           const raw = JSON.parse(await file.text());
           if (i) {
             const parsed = backup.parse(raw);
+            const lr = personal && raw.lr !== undefined
+              ? personal.mergeLog(personalPack, await get("lr-log"), raw.lr)
+              : undefined;
             const incoming = records.parse(
               raw.records ?? { shown: [], practice: [], audio: [] },
             );
@@ -795,6 +804,7 @@ function home(conditions = false) {
             const exclusions = [...new Set([...blocked, ...parsed.blocked])];
             const t = db.transaction(["data", "answers"], "readwrite");
             for (const a of extra) void t.objectStore("answers").add(a);
+            if (lr) void t.objectStore("data").put(lr, "lr-log");
             void t.objectStore("data").put(mergedRec, "records");
             void t.objectStore("data").put(exclusions, "blocked");
             await t.done;
@@ -884,6 +894,7 @@ async function resetLearning() {
     const t = db.transaction(["data", "answers"], "readwrite");
     void t.objectStore("answers").clear();for(const k of ["records","listen"])void t.objectStore("data").delete(k);
     void t.objectStore("data").delete("run");
+    if (personal) void t.objectStore("data").delete("lr-log");
     void t.objectStore("data").put([], "blocked");
     await t.done;
     history = [];
@@ -902,6 +913,14 @@ async function resetLearning() {
   }
 }
 function download() {
+  if (personal && personalPack) {
+    const pack = personalPack;
+    void get("lr-log").then(l => personal.downloadBackup(
+      { format: "kabosu-1", history, blocked, records:rec }, personal.snapshotLog(pack, l)
+    )).catch(report);
+    return;
+  }
+
   const link = document.createElement("a");
   link.href = URL.createObjectURL(
     new Blob([JSON.stringify({ format: "kabosu-1", history, blocked, records:rec })], {

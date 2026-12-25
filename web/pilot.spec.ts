@@ -16,8 +16,7 @@ test("local audio pilot: ten trials and persistence", async ({ page: p }) => {
   test.setTimeout(150000);
   await p.goto("/?demo");
   await p
-    .locator("footer input")
-    .first()
+    .getByLabel("教材追加")
     .setInputFiles(process.env.KABOSU_PILOT!);
   await expect(p.locator("#notice")).toContainText("取込完了");
   await p.getByRole("button", { name: "Part 2", exact: true }).click();
@@ -40,8 +39,7 @@ test("ten Part 5 v2 items enter normal study; viewed item isn't fresh", async ({
   await p.goto("/?demo");
   const data = pilot(5);
   await p
-    .locator("footer input")
-    .first()
+    .getByLabel("教材追加")
     .setInputFiles({
       name: "practice.json",
       mimeType: "application/json",

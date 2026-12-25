@@ -13,7 +13,7 @@ import {
 } from "./plan";
 import { Player } from "./player";
 import { url } from "./load";
-export { load } from "./load";
+export { load, restore } from "./load";
 
 type Action = () => void;
 const el = <K extends keyof HTMLElementTagNameMap>(
@@ -235,8 +235,26 @@ export async function openStudy(
       );
       hot.enter = resume;
     }
-    const pool = groups.filter((g) => g.part === part),
-      list = pool.flatMap((g) => g.items);
+    const available = groups.filter((g) => g.part === part);
+    const sourceKey = (g: Group) =>
+      g.items[0].source.title + "　" + g.items[0].source.edition;
+    const books = [...new Set(available.map(sourceKey))];
+    const source = el("select");
+    source.setAttribute("aria-label", "教材");
+    source.add(new Option("全教材", ""));
+    for (const b of books) source.add(new Option(b, b));
+    const pref = "lr.book." + part;
+    const before = localStorage.getItem(pref);
+    if (before && books.includes(before)) source.value = before;
+    source.onchange = () => {
+      localStorage.setItem(pref, source.value);
+      home();
+    };
+    if (books.length > 1) body.append(source);
+    const pool = available.filter(
+      (g) => !source.value || sourceKey(g) === source.value,
+    );
+    const list = pool.flatMap((g) => g.items);
     const n = number("指定問題数", count),
       seconds = number("1問の目標秒", goal);
     const order = el("select");
@@ -297,6 +315,13 @@ export async function openStudy(
     n.oninput = seconds.oninput = order.onchange = refresh;
     refresh();
     if (!log.run) hot.enter = () => launch.click();
+    for (const input of [n, seconds])
+      input.onkeydown = (e) => {
+        if (e.key === "Enter" && !e.repeat) {
+          e.preventDefault();
+          launch.click();
+        }
+      };
     const filter = nav();
     body.append(filter);
     if (log.result)
@@ -437,7 +462,8 @@ export async function openStudy(
       playing = false;
     function account() {
       const now = performance.now();
-      if (!audio || r.finishedAudio) r.elapsed[r.index] += now - stamp;
+      if (r.index < list.length && (!audio || r.finishedAudio))
+        r.elapsed[r.index] += now - stamp;
       if (player.playing) r.playhead = player.position;
       stamp = now;
     }
@@ -467,7 +493,7 @@ export async function openStudy(
       right = el("div");
     if (g.part !== 5) {
       wrap.append(left);
-      material(g, left, list[r.index]);
+      material(g, left);
     }
     wrap.append(right);
     body.append(wrap);
@@ -499,6 +525,8 @@ export async function openStudy(
           () => {
             playing = false;
             r.finishedAudio = true;
+            r.playhead =
+              p.media.find((m) => m.file === g.audio)?.duration ?? r.playhead;
             stamp = performance.now();
             status.textContent = "回答待ち";
             save();
@@ -555,6 +583,7 @@ export async function openStudy(
     function render() {
       right.replaceChildren();
       const q = list[r.index];
+      if (g.part === 3 || g.part === 4) dialog.scrollTop = 0;
       if (!q) {
         next();
         return;
@@ -564,9 +593,11 @@ export async function openStudy(
       flag.className = "flag";
       head.append(flag);
       mark(q.id, flag);
-      left
-        .querySelectorAll<HTMLElement>("[data-gap]")
-        .forEach((x) => x.classList.toggle("hit", x.dataset.gap === q.gapId));
+      left.querySelectorAll<HTMLElement>("[data-gap]").forEach((x) => {
+        const here = x.dataset.gap === q.gapId;
+        x.classList.toggle("hit", here);
+        if (here) x.scrollIntoView({ block: "nearest" });
+      });
       const answer = (choice: Key | null) => {
         if (!active || blocked || list[r.index] !== q) return;
         if (audio && !r.finishedAudio && !player.playing && choice !== null) {
@@ -574,6 +605,14 @@ export async function openStudy(
           return;
         }
         account();
+        const spokenEnd =
+          g.lines.find((l) => l.speaker === "Q" + q.source.number)?.end ??
+          g.lines.at(-1)?.end;
+        const wait =
+          spokenEnd != null && (r.finishedAudio || r.playhead >= spokenEnd)
+            ? Math.max(0, r.playhead - spokenEnd) +
+              Math.round(r.elapsed[r.index])
+            : null;
         const row: Answer = {
           uid: uid(),
           session: r.session,
@@ -587,7 +626,7 @@ export async function openStudy(
           first: r.kind !== "再挑戦" && r.first.includes(q.id),
           afterReveal: log.reveals.some((t) => t.id === q.id),
           goal: audio ? null : r.goal,
-          ms: audio && !r.finishedAudio ? null : Math.round(r.elapsed[r.index]),
+          ms: audio ? wait : Math.round(r.elapsed[r.index]),
           audioMs: audio ? r.playhead : 0,
         };
         log.attempts.push(row);
@@ -609,7 +648,7 @@ export async function openStudy(
                   active = true;
                   advance();
                 },
-                delay[choice === q.key ? 0 : 1] ?? 350,
+                delay[choice === null ? 2 : choice === q.key ? 0 : 1] ?? 350,
               );
             });
           } else advance();
@@ -752,7 +791,10 @@ export async function openStudy(
     wrap.append(panel);
     body.append(wrap);
     const canReveal =
-      g.items.length === 1 || g.items.every((x) => !!latest(x.id));
+      g.items.length === 1 ||
+      g.items.every((x) =>
+        log.attempts.some((a) => a.id === x.id && a.revision === x.revision),
+      );
     const script = el("section"),
       lesson = el("section", "", "lesson"),
       support = el("details");
@@ -815,6 +857,8 @@ export async function openStudy(
           ),
         );
       else if (a) lesson.append(el("small", "別の版での回答です"));
+      if (g.part === 5)
+        lesson.append(el("p", q.stem.replace("{{gap}}", q.choices[q.key]!)));
       if (q.basis) lesson.append(el("small", "決め手　" + q.basis));
       lesson.append(
         el("p", f.summary),
@@ -863,6 +907,7 @@ export async function openStudy(
         const hide = () => {
           script.hidden = !script.hidden;
           lesson.hidden = script.hidden;
+          dialog.focus({ preventScroll: true });
         };
         hot.s = hide;
         tools.append(button("原文・解説　S", hide));
@@ -893,3 +938,4 @@ export async function openStudy(
   }
   home();
 }
+export { snapshotLog, mergeLog, downloadBackup } from "./history";

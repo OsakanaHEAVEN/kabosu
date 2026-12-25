@@ -3,12 +3,73 @@ import { check } from "../core";
 import { parsePack, verifyUpdate, type Pack } from "./pack";
 import type { IDBPDatabase } from "idb";
 import type { Log } from "./plan";
-export const url = (name: string) => "/local/media/" + name;
+const restored = new Map<string, string>();
+export const url = (name: string) =>
+  restored.get(name) ?? "/local/media/" + name;
+type Cache = Record<string, Blob>;
+export async function restore(db: IDBPDatabase) {
+  const raw = await db.get("data", "lr-pack");
+  if (!raw) return;
+  const p = parsePack(raw);
+  const cached: Cache = (await db.get("data", "lr-media")) ?? {};
+  for (const m of p.media) {
+    const b = cached[m.file];
+    check(b?.size === m.bytes, m.file + " 旧版の素材がありません");
+    restored.set(m.file, URL.createObjectURL(b));
+  }
+  return p;
+}
+async function cacheMedia(p: Pack) {
+  const data: Cache = {};
+  // Keep the last accepted media together with its manifest for interrupted sessions.
+  const pending = [...p.media];
+  await Promise.all(
+    Array.from({ length: 4 }, async () => {
+      for (let m = pending.pop(); m; m = pending.pop()) {
+        const res = await fetch(url(m.file));
+        const b = await res.blob();
+        check(res.ok && b.size === m.bytes, m.file + " 読み込み失敗");
+        const digest = await crypto.subtle.digest(
+          "SHA-256",
+          await b.arrayBuffer(),
+        );
+        check(
+          Array.from(new Uint8Array(digest), (n) =>
+            n.toString(16).padStart(2, "0"),
+          ).join("") === m.sha256,
+          m.file + " 内容不一致",
+        );
+        const src = URL.createObjectURL(b);
+        try {
+          if (m.duration) {
+            const audio = new Audio();
+            await new Promise<void>((resolve, reject) => {
+              audio.onloadedmetadata = () => resolve();
+              audio.onerror = () => reject(Error(m.file + " 音声形式"));
+              audio.src = src;
+            });
+            check(
+              Math.abs(audio.duration * 1000 - m.duration) < 150,
+              m.file + " 音声の実尺が一致しません",
+            );
+            audio.removeAttribute("src");
+            audio.load();
+          } else {
+            const img = new Image();
+            img.src = src;
+            await img.decode();
+          }
+        } finally {
+          URL.revokeObjectURL(src);
+        }
+        data[m.file] = b;
+      }
+    }),
+  );
+  return data;
+}
 type AudioBook = Awaited<ReturnType<typeof audioBook>>;
-async function embedded(file: string) {
-  const r = await fetch(url(file));
-  if (!r.ok) throw Error(file + " 取得失敗");
-  const blob = await r.blob();
+async function embedded(file: string, blob: Blob) {
   return new Promise<string>((resolve, reject) => {
     const reader = new FileReader();
     reader.onerror = () => reject(Error(file));
@@ -16,13 +77,13 @@ async function embedded(file: string) {
     reader.readAsDataURL(blob);
   });
 }
-async function partTwo(p: Pack) {
+async function partTwo(p: Pack, cache: Cache) {
   const groups = p.groups.filter((g) => g.part === 2);
   if (!groups.length) return;
   const rows = await Promise.all(
     groups.map(async (g) => {
       const q = g.items[0],
-        src = await embedded(g.audio!);
+        src = await embedded(g.audio!, cache[g.audio!]);
       const positions = Object.fromEntries(
         g.lines.map((l) => [l.speaker, [l.start, l.end]]),
       );
@@ -107,11 +168,13 @@ export async function load(
     voices.some((b) => b.id === bookId && b.version === p.version)
   )
     return { pack: p, voices };
-  const b = await partTwo(p);
+  const cache = await cacheMedia(p);
+  const b = await partTwo(p, cache);
   const next = b ? [...rest, b] : rest;
   const t = db.transaction("data", "readwrite");
   await Promise.all([
     t.store.put(p, "lr-pack"),
+    t.store.put(cache, "lr-media"),
     t.store.put(next, "voices"),
     t.done,
   ]);
