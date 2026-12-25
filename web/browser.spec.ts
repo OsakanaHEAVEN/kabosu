@@ -45,6 +45,15 @@ const click = (p: Page, s: string) =>
   p.getByRole("button", { name: s }).first().click();
 test("feedback, reload, review and transfer", async ({ page: p }) => {
   await p.goto("/?demo");
+  // The base demo is one family. This test needs an actual transfer candidate.
+  const distinct = structuredClone(demo);
+  distinct.version++;
+  for (const { items } of distinct.groups) {
+    items[0].familyId = items[0].id;
+    items[0].revision++;
+  }
+  await upload(p, distinct);
+  await expect(p.locator("#notice")).toContainText("取込完了");
   await click(p,"条件");
   await p.locator(".count-10").click();
   await click(p, "通常演習");
@@ -104,7 +113,7 @@ test("feedback, reload, review and transfer", async ({ page: p }) => {
   await click(p, "誤答・");
   await expect(p.locator("section")).toContainText("選んだ語");
   await press(p, "Space");
-  await press(p, "ArrowRight");
+  await press(p, "ArrowDown");
   await expect(p.locator("main")).toContainText("次の初見");
   await click(p, "別の1問");
   await ready(p);

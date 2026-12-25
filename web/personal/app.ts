@@ -3,17 +3,22 @@ import { keys, type Key } from "../core";
 import type { IDBPDatabase } from "idb";
 import { type Entry, type Pack, type Group } from "./pack";
 import {
+  canPractice,
+  compatibleAnswer,
   empty,
+  hasRevealed,
+  matchesSkill,
   plan,
   related,
   type Answer,
   type Log,
   type Mode,
+  type ReviewLocation,
   type Run,
 } from "./plan";
 import { Player } from "./player";
 import { url } from "./load";
-export { load, restore } from "./load";
+export { load, restore, audioIdentity } from "./load";
 
 type Action = () => void;
 const el = <K extends keyof HTMLElementTagNameMap>(
@@ -68,11 +73,16 @@ export async function openStudy(
 ) {
   if (document.querySelector("dialog[open]")) return;
   const log: Log = (await db.get("data", "lr-log")) ?? empty();
-  const groups = p.groups.filter((g) => g.part !== 2);
+  const approved = p.groups.filter(canPractice);
+  const groups = approved.filter((g) => g.part !== 2);
   const all = new Map<string, Pair>(
     groups.flatMap((g) => g.items.map((q) => [q.id, { q, g }] as const)),
   );
   const byId = new Map(groups.map((g) => [g.id, g]));
+  const previous = (session?: string) =>
+    log.trail?.find(
+      (link) => link.child === session && all.has(link.ids[link.index]),
+    );
   const dialog = el("dialog", "", "viewer lr"),
     body = el("section"),
     err = el("p", "", "err"),
@@ -90,8 +100,10 @@ export async function openStudy(
   let mode = (localStorage.getItem("lr.mode") || "初見優先") as Mode;
   let count = Number(localStorage.getItem("lr.count") || 10);
   let goal = Number(localStorage.getItem("lr.goal") || 30);
-  const latest = (id: string) =>
-    [...log.attempts].reverse().find((t) => t.id === id && t.kind !== "再挑戦");
+  const latest = (q: Entry) =>
+    [...log.attempts]
+      .reverse()
+      .find((t) => compatibleAnswer(q, t) && t.kind !== "再挑戦");
   function hide() {
     if (document.hidden) onHide();
   }
@@ -217,7 +229,7 @@ export async function openStudy(
         },
         part === i ? "current" : "",
       );
-      b.disabled = !p.groups.some((g) => g.part === i);
+      b.disabled = !approved.some((g) => g.part === i);
       tabs.append(b);
     }
     if (log.run) {
@@ -324,21 +336,33 @@ export async function openStudy(
       };
     const filter = nav();
     body.append(filter);
-    if (log.result)
+    if (
+      log.result &&
+      log.attempts.some((a) => a.session === log.result && all.has(a.id))
+    )
       filter.append(button("前回の結果", () => result(log.result!)));
+    const from = previous(log.result);
+    if (from && !log.run)
+      filter.append(button("元の復習へ", () => resumeReview(from)));
     const queue = (label: string, ids: string[]) => {
       const b = button(label + " " + ids.length, () => review(ids, 0, home));
       b.disabled = !ids.length || !!log.run;
       filter.append(b);
     };
+    const mistakes = list
+      .map(latest)
+      .filter((a): a is Answer => !!a && a.choice !== a.key);
     queue(
       "誤答・保留",
-      list
-        .filter((q) => {
-          const a = latest(q.id);
-          return a && a.choice !== a.key;
-        })
-        .map((q) => q.id),
+      mistakes.map((a) => a.id),
+    );
+    queue(
+      "誤答のみ",
+      mistakes.filter((a) => a.choice !== null).map((a) => a.id),
+    );
+    queue(
+      "保留のみ",
+      mistakes.filter((a) => a.choice === null).map((a) => a.id),
     );
     queue(
       "保存",
@@ -353,7 +377,7 @@ export async function openStudy(
       const block = button(i + 1 + "–" + (i + slice.length), () => {
         slots.replaceChildren();
         for (const [j, q] of slice.entries()) {
-          const a = latest(q.id);
+          const a = latest(q);
           const slot = button(
             String(i + j + 1),
             () =>
@@ -361,8 +385,6 @@ export async function openStudy(
                 slice.map((x) => x.id),
                 j,
                 home,
-                undefined,
-                true,
               ),
             a ? outcome(a) : log.seen.includes(q.id) ? "seen" : "",
           );
@@ -374,7 +396,7 @@ export async function openStudy(
       blocks.append(block);
     }
   }
-  function begin(set: Group[], kind: Answer["kind"]) {
+  function begin(set: Group[], kind: Answer["kind"], from?: ReviewLocation) {
     if (!set.length || log.run) return;
     const r: Run = {
       session: uid(),
@@ -392,6 +414,12 @@ export async function openStudy(
       finishedAudio: false,
       started: false,
     };
+    if (from) {
+      // Keep the selected subset and the exact parent attempt through a restart.
+      const trail = log.trail ?? [];
+      const at = trail.findIndex((link) => link.child === from.session);
+      log.trail = [...trail.slice(0, at + 1), { ...from, child: r.session }];
+    } else delete log.trail;
     log.run = r;
     save(() => exercise(r));
   }
@@ -624,7 +652,7 @@ export async function openStudy(
           at: Date.now(),
           flag: log.saved.includes(q.id),
           first: r.kind !== "再挑戦" && r.first.includes(q.id),
-          afterReveal: log.reveals.some((t) => t.id === q.id),
+          afterReveal: hasRevealed(q, log),
           goal: audio ? null : r.goal,
           ms: audio ? wait : Math.round(r.elapsed[r.index]),
           audioMs: audio ? r.playhead : 0,
@@ -691,9 +719,26 @@ export async function openStudy(
     render();
     countdown();
   }
+  function resumeReview(from: ReviewLocation) {
+    const ids = from.ids.filter((id) => all.has(id)),
+      index = ids.indexOf(from.ids[from.index]),
+      session = from.session;
+    if (!session) return review(ids, index, home);
+    const source = new Map(
+      log.attempts.filter((a) => a.session === session).map((a) => [a.id, a]),
+    );
+    review(
+      ids,
+      index,
+      () => result(session),
+      ids.map((id) => source.get(id)!),
+    );
+  }
   function result(session: string) {
     clear();
-    const rows = log.attempts.filter((a) => a.session === session);
+    const rows = log.attempts.filter(
+      (a) => a.session === session && all.has(a.id),
+    );
     if (!rows.length) {
       home();
       return;
@@ -726,6 +771,14 @@ export async function openStudy(
       nav(
         first,
         subset(
+          "誤答のみ",
+          mistakes.filter((a) => a.choice !== null),
+        ),
+        subset(
+          "保留のみ",
+          mistakes.filter((a) => a.choice === null),
+        ),
+        subset(
           "保存",
           rows.filter((a) => log.saved.includes(a.id)),
         ),
@@ -733,6 +786,23 @@ export async function openStudy(
       ),
     );
     if (mistakes.length) hot.enter = () => first.click();
+    const from = previous(session);
+    if (from && !log.run) {
+      const actions = nav(button("元の復習へ", () => resumeReview(from)));
+      if (rows[0].kind === "類題") {
+        const origin = all.get(from.ids[from.index])!.q;
+        const ids = rows.map((a) => a.id);
+        for (const [j, id] of ids.entries()) {
+          if (!matchesSkill(origin, all.get(id)!.q)) continue;
+          actions.append(
+            button("確認対象　" + (j + 1) + "問目の根拠", () =>
+              review(ids, j, () => result(session), rows),
+            ),
+          );
+        }
+      }
+      body.append(actions);
+    }
     const rail = el("div", "", "rail");
     body.append(rail);
     for (const [i, a] of rows.entries()) {
@@ -751,27 +821,23 @@ export async function openStudy(
       rail.append(b);
     }
   }
-  function review(
-    ids: string[],
-    i: number,
-    back: Action,
-    rows?: Answer[],
-    browse = false,
-  ) {
+  function review(ids: string[], i: number, back: Action, rows?: Answer[]) {
     clear();
     const { q, g } = all.get(ids[i])!,
-      a = rows?.[i] ?? latest(q.id);
-    const wasSeen = log.seen.includes(q.id);
-    if (!wasSeen) {
+      a = rows?.[i] ?? latest(q);
+    const present = () => {
+      if (log.seen.includes(q.id)) return;
       log.seen.push(q.id);
       save();
-    }
+    };
+    // A photograph alone does not expose any of the recorded options.
+    if (g.part !== 1) present();
     const row = header(
       "Part " + g.part + "　" + (i + 1) + " / " + ids.length,
       back,
     );
     const move = (j: number) => {
-      if (j >= 0 && j < ids.length) review(ids, j, back, rows, browse);
+      if (j >= 0 && j < ids.length) review(ids, j, back, rows);
     };
     hot.arrowleft = () => move(i - 1);
     hot.arrowright = () => move(i + 1);
@@ -792,27 +858,34 @@ export async function openStudy(
     body.append(wrap);
     const canReveal =
       g.items.length === 1 ||
-      g.items.every((x) =>
-        log.attempts.some((a) => a.id === x.id && a.revision === x.revision),
-      );
+      g.items.every((x) => log.attempts.some((a) => compatibleAnswer(x, a)));
     const script = el("section"),
       lesson = el("section", "", "lesson"),
       support = el("details");
     prompt(q, g, panel);
     const tools = nav();
     panel.append(tools, lesson);
-    const again = () => begin([g], "再挑戦");
+    const location: ReviewLocation = {
+      ids,
+      index: i,
+      session: rows?.[i].session,
+    };
+    const again = () => begin([g], "再挑戦", location);
     const listen = (l?: Group["lines"][number]) => {
-      void player.play(
-        url(g.audio!),
-        l?.start ?? 0,
-        l?.end,
-        () => {},
-        () => {
-          err.textContent = "音声を読み込めませんでした";
-        },
-        rate,
-      );
+      void player
+        .play(
+          url(g.audio!),
+          l?.start ?? 0,
+          l?.end,
+          () => {},
+          () => {
+            err.textContent = "音声を読み込めませんでした";
+          },
+          rate,
+        )
+        .then(() => {
+          if (panel.isConnected && player.playing) present();
+        });
     };
     let rate = 1;
     if (g.audio) {
@@ -831,16 +904,15 @@ export async function openStudy(
     }
     const reveal = () => {
       if (!canReveal) return;
-      if (
-        !log.reveals.some((x) => x.id === q.id && x.revision === q.revision)
-      ) {
+      present();
+      if (!hasRevealed(q, log)) {
         log.reveals.push({ id: q.id, at: Date.now(), revision: q.revision });
         save();
       }
       lesson.replaceChildren();
       const f = q.feedback;
       lesson.append(el("h2", "正答　" + q.key, "hit"));
-      if (a && a.revision === q.revision)
+      if (a && compatibleAnswer(q, a))
         lesson.append(
           el(
             "p",
@@ -860,6 +932,14 @@ export async function openStudy(
       if (g.part === 5)
         lesson.append(el("p", q.stem.replace("{{gap}}", q.choices[q.key]!)));
       if (q.basis) lesson.append(el("small", "決め手　" + q.basis));
+      const from = previous(a?.session);
+      if (
+        a?.kind === "類題" &&
+        from &&
+        matchesSkill(all.get(from.ids[from.index])!.q, q)
+      ) {
+        lesson.append(el("h3", "確認対象の根拠"), el("p", f.steps[0].focus));
+      }
       lesson.append(
         el("p", f.summary),
         el("h3", "次の問題で試すこと"),
@@ -893,13 +973,17 @@ export async function openStudy(
         support.open = !support.open;
       };
       if (g.audio) {
+        const translations: HTMLElement[] = [];
         for (const [j, l] of g.lines.entries()) {
           const b = button(
             "▶ " + l.speaker + "　" + l.en,
             () => listen(l),
             "script-line",
           );
-          b.append(el("small", l.ja));
+          const ja = el("small", l.ja);
+          ja.hidden = true;
+          translations.push(ja);
+          b.append(ja);
           script.append(b);
           if (j < 9) hot[String(j + 1)] = () => b.click();
         }
@@ -910,7 +994,10 @@ export async function openStudy(
           dialog.focus({ preventScroll: true });
         };
         hot.s = hide;
-        tools.append(button("原文・解説　S", hide));
+        support.ontoggle = () => {
+          for (const ja of translations) ja.hidden = !support.open;
+        };
+        tools.append(button("原文・解説　S", hide), button("訳　T", hot.t));
       }
       const next = related(
         groups.filter((x) => x.part === g.part),
@@ -919,17 +1006,19 @@ export async function openStudy(
       );
       const actions = nav(button("再挑戦", again));
       if (next) {
-        hot.n = () => begin([next], "類題");
+        hot.n = () => begin([next], "類題", location);
         actions.append(button("未見の類題　N", hot.n, "primary"));
       } else actions.append(el("small", "未見の類題なし"));
       lesson.append(actions);
+      // Opening the explanation removes the focused disclosure button.
+      dialog.focus({ preventScroll: true });
     };
     if (!canReveal) {
       lesson.append(
         el("p", "共通資料の解説は、全設問に回答した後に開けます。"),
         button("この資料を解く", () => begin([g], "通常")),
       );
-    } else if (browse && !a) {
+    } else if (!a || !compatibleAnswer(q, a)) {
       lesson.append(
         button("解説を見る", reveal),
         button("この問題を解く", () => begin([g], "通常")),

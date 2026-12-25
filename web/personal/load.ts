@@ -1,4 +1,6 @@
 import { audioBook } from "../study";
+import { audioIdentity } from "./aliases";
+export { audioIdentity };
 import { check } from "../core";
 import { parsePack, verifyUpdate, type Pack } from "./pack";
 import type { IDBPDatabase } from "idb";
@@ -90,7 +92,7 @@ async function partTwo(p: Pack, cache: Cache) {
       const translation = Object.fromEntries(
         g.lines.map((l) => [l.speaker, l.ja]),
       );
-      const focus = q.feedback.steps[0].focus;
+      const focus = q.cues?.focus ?? q.feedback.steps[0].focus;
       const highlights = [
         {
           target: "Q",
@@ -100,10 +102,16 @@ async function partTwo(p: Pack, cache: Cache) {
         },
         {
           target: q.key,
-          text: q.choices[q.key],
+          text: q.cues?.evidence ?? q.choices[q.key],
           role: "evidence",
           occurrence: 1,
         },
+        ...Object.entries(q.cues?.distractors ?? {}).map(([target, text]) => ({
+          target,
+          text,
+          role: "distractor",
+          occurrence: 1,
+        })),
       ];
       return {
         id: g.id,
@@ -154,6 +162,7 @@ export async function load(
   const log: Log | undefined = await db.get("data", "lr-log");
   if (old)
     verifyUpdate(old, p, !!log?.run || !!(await db.get("data", "listen")));
+  audioIdentity(p, voices);
   const bookId = p.id + ".p2";
   const rest = voices.filter((b) => b.id !== bookId);
   check(

@@ -311,6 +311,11 @@ test("suggests an entirely unseen group with matching skills and a different fam
   expect(
     related(pool, current.items[0], [seen.items[1].id, match.items[0].id]),
   ).toBeUndefined();
+  current.items[0].transferId = "check-location";
+  match.items[0].transferId = "check-time";
+  expect(related(pool, current.items[0], [])).toBeUndefined();
+  match.items[1].transferId = "check-location";
+  expect(related(pool, current.items[0], [])).toBe(match);
 });
 
 function storage(values: Record<string, unknown> = {}) {
@@ -716,4 +721,347 @@ test("a retry after disclosure cannot migrate into first-attempt statistics", ()
     afterReveal: true,
   });
   expect(() => mergeLog(p, empty(), snapshotLog(p, log))).toThrow();
+});
+
+test.each([1, 5])(
+  "F04: saving an unanswered Part %d slot requires explicit disclosure",
+  async (part) => {
+    const body = studyEnvironment();
+    localStorage.setItem("lr.part", String(part));
+    const sample = group(part);
+    const { db, data } = storage();
+    await openStudy(db, manifest(sample), vi.fn(), [0, 0]);
+    body.find("1–1")!.click();
+    body.find("1")!.click();
+    body.find("☆ 保存　F")!.click();
+    body.find("← 戻る")!.click();
+    body.find("保存 1")!.click();
+    const read = () => data.get("lr-log") as Log;
+    expect(read().attempts).toEqual([]);
+    expect(read().reveals).toEqual([]);
+    expect(read().seen).toEqual(part === 1 ? [] : [sample.items[0].id]);
+    expect(body.find("正答　A")).toBeUndefined();
+    expect(body.querySelectorAll(".script-line")).toHaveLength(0);
+    body.find("解説を見る")!.click();
+    expect(body.find("正答　A")).toBeDefined();
+    expect(read().seen).toEqual([sample.items[0].id]);
+    expect(read().reveals).toHaveLength(1);
+    expect(read().attempts).toEqual([]);
+  },
+);
+
+test("F05: three incorrect answers remain isolated from a hold and a saved correct answer", async () => {
+  const body = studyEnvironment();
+  const passage = group(7, "source", 5);
+  const log = empty();
+  log.attempts = passage.items.map((q, i) =>
+    attempt(q, (["B", null, "C", "A", "D"] as const)[i]),
+  );
+  log.seen = passage.items.map((q) => q.id);
+  log.saved = [passage.items[3].id];
+  log.result = log.attempts[0].session;
+  const { db } = storage({ "lr-log": log });
+  await openStudy(db, manifest(passage), vi.fn(), [0, 0]);
+  expect(body.find("誤答のみ 3")).toBeDefined();
+  expect(body.find("保留のみ 1")).toBeDefined();
+  body.find("前回の結果")!.click();
+  expect(body.find("誤答・保留　4")).toBeDefined();
+  expect(body.find("保留のみ　1")).toBeDefined();
+  body.find("誤答のみ　3")!.click();
+  for (const i of [0, 2, 4]) {
+    expect(body.find(passage.items[i].stem)).toBeDefined();
+    if (i < 4) body.find("次 →")!.click();
+  }
+  expect(body.find("Part 7　3 / 3")).toBeDefined();
+  expect(body.find("次 →")!.disabled).toBe(true);
+});
+
+test("F06/F07: a whole related group identifies the target after grading and returns to the original review position", async () => {
+  const body = studyEnvironment();
+  const source = group(7, "source", 4),
+    other = group(7, "other", 4);
+  source.items[1].skillId = other.items[2].skillId = "same-skill";
+  const log = empty();
+  log.attempts = source.items.map((q, i) => ({
+    ...attempt(q, i === 2 ? "A" : "C"),
+    uid: "original-" + i,
+  }));
+  log.seen = source.items.map((q) => q.id);
+  log.result = log.attempts[0].session;
+  const { db, data } = storage({ "lr-log": log });
+  await openStudy(db, manifest(source, other), vi.fn(), [0, 0]);
+  body.find("前回の結果")!.click();
+  body.find("誤答・保留　3")!.click();
+  body.find("次 →")!.click();
+  body.find("未見の類題　N")!.click();
+  await vi.waitFor(() => expect(body.find(other.items[0].stem)).toBeDefined());
+  for (const q of other.items) {
+    expect(body.find(q.stem)).toBeDefined();
+    expect(body.find("確認対象　3問目の根拠")).toBeUndefined();
+    expect(body.find("same-skill")).toBeUndefined();
+    body.querySelectorAll(".opt")[0].click();
+  }
+  await vi.waitFor(() => expect(body.find("類題の結果")).toBeDefined());
+  expect(body.find("確認対象　3問目の根拠")).toBeDefined();
+  body.find("確認対象　3問目の根拠")!.click();
+  expect(body.find(other.items[2].stem)).toBeDefined();
+  expect(body.find(other.items[2].feedback.steps[0].focus)).toBeDefined();
+  body.find("← 戻る")!.click();
+  body.find("元の復習へ")!.click();
+  expect(body.find("Part 7　2 / 3")).toBeDefined();
+  expect(body.find(source.items[1].stem)).toBeDefined();
+  body.find("次 →")!.click();
+  expect(body.find(source.items[3].stem)).toBeDefined();
+  const stored = data.get("lr-log") as Log;
+  expect(stored.attempts.map((a) => a.kind)).toEqual([
+    ...Array(4).fill("通常"),
+    ...Array(4).fill("類題"),
+  ]);
+  expect(stored.attempts.slice(0, 4)).toEqual(log.attempts);
+  expect(() => snapshotLog(manifest(source, other), stored)).not.toThrow();
+});
+
+test("held material is omitted from practice, saved slots and previous results, while history survives", async () => {
+  const body = studyEnvironment();
+  localStorage.setItem("lr.part", "5");
+  const held = group(5, "held-question"),
+    active = group(5, "active-question");
+  const q = held.items[0];
+  q.heldReason = "別解の可能性";
+  q.compatibleFrom = 1;
+  q.revision++;
+  expect(plan([held], 1, "混合", empty())).toEqual([]);
+  expect(related([held], active.items[0], [])).toBeUndefined();
+  expect(related([active], q, [])).toBeUndefined();
+  const p = manifest(held, active),
+    log = empty();
+  log.attempts = [
+    { ...attempt(q, "B"), uid: "old-attempt", revision: 1 },
+    { ...attempt(active.items[0], "A"), uid: "kept-attempt" },
+  ];
+  log.result = log.attempts[0].session;
+  log.seen = [q.id, active.items[0].id];
+  log.saved = [q.id];
+  const { db, data } = storage({ "lr-log": log });
+  await openStudy(db, p, vi.fn(), [0, 0]);
+  expect(body.find("1–1")).toBeDefined();
+  expect(body.find("保存 0")?.disabled).toBe(true);
+  expect(body.find("誤答のみ 0")?.disabled).toBe(true);
+  body.find("前回の結果")!.click();
+  expect(body.find("正解　1 / 1")).toBeDefined();
+  body.find("全問　1")!.click();
+  expect(
+    body.find(active.items[0].stem.replace("{{gap}}", " ______ ")),
+  ).toBeDefined();
+  expect(body.find("未見の類題なし")).toBeDefined();
+  const imported = mergeLog(
+    p,
+    empty(),
+    snapshotLog(p, data.get("lr-log") as Log),
+  );
+  expect(imported.attempts).toEqual(log.attempts);
+  expect(imported.saved).toEqual([q.id]);
+});
+
+test("a feedback-only revision reuses matching answers and disclosures without rewriting history", async () => {
+  const body = studyEnvironment();
+  const g = group(7),
+    original = manifest(g),
+    log = empty();
+  log.seen = g.items.map((q) => q.id);
+  log.attempts = g.items.map((q, i) => ({
+    ...attempt(q, i === 0 ? "C" : "A"),
+    uid: "prior-" + i,
+  }));
+  log.result = log.attempts[0].session;
+  log.reveals = [{ id: g.items[0].id, revision: 1, at: 2 }];
+  const current = nextVersion(structuredClone(original));
+  for (const q of current.groups[0].items) {
+    q.compatibleFrom = 1;
+    q.revision = 2;
+    q.feedback.summary = "Updated explanation";
+  }
+  verifyUpdate(original, current, false);
+  const restored = mergeLog(current, empty(), snapshotLog(original, log));
+  const { db, data } = storage({ "lr-log": restored });
+  await openStudy(db, current, vi.fn(), [0, 0]);
+  expect(body.find("誤答のみ 1")).toBeDefined();
+  body.find("前回の結果")!.click();
+  body.find("誤答のみ　1")!.click();
+  expect(body.find("回答　C　1.2 / 30 秒")).toBeDefined();
+  expect(body.find("Updated explanation")).toBeDefined();
+  expect((data.get("lr-log") as Log).reveals).toEqual(log.reveals);
+  body.find("再挑戦")!.click();
+  await vi.waitFor(() => expect(body.querySelectorAll(".opt")).toHaveLength(4));
+  body.querySelectorAll(".opt")[0].click();
+  body.querySelectorAll(".opt")[0].click();
+  await vi.waitFor(() => expect(body.find("正解　2 / 2")).toBeDefined());
+  const result = data.get("lr-log") as Log;
+  expect(result.attempts.slice(0, 2)).toEqual(log.attempts);
+  expect(
+    result.attempts.slice(2).map((a) => [a.revision, a.first, a.afterReveal]),
+  ).toEqual([
+    [2, false, true],
+    [2, false, false],
+  ]);
+  body.find("元の復習へ")!.click();
+  expect(body.find("回答　C　1.2 / 30 秒")).toBeDefined();
+  const changed = structuredClone(current);
+  changed.groups[0].items[0].choices.C = "Changed choice";
+  expect(() => verifyUpdate(original, changed, false)).toThrow();
+});
+
+test.each(["revision", "key"])(
+  "a mismatched %s never unlocks a shared explanation",
+  async (kind) => {
+    const body = studyEnvironment();
+    const g = group(7),
+      original = manifest(g),
+      log = empty();
+    log.seen = g.items.map((q) => q.id);
+    log.attempts = g.items.map((q, i) => ({
+      ...attempt(q, i === 0 ? "B" : "A"),
+      uid: "prior-" + i,
+    }));
+    log.result = log.attempts[0].session;
+    const current = nextVersion(structuredClone(original));
+    const q = current.groups[0].items[0];
+    q.revision = 2;
+    if (kind === "key") {
+      q.compatibleFrom = 1;
+      log.attempts[0].key = "D";
+      expect(() =>
+        mergeLog(current, empty(), snapshotLog(original, log)),
+      ).toThrow("回答の不一致");
+    }
+    const { db, data } = storage({ "lr-log": log });
+    await openStudy(db, current, vi.fn(), [0, 0]);
+    expect(body.find("誤答のみ 0")?.disabled).toBe(true);
+    expect(plan(current.groups, 2, "弱点復習", log)).toEqual([]);
+    body.find("1–2")!.click();
+    body.find("2")!.click();
+    expect(body.find("この資料を解く")).toBeDefined();
+    expect(body.find("正答　A")).toBeUndefined();
+    expect((data.get("lr-log") as Log).reveals).toEqual([]);
+  },
+);
+
+import { audioIdentity } from "./personal/aliases";
+import { combineRecords, markSeen } from "./records";
+import { records } from "./study";
+
+test("F01: signed-off aliases preserve the original stamps, order, results, bookmarks and first blind retries", () => {
+  const g = group(2);
+  const pack = manifest(g),
+    target = g.items[0].id;
+  const book = "example-old",
+    id = "legacy-q";
+  pack.aliases = [{ book, id, target }];
+  const prior = {
+    book,
+    id,
+    revision: 1,
+    at: 5,
+    choice: null,
+    uid: "attempt",
+    sessionId: "set",
+    part: 2,
+    answer: "A",
+    first: true,
+    replay: false,
+    full: true,
+    flag: true,
+    interrupted: false,
+    version: 1,
+    initial: null,
+    final: null,
+    wait: null,
+  };
+  const old = records.parse({
+    shown: [{ book, id, revision: 1, at: 2, path: "演習" }],
+    audio: [prior],
+    practice: [
+      {
+        ...prior,
+        first: false,
+        uid: "retry",
+        choice: "A",
+        original: "attempt",
+        event: "retry",
+        firstBlind: true,
+        afterReveal: false,
+        at: 6,
+      },
+      {
+        book,
+        id,
+        revision: 1,
+        at: 7,
+        choice: null,
+        event: "bookmark",
+        flag: true,
+        uid: "mark",
+      },
+    ],
+  });
+  const { convert } = audioIdentity(parsePack(pack), []);
+  const projected = convert(old);
+  expect(old.audio[0].id).toBe(id);
+  expect(projected.audio[0]).toMatchObject({
+    id: target,
+    book: pack.id + ".p2",
+    choice: null,
+    answer: "A",
+    first: true,
+    source: { book, id, version: 1 },
+  });
+  expect(projected.practice[0]).toMatchObject({
+    id: target,
+    original: "attempt",
+    firstBlind: true,
+    afterReveal: false,
+  });
+  expect(projected.practice[1]).toMatchObject({ id: target, flag: true });
+  const seen = new Set<string>();
+  markSeen(seen, projected);
+  expect([...seen]).toEqual([target]);
+  const later = records.parse({
+    shown: [],
+    practice: [],
+    audio: [
+      { ...prior, uid: "another", at: 20, id: target, book: pack.id + ".p2" },
+    ],
+  });
+  const both = combineRecords(later, projected);
+  expect(both.audio.map((x) => x.first)).toEqual([true, false]);
+  expect(combineRecords(convert(both), convert(old))).toEqual(both);
+  expect(() =>
+    combineRecords(projected, {
+      ...projected,
+      audio: [{ ...projected.audio[0], choice: "C" }],
+    }),
+  ).toThrow(/履歴ID/);
+  expect(() =>
+    convert({ ...old, audio: [{ ...old.audio[0], answer: "B" }] }),
+  ).toThrow(/正答/);
+  pack.aliases.push(pack.aliases[0]);
+  expect(() => parsePack(pack)).toThrow(/旧音声ID/);
+});
+
+test("F01: suppress only registered equivalent editions, never an edited script", () => {
+  const g = group(2),
+    q = g.items[0];
+  const p = manifest(g);
+  p.aliases = [
+    { book: "earlier", id: "old", target: q.id, variants: { C: ["Purple"] } },
+  ];
+  const book = {
+    id: "earlier",
+    groups: [
+      { items: [{ ...q, id: "old", choices: { ...q.choices, C: "Purple." } }] },
+    ],
+  } as unknown as Parameters<typeof audioIdentity>[1][number];
+  expect(audioIdentity(p, [book]).visible).toEqual([]);
+  book.groups[0].items[0].choices.B = "Something else";
+  expect(() => audioIdentity(p, [book])).toThrow(/旧原稿/);
 });

@@ -18,6 +18,7 @@ const track = z.object({
   C: span,
 });
 const speech = z.object({
+  transferId: id.optional(),
   id,
   revision: pos,
   intent: text,
@@ -143,8 +144,10 @@ export async function audioBook(raw: unknown, dev: boolean) {
     );
   return b;
 }
-const stamp = z.object({ book: id, id, revision: pos, at: pos, path: text });
+const source = z.object({ book: id, id, revision: pos.optional(), version: pos.optional(), first: z.boolean().optional() }).optional();
+const stamp = z.object({ book: id, id, revision: pos, at: pos, path: text, source });
 const trial = z.object({
+  source,
   id,
   at: pos,
   choice: z.enum(keys).nullable(),
@@ -179,10 +182,12 @@ const result = trial.extend({
   initial: z.number().nullable(),
   final: z.number().nullable(),
   wait: z.number().nullable(),
+  reactionMs: z.int().nonnegative().nullable().optional(),
+  autoConfirmed: z.boolean().optional(),
 });
 export const records = z.object({
   shown: z.array(stamp),
-  practice: z.array(z.union([result, trial])),
+  practice: z.array(z.union([result, trial.strict()])),
   audio: z.array(result),
 });
 export type Records = z.infer<typeof records>;
@@ -1056,12 +1061,11 @@ export function study(
                 (q.choices as Record<string, string>)[q.key],
             ),
           );
-          if (q.completed)
-            solution.append(el("p", q.completed), el("p", q.translation));
           if (
-            q.group.part !== 6 ||
-            q.group.items.every((x) => latest.has(x.id))
-          )
+            q.group.items.every((x) => latest.has(x.id) || rec.practice.some(t=>t.id===x.id && !t.event))
+          ) {
+            if (q.basis) solution.append(el("p",q.basis));
+            if (q.completed) solution.append(el("p",q.completed));
             solution.append(
               el("p", q.feedback.summary),
               ...q.feedback.steps.map((x) => el("p", x.why)),
@@ -1070,7 +1074,12 @@ export function study(
               ),
               el("p", q.feedback.transfer),
             );
-          else
+            if (q.translation) {
+              const details=el("details");
+              details.append(el("summary","訳"),el("p",q.translation));
+              solution.append(details);
+            }
+          } else
             solution.append(el("p", "文書の全問回答後に共通解説を表示します"));
         };
         const check = button("答え合わせ", () => void reveal());

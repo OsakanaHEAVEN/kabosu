@@ -1,11 +1,11 @@
 {
  "id": "kabosu-reading-600-001",
- "version": 1,
+ "version": 2,
  "status": "approved",
  "approval": {
   "editor": "ChatGPT",
   "reviewer": "ChatGPT",
-  "version": 1,
+  "version": 2,
   "unique": true,
   "sourcesChecked": true,
   "proofread": true
@@ -18,7 +18,7 @@
    "items": [
     {
      "id": "P5-POS-0101",
-     "revision": 2,
+     "revision": 3,
      "skillId": "POS-07",
      "familyId": "POS-07-F002",
      "level": "standard",
@@ -29,7 +29,10 @@
       "C": "currency",
       "D": "currents"
      },
-     "key": "A"
+     "key": "A",
+     "compatibleFrom": 2,
+     "basis": "意味・語法",
+     "translation": "顧客担当者は、顧客の連絡先の記録をすべてできる限り最新の状態に保つため、日々変更点を入力しなければなりません。"
     }
    ]
   },
@@ -40,7 +43,7 @@
    "items": [
     {
      "id": "P5-POS-0063",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-05",
      "familyId": "POS-05-F001",
      "level": "basic",
@@ -51,7 +54,10 @@
       "C": "inspecting",
       "D": "inspection"
      },
-     "key": "D"
+     "key": "D",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "瓶詰め施設の点検は、10時ちょうどに正門付近から始まります。"
     }
    ]
   },
@@ -62,7 +68,7 @@
    "items": [
     {
      "id": "P5-POS-0097",
-     "revision": 2,
+     "revision": 3,
      "skillId": "POS-07",
      "familyId": "POS-07-F001",
      "level": "basic",
@@ -73,7 +79,10 @@
       "C": "quickness",
       "D": "quicken"
      },
-     "key": "A"
+     "key": "A",
+     "compatibleFrom": 2,
+     "basis": "構造",
+     "translation": "請求先住所を保存しておくと、次回からオンラインでの買い物が手早く便利にできるようになります。"
     }
    ]
   },
@@ -84,7 +93,7 @@
    "items": [
     {
      "id": "P5-POS-0120",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-08",
      "familyId": "POS-08-F004",
      "level": "advanced",
@@ -95,7 +104,10 @@
       "C": "returns",
       "D": "returned"
      },
-     "key": "D"
+     "key": "D",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "購買責任者は、詳しい診断を受けるため、故障したコンプレッサーをメーカーに返送させました。"
     }
    ]
   },
@@ -106,7 +118,7 @@
    "items": [
     {
      "id": "P5-POS-0091",
-     "revision": 2,
+     "revision": 3,
      "skillId": "POS-06",
      "familyId": "POS-06-F003",
      "level": "standard",
@@ -117,7 +129,10 @@
       "C": "preferable",
       "D": "preference"
      },
-     "key": "C"
+     "key": "C",
+     "compatibleFrom": 2,
+     "basis": "意味・語法",
+     "translation": "壊れやすい品物には、一重の段ボール箱よりもしっかり保護できる二重の箱のほうが好まれるようになりました。"
     }
    ]
   },
@@ -128,7 +143,7 @@
    "items": [
     {
      "id": "P5-POS-0030",
-     "revision": 2,
+     "revision": 3,
      "skillId": "POS-02",
      "familyId": "POS-02-F003",
      "level": "basic",
@@ -139,7 +154,10 @@
       "C": "nearness",
       "D": "neared"
      },
-     "key": "B"
+     "key": "B",
+     "compatibleFrom": 2,
+     "basis": "構造",
+     "translation": "週末の在庫一掃セールの後、倉庫の棚はほとんど空になりました。"
     }
    ]
   },
@@ -150,7 +168,7 @@
    "items": [
     {
      "id": "P5-POS-0149",
-     "revision": 2,
+     "revision": 3,
      "skillId": "POS-11",
      "familyId": "POS-11-F003",
      "level": "advanced",
@@ -161,7 +179,10 @@
       "C": "security",
       "D": "securing"
      },
-     "key": "A"
+     "key": "A",
+     "compatibleFrom": 2,
+     "basis": "構造",
+     "translation": "二要素認証は、オンラインバンキングの利用中の安全を保ち、不正アクセスを受けにくくするのに役立ちます。"
     }
    ]
   },
@@ -172,7 +193,7 @@
    "items": [
     {
      "id": "K600-P5-0001",
-     "revision": 1,
+     "revision": 2,
      "skillId": "REF-02",
      "familyId": "K600-REF-02-01",
      "level": "advanced",
@@ -183,7 +204,10 @@
       "C": "it",
       "D": "them"
      },
-     "key": "B"
+     "key": "B",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "月曜日の会議メモは、先週のものよりずっとわかりやすくなっています。"
     }
    ]
   },
@@ -194,7 +218,7 @@
    "items": [
     {
      "id": "K600-P5-0002",
-     "revision": 1,
+     "revision": 2,
      "skillId": "LEX-03",
      "familyId": "K600-LEX-03-01",
      "level": "standard",
@@ -205,7 +229,10 @@
       "C": "helpful",
       "D": "frequent"
      },
-     "key": "A"
+     "key": "A",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "到着予定時刻を確認するため、ホテルのフロントにお電話ください。"
     }
    ]
   },
@@ -216,7 +243,7 @@
    "items": [
     {
      "id": "K600-P5-0003",
-     "revision": 1,
+     "revision": 2,
      "skillId": "REF-01",
      "familyId": "K600-REF-01-01",
      "level": "standard",
@@ -227,7 +254,10 @@
       "C": "me",
       "D": "mine"
      },
-     "key": "C"
+     "key": "C",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "運転手は裏口でサトウさんと私に配送リストを手渡しました。"
     }
    ]
   },
@@ -238,7 +268,7 @@
    "items": [
     {
      "id": "K600-P5-0004",
-     "revision": 1,
+     "revision": 2,
      "skillId": "VER-01",
      "familyId": "K600-VER-01-01",
      "level": "basic",
@@ -249,7 +279,10 @@
       "C": "were",
       "D": "be"
      },
-     "key": "B"
+     "key": "B",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "配送先住所の一覧は準備ができており、マネージャーの机の上にあります。"
     }
    ]
   },
@@ -260,7 +293,7 @@
    "items": [
     {
      "id": "K600-P5-0005",
-     "revision": 1,
+     "revision": 2,
      "skillId": "PRE-06",
      "familyId": "K600-PRE-06-01",
      "level": "basic",
@@ -271,7 +304,10 @@
       "C": "meeting",
       "D": "met"
      },
-     "key": "C"
+     "key": "C",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "当社の営業チームは、明日の朝、新しい取引先の方にお会いするのを楽しみにしています。"
     }
    ]
   },
@@ -282,7 +318,7 @@
    "items": [
     {
      "id": "K600-P5-0006",
-     "revision": 1,
+     "revision": 2,
      "skillId": "LEX-03",
      "familyId": "K600-LEX-03-01",
      "level": "basic",
@@ -293,7 +329,10 @@
       "C": "helpful",
       "D": "crowded"
      },
-     "key": "A"
+     "key": "A",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "社員食堂は毎日午後に新鮮な果物と冷たい飲み物を提供しています。"
     }
    ]
   },
@@ -304,7 +343,7 @@
    "items": [
     {
      "id": "K600-P5-0007",
-     "revision": 1,
+     "revision": 2,
      "skillId": "PRE-05",
      "familyId": "K600-PRE-05-01",
      "level": "standard",
@@ -315,7 +354,10 @@
       "C": "to",
       "D": "at"
      },
-     "key": "B"
+     "key": "B",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "2階の冬物ジャケットのほとんどが、今は半額です。"
     }
    ]
   },
@@ -326,7 +368,7 @@
    "items": [
     {
      "id": "K600-P5-0008",
-     "revision": 1,
+     "revision": 2,
      "skillId": "VER-03",
      "familyId": "K600-VER-03-01",
      "level": "basic",
@@ -337,7 +379,10 @@
       "C": "giving",
       "D": "given"
      },
-     "key": "D"
+     "key": "D",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "新入社員は全員、初日に印刷された安全の手引きを渡されます。"
     }
    ]
   },
@@ -348,7 +393,7 @@
    "items": [
     {
      "id": "K600-P5-0009",
-     "revision": 2,
+     "revision": 3,
      "skillId": "LEX-04",
      "familyId": "K600-LEX-04-01",
      "level": "standard",
@@ -359,7 +404,10 @@
       "C": "politely",
       "D": "briefly"
      },
-     "key": "A"
+     "key": "A",
+     "compatibleFrom": 2,
+     "basis": "意味・語法",
+     "translation": "ホールは全500席のうち空席が2席しかなく、ほぼ満席でした。"
     }
    ]
   },
@@ -370,7 +418,7 @@
    "items": [
     {
      "id": "K600-P5-0010",
-     "revision": 1,
+     "revision": 2,
      "skillId": "LEX-02",
      "familyId": "K600-LEX-02-01",
      "level": "standard",
@@ -381,7 +429,10 @@
       "C": "contract",
       "D": "receipt"
      },
-     "key": "D"
+     "key": "D",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "金曜日になる前に、出張経費の精算書にタクシーの領収書を添付してください。"
     }
    ]
   },
@@ -392,7 +443,7 @@
    "items": [
     {
      "id": "K600-P5-0011",
-     "revision": 1,
+     "revision": 2,
      "skillId": "CON-02",
      "familyId": "K600-CON-02-01",
      "level": "standard",
@@ -403,7 +454,10 @@
       "C": "Although",
       "D": "Until"
      },
-     "key": "C"
+     "key": "C",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "メインのエレベーターは修理中ですが、お客様は引き続き東側の階段をご利用いただけます。"
     }
    ]
   },
@@ -414,7 +468,7 @@
    "items": [
     {
      "id": "K600-P5-0012",
-     "revision": 1,
+     "revision": 2,
      "skillId": "VER-04",
      "familyId": "K600-VER-04-01",
      "level": "standard",
@@ -425,7 +479,10 @@
       "C": "applied",
       "D": "applies"
      },
-     "key": "B"
+     "key": "B",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "受付の仕事に応募する方は、日本語と英語の両方を話せなければなりません。"
     }
    ]
   },
@@ -436,7 +493,7 @@
    "items": [
     {
      "id": "K600-P5-0013",
-     "revision": 1,
+     "revision": 2,
      "skillId": "VER-05",
      "familyId": "K600-VER-05-01",
      "level": "basic",
@@ -447,7 +504,10 @@
       "C": "leaving",
       "D": "left"
      },
-     "key": "C"
+     "key": "C",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "搭乗ゲートのドア付近に大きなかばんを置いたままにしないでください。"
     }
    ]
   },
@@ -458,7 +518,7 @@
    "items": [
     {
      "id": "K600-P5-0014",
-     "revision": 1,
+     "revision": 2,
      "skillId": "REF-03",
      "familyId": "K600-REF-03-01",
      "level": "basic",
@@ -469,7 +529,10 @@
       "C": "many",
       "D": "one"
      },
-     "key": "D"
+     "key": "D",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "この部屋にはプリンターが2台あり、そのうち1台は用紙の補充が必要です。"
     }
    ]
   },
@@ -480,7 +543,7 @@
    "items": [
     {
      "id": "K600-P5-0015",
-     "revision": 1,
+     "revision": 2,
      "skillId": "LEX-01",
      "familyId": "K600-LEX-01-01",
      "level": "basic",
@@ -491,7 +554,10 @@
       "C": "print",
       "D": "sell"
      },
-     "key": "A"
+     "key": "A",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "学生は図書館の利用カードを使って、一度に5冊まで本を借りられます。"
     }
    ]
   },
@@ -502,7 +568,7 @@
    "items": [
     {
      "id": "K600-P5-0016",
-     "revision": 1,
+     "revision": 2,
      "skillId": "CON-02",
      "familyId": "K600-CON-02-01",
      "level": "basic",
@@ -513,7 +579,10 @@
       "C": "unless",
       "D": "until"
      },
-     "key": "A"
+     "key": "A",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "激しい吹雪で道路がふさがれたため、修理店は今日、早めに閉店しました。"
     }
    ]
   },
@@ -524,7 +593,7 @@
    "items": [
     {
      "id": "K600-P5-0017",
-     "revision": 1,
+     "revision": 2,
      "skillId": "VER-05",
      "familyId": "K600-VER-05-01",
      "level": "basic",
@@ -535,7 +604,10 @@
       "C": "hired",
       "D": "to hire"
      },
-     "key": "D"
+     "key": "D",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "工場長は秋の繁忙期を迎える前に、作業員をさらに10人雇うことにしました。"
     }
    ]
   },
@@ -546,7 +618,7 @@
    "items": [
     {
      "id": "K600-P5-0018",
-     "revision": 1,
+     "revision": 2,
      "skillId": "PRE-04",
      "familyId": "K600-PRE-04-01",
      "level": "standard",
@@ -557,7 +629,10 @@
       "C": "a little",
       "D": "several"
      },
-     "key": "C"
+     "key": "C",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "朝の通勤電車が2番線から出発するまで、まだ少し時間があります。"
     }
    ]
   },
@@ -568,7 +643,7 @@
    "items": [
     {
      "id": "K600-P5-0019",
-     "revision": 1,
+     "revision": 2,
      "skillId": "CON-05",
      "familyId": "K600-CON-05-01",
      "level": "standard",
@@ -579,7 +654,10 @@
       "C": "nor",
       "D": "but"
      },
-     "key": "B"
+     "key": "B",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "当店の週末セールでは、冬用コートと革のブーツの両方を割り引きます。"
     }
    ]
   },
@@ -590,7 +668,7 @@
    "items": [
     {
      "id": "K600-P5-0020",
-     "revision": 1,
+     "revision": 2,
      "skillId": "LEX-04",
      "familyId": "K600-LEX-04-01",
      "level": "basic",
@@ -601,7 +679,10 @@
       "C": "rarely",
       "D": "politely"
      },
-     "key": "A"
+     "key": "A",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "ホテルの食堂は満席だったので、1時間後の席を用意してくれるようスタッフに頼みました。（an hour later は、1時間後にお願いしたとも読めます。）"
     }
    ]
   },
@@ -612,7 +693,7 @@
    "items": [
     {
      "id": "K600-P5-0021",
-     "revision": 1,
+     "revision": 2,
      "skillId": "CON-01",
      "familyId": "K600-CON-01-01",
      "level": "basic",
@@ -623,7 +704,10 @@
       "C": "while",
       "D": "because of"
      },
-     "key": "D"
+     "key": "D",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "部長の出張のため、毎週のスタッフ会議は金曜日に変更されました。"
     }
    ]
   },
@@ -634,7 +718,7 @@
    "items": [
     {
      "id": "K600-P5-0022",
-     "revision": 1,
+     "revision": 2,
      "skillId": "PRE-03",
      "familyId": "K600-PRE-03-01",
      "level": "standard",
@@ -645,7 +729,10 @@
       "C": "for",
       "D": "with"
      },
-     "key": "C"
+     "key": "C",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "リーさんは海外からのお客様のためにホテルの客室を予約する担当です。"
     }
    ]
   },
@@ -656,7 +743,7 @@
    "items": [
     {
      "id": "K600-P5-0023",
-     "revision": 1,
+     "revision": 2,
      "skillId": "VER-05",
      "familyId": "K600-VER-05-01",
      "level": "advanced",
@@ -667,7 +754,10 @@
       "C": "locking",
       "D": "locked"
      },
-     "key": "B"
+     "key": "B",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "今夜、最後の配送トラックが出た後は、忘れずに裏門に鍵をかけてください。"
     }
    ]
   },
@@ -678,7 +768,7 @@
    "items": [
     {
      "id": "K600-P5-0024",
-     "revision": 1,
+     "revision": 2,
      "skillId": "VER-08",
      "familyId": "K600-VER-08-01",
      "level": "basic",
@@ -689,7 +779,11 @@
       "C": "placing",
       "D": "placed"
      },
-     "key": "A"
+     "key": "A",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "出荷責任者は、新人の運転手に木製の棚に箱を置くよう頼みました。",
+     "heldReason": "依頼の A と作業中の運転手への質問の C が両立。原文と履歴を保持し、新規採点から外す。"
     }
    ]
   },
@@ -700,7 +794,7 @@
    "items": [
     {
      "id": "K600-P5-0025",
-     "revision": 1,
+     "revision": 2,
      "skillId": "REF-03",
      "familyId": "K600-REF-03-01",
      "level": "standard",
@@ -711,7 +805,10 @@
       "C": "the others",
       "D": "another"
      },
-     "key": "D"
+     "key": "D",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "このノートパソコンは売り切れですので、同じ価格帯の別の機種をご紹介します。"
     }
    ]
   },
@@ -722,7 +819,7 @@
    "items": [
     {
      "id": "K600-P5-0026",
-     "revision": 1,
+     "revision": 2,
      "skillId": "LEX-04",
      "familyId": "K600-LEX-04-01",
      "level": "standard",
@@ -733,7 +830,10 @@
       "C": "so",
       "D": "too"
      },
-     "key": "B"
+     "key": "B",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "食堂が2台目のレジを開けてから、昼食時の列がずっと速く進むようになりました。"
     }
    ]
   },
@@ -744,7 +844,7 @@
    "items": [
     {
      "id": "K600-P5-0027",
-     "revision": 1,
+     "revision": 2,
      "skillId": "LEX-07",
      "familyId": "K600-LEX-07-01",
      "level": "basic",
@@ -755,7 +855,10 @@
       "C": "pay",
       "D": "cost"
      },
-     "key": "C"
+     "key": "C",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "どのレジでも、食料品の代金は現金またはクレジットカードでお支払いいただけます。"
     }
    ]
   },
@@ -766,7 +869,7 @@
    "items": [
     {
      "id": "K600-P5-0028",
-     "revision": 1,
+     "revision": 2,
      "skillId": "PRE-03",
      "familyId": "K600-PRE-03-01",
      "level": "advanced",
@@ -777,7 +880,10 @@
       "C": "at",
       "D": "against"
      },
-     "key": "A"
+     "key": "A",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "改訂版の研修マニュアルは、いくつかの点で旧版と大きく異なります。"
     }
    ]
   },
@@ -788,7 +894,7 @@
    "items": [
     {
      "id": "K600-P5-0029",
-     "revision": 1,
+     "revision": 2,
      "skillId": "CON-01",
      "familyId": "K600-CON-01-01",
      "level": "basic",
@@ -799,7 +905,10 @@
       "C": "Despite",
       "D": "Even though"
      },
-     "key": "C"
+     "key": "C",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "雨模様にもかかわらず、500人を超える人が屋外ブースを訪れました。"
     }
    ]
   },
@@ -810,7 +919,7 @@
    "items": [
     {
      "id": "K600-P5-0030",
-     "revision": 1,
+     "revision": 2,
      "skillId": "VER-02",
      "familyId": "K600-VER-02-01",
      "level": "basic",
@@ -821,7 +930,10 @@
       "C": "is reviewing",
       "D": "reviewed"
      },
-     "key": "D"
+     "key": "D",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "当社の経理部は昨日の午後、月次予算報告書に目を通しました。"
     }
    ]
   },
@@ -837,7 +949,7 @@
    "items": [
     {
      "id": "K600-P6-0001",
-     "revision": 1,
+     "revision": 2,
      "skillId": "P6G-01",
      "familyId": "K600-P6G-01-01",
      "level": "basic",
@@ -849,11 +961,13 @@
       "C": "will plan",
       "D": "are planning"
      },
-     "key": "B"
+     "key": "B",
+     "compatibleFrom": 1,
+     "translation": "宛先　営業部全員\n差出人　オフィスマネージャーのタカハシ・ケンジ\n日付　10月8日\n件名　月例営業会議の会場変更\n\n今月の営業会議は10月12日（金）午前10時から開きます。当初は2階の会議室Bで開く予定でした。ところが、金曜日は塗装工事のためその部屋が使えません。そこで会場を4階の大研修ホールに変更しました。\n\n第3四半期の売上グラフを持参してください。会議の前半でそれらのグラフを確認します。\n\n新しい会場についてご質問があれば、木曜日の午後になる前に私のアシスタントのイトウさんにご連絡ください。\n\nご協力ありがとうございます。\n\nこの設問の選択肢\n(A) 計画する（現在）\n(B) 計画した\n(C) これから計画する\n(D) 計画しているところだ"
     },
     {
      "id": "K600-P6-0002",
-     "revision": 1,
+     "revision": 2,
      "skillId": "P6S-01",
      "familyId": "K600-P6S-01-01",
      "level": "standard",
@@ -865,11 +979,13 @@
       "C": "Everyone in the sales department prefers meeting on the second floor.",
       "D": "The fourth floor will be closed for painting on Friday."
      },
-     "key": "A"
+     "key": "A",
+     "compatibleFrom": 1,
+     "translation": "宛先　営業部全員\n差出人　オフィスマネージャーのタカハシ・ケンジ\n日付　10月8日\n件名　月例営業会議の会場変更\n\n今月の営業会議は10月12日（金）午前10時から開きます。当初は2階の会議室Bで開く予定でした。ところが、金曜日は塗装工事のためその部屋が使えません。そこで会場を4階の大研修ホールに変更しました。\n\n第3四半期の売上グラフを持参してください。会議の前半でそれらのグラフを確認します。\n\n新しい会場についてご質問があれば、木曜日の午後になる前に私のアシスタントのイトウさんにご連絡ください。\n\nご協力ありがとうございます。\n\nこの設問の選択肢\n(A) しかし、金曜日は塗装工事のためその部屋が使えません。\n(B) 大研修ホールはすでに別の行事の予約が入っています。\n(C) 営業部の全員が2階での会議を希望しています。\n(D) 金曜日は塗装工事のため4階が使えません。"
     },
     {
      "id": "K600-P6-0003",
-     "revision": 1,
+     "revision": 2,
      "skillId": "P6C-01",
      "familyId": "K600-P6C-01-01",
      "level": "advanced",
@@ -881,11 +997,13 @@
       "C": "He",
       "D": "They"
      },
-     "key": "D"
+     "key": "D",
+     "compatibleFrom": 1,
+     "translation": "宛先　営業部全員\n差出人　オフィスマネージャーのタカハシ・ケンジ\n日付　10月8日\n件名　月例営業会議の会場変更\n\n今月の営業会議は10月12日（金）午前10時から開きます。当初は2階の会議室Bで開く予定でした。ところが、金曜日は塗装工事のためその部屋が使えません。そこで会場を4階の大研修ホールに変更しました。\n\n第3四半期の売上グラフを持参してください。会議の前半でそれらのグラフを確認します。\n\n新しい会場についてご質問があれば、木曜日の午後になる前に私のアシスタントのイトウさんにご連絡ください。\n\nご協力ありがとうございます。\n\nこの設問の選択肢\n(A) それは（単数）\n(B) これは（単数）\n(C) 彼は\n(D) それらは（ここでは複数の売上グラフ）"
     },
     {
      "id": "K600-P6-0004",
-     "revision": 1,
+     "revision": 2,
      "skillId": "P6V-01",
      "familyId": "K600-P6V-01-01",
      "level": "standard",
@@ -897,7 +1015,9 @@
       "C": "contact",
       "D": "thank"
      },
-     "key": "C"
+     "key": "C",
+     "compatibleFrom": 1,
+     "translation": "宛先　営業部全員\n差出人　オフィスマネージャーのタカハシ・ケンジ\n日付　10月8日\n件名　月例営業会議の会場変更\n\n今月の営業会議は10月12日（金）午前10時から開きます。当初は2階の会議室Bで開く予定でした。ところが、金曜日は塗装工事のためその部屋が使えません。そこで会場を4階の大研修ホールに変更しました。\n\n第3四半期の売上グラフを持参してください。会議の前半でそれらのグラフを確認します。\n\n新しい会場についてご質問があれば、木曜日の午後になる前に私のアシスタントのイトウさんにご連絡ください。\n\nご協力ありがとうございます。\n\nこの設問の選択肢\n(A) 招待する\n(B) 後について行く\n(C) 連絡する\n(D) 感謝する"
     }
    ]
   },
@@ -913,7 +1033,7 @@
    "items": [
     {
      "id": "K600-P6-0005",
-     "revision": 1,
+     "revision": 2,
      "skillId": "P6V-06",
      "familyId": "K600-P6V-06-01",
      "level": "standard",
@@ -925,11 +1045,13 @@
       "C": "closed",
       "D": "pleased"
      },
-     "key": "D"
+     "key": "D",
+     "compatibleFrom": 1,
+     "translation": "グリーンリーフ・フィットネスクラブ　秋の入会特典\n\n中央駅の近くで、清潔で気軽に運動できる場所をお探しですか。グリーンリーフ・フィットネスクラブでは、新規会員向けの秋の特別入会キャンペーンをご案内できることをうれしく思います。\n\n10月中は入会金が無料になり、さらにパーソナルトレーナーの指導を2回無料で受けられます。当ジムには最新式のランニングマシンと温水プールがあり、夜にはヨガ教室も開いています。\n\n秋のプログラムの定員は新規会員50人に限られています。そのため、できるだけ早くオンラインでご予約いただくことをお勧めします。\n\n毎日午前9時から午後8時まで、スタッフがご質問にお答えします。今すぐ www.greenleaffitness.example をご覧ください。\n\nこの設問の選択肢\n(A) 残念に思っている\n(B) 静かな\n(C) 閉まっている\n(D) うれしく思っている"
     },
     {
      "id": "K600-P6-0006",
-     "revision": 1,
+     "revision": 2,
      "skillId": "P6C-06",
      "familyId": "K600-P6C-06-01",
      "level": "standard",
@@ -941,11 +1063,13 @@
       "C": "us",
       "D": "she"
      },
-     "key": "A"
+     "key": "A",
+     "compatibleFrom": 1,
+     "translation": "グリーンリーフ・フィットネスクラブ　秋の入会特典\n\n中央駅の近くで、清潔で気軽に運動できる場所をお探しですか。グリーンリーフ・フィットネスクラブでは、新規会員向けの秋の特別入会キャンペーンをご案内できることをうれしく思います。\n\n10月中は入会金が無料になり、さらにパーソナルトレーナーの指導を2回無料で受けられます。当ジムには最新式のランニングマシンと温水プールがあり、夜にはヨガ教室も開いています。\n\n秋のプログラムの定員は新規会員50人に限られています。そのため、できるだけ早くオンラインでご予約いただくことをお勧めします。\n\n毎日午前9時から午後8時まで、スタッフがご質問にお答えします。今すぐ www.greenleaffitness.example をご覧ください。\n\nこの設問の選択肢\n(A) あなたは・皆さんは\n(B) 私たちは\n(C) 私たちを・私たちに\n(D) 彼女は"
     },
     {
      "id": "K600-P6-0007",
-     "revision": 1,
+     "revision": 2,
      "skillId": "P6S-02",
      "familyId": "K600-P6S-02-01",
      "level": "basic",
@@ -957,11 +1081,13 @@
       "C": "Online reservations are not required for current club members.",
       "D": "Most evening yoga classes have plenty of open spots this month."
      },
-     "key": "B"
+     "key": "B",
+     "compatibleFrom": 1,
+     "translation": "グリーンリーフ・フィットネスクラブ　秋の入会特典\n\n中央駅の近くで、清潔で気軽に運動できる場所をお探しですか。グリーンリーフ・フィットネスクラブでは、新規会員向けの秋の特別入会キャンペーンをご案内できることをうれしく思います。\n\n10月中は入会金が無料になり、さらにパーソナルトレーナーの指導を2回無料で受けられます。当ジムには最新式のランニングマシンと温水プールがあり、夜にはヨガ教室も開いています。\n\n秋のプログラムの定員は新規会員50人に限られています。そのため、できるだけ早くオンラインでご予約いただくことをお勧めします。\n\n毎日午前9時から午後8時まで、スタッフがご質問にお答えします。今すぐ www.greenleaffitness.example をご覧ください。\n\nこの設問の選択肢\n(A) 秋のキャンペーンの申し込みは12月まで受け付けます。\n(B) 秋のプログラムの定員は新規会員50人に限られています。\n(C) 現在の会員はオンライン予約が不要です。\n(D) 夜のヨガ教室のほとんどは、今月はまだ十分に空きがあります。"
     },
     {
      "id": "K600-P6-0008",
-     "revision": 1,
+     "revision": 2,
      "skillId": "P6G-06",
      "familyId": "K600-P6G-06-01",
      "level": "basic",
@@ -973,7 +1099,9 @@
       "C": "from",
       "D": "with"
      },
-     "key": "C"
+     "key": "C",
+     "compatibleFrom": 1,
+     "translation": "グリーンリーフ・フィットネスクラブ　秋の入会特典\n\n中央駅の近くで、清潔で気軽に運動できる場所をお探しですか。グリーンリーフ・フィットネスクラブでは、新規会員向けの秋の特別入会キャンペーンをご案内できることをうれしく思います。\n\n10月中は入会金が無料になり、さらにパーソナルトレーナーの指導を2回無料で受けられます。当ジムには最新式のランニングマシンと温水プールがあり、夜にはヨガ教室も開いています。\n\n秋のプログラムの定員は新規会員50人に限られています。そのため、できるだけ早くオンラインでご予約いただくことをお勧めします。\n\n毎日午前9時から午後8時まで、スタッフがご質問にお答えします。今すぐ www.greenleaffitness.example をご覧ください。\n\nこの設問の選択肢\n(A) ～に（時刻）\n(B) ～に（日付・曜日）\n(C) ～から（開始時刻）\n(D) ～と一緒に"
     }
    ]
   },
@@ -989,7 +1117,7 @@
    "items": [
     {
      "id": "K600-P6-0009",
-     "revision": 1,
+     "revision": 2,
      "skillId": "P6V-01",
      "familyId": "K600-P6V-01-01",
      "level": "standard",
@@ -1001,11 +1129,13 @@
       "C": "launch",
       "D": "reduce"
      },
-     "key": "C"
+     "key": "C",
+     "compatibleFrom": 1,
+     "translation": "宛先　倉庫・配送チーム\n差出人　物流管理部\n日付　11月3日\n件名　近隣向けの新しい当日配送サービス\n\n来週の月曜日、11月10日から、当社は市中心部のお客様向けに当日配送サービスを開始します。新しい仕組みでは、正午より前に受けた注文は午後2時までに梱包とラベル貼りを済ませる必要があります。\n\n次に、配送担当者が箱を配送車に積み込む前に、箱ごとのバーコードを読み取ります。この手順により、事務所で荷物を一つずつリアルタイムに追跡できます。\n\n今月に入って、市内の主要道路では午後の交通量が大幅に増えています。このため、午後の配送担当者は全員、倉庫を出る前にタブレット端末で最新の交通情報を確認してください。\n\n新しいバーコード読み取り機に何か問題があれば、チームリーダーにご相談ください。\n\nこの設問の選択肢\n(A) 遅らせる\n(B) 中止する\n(C) 開始する\n(D) 減らす"
     },
     {
      "id": "K600-P6-0010",
-     "revision": 1,
+     "revision": 2,
      "skillId": "P6C-04",
      "familyId": "K600-P6C-04-01",
      "level": "basic",
@@ -1017,11 +1147,13 @@
       "C": "Instead",
       "D": "Next"
      },
-     "key": "D"
+     "key": "D",
+     "compatibleFrom": 1,
+     "translation": "宛先　倉庫・配送チーム\n差出人　物流管理部\n日付　11月3日\n件名　近隣向けの新しい当日配送サービス\n\n来週の月曜日、11月10日から、当社は市中心部のお客様向けに当日配送サービスを開始します。新しい仕組みでは、正午より前に受けた注文は午後2時までに梱包とラベル貼りを済ませる必要があります。\n\n次に、配送担当者が箱を配送車に積み込む前に、箱ごとのバーコードを読み取ります。この手順により、事務所で荷物を一つずつリアルタイムに追跡できます。\n\n今月に入って、市内の主要道路では午後の交通量が大幅に増えています。このため、午後の配送担当者は全員、倉庫を出る前にタブレット端末で最新の交通情報を確認してください。\n\n新しいバーコード読み取り機に何か問題があれば、チームリーダーにご相談ください。\n\nこの設問の選択肢\n(A) 昨日\n(B) そうでなければ\n(C) その代わりに\n(D) 次に"
     },
     {
      "id": "K600-P6-0011",
-     "revision": 1,
+     "revision": 2,
      "skillId": "P6S-02",
      "familyId": "K600-P6S-02-01",
      "level": "advanced",
@@ -1033,11 +1165,13 @@
       "C": "The new tablets will replace paper delivery forms next year.",
       "D": "Morning deliveries rarely face any delays along the city center routes."
      },
-     "key": "B"
+     "key": "B",
+     "compatibleFrom": 1,
+     "translation": "宛先　倉庫・配送チーム\n差出人　物流管理部\n日付　11月3日\n件名　近隣向けの新しい当日配送サービス\n\n来週の月曜日、11月10日から、当社は市中心部のお客様向けに当日配送サービスを開始します。新しい仕組みでは、正午より前に受けた注文は午後2時までに梱包とラベル貼りを済ませる必要があります。\n\n次に、配送担当者が箱を配送車に積み込む前に、箱ごとのバーコードを読み取ります。この手順により、事務所で荷物を一つずつリアルタイムに追跡できます。\n\n今月に入って、市内の主要道路では午後の交通量が大幅に増えています。このため、午後の配送担当者は全員、倉庫を出る前にタブレット端末で最新の交通情報を確認してください。\n\n新しいバーコード読み取り機に何か問題があれば、チームリーダーにご相談ください。\n\nこの設問の選択肢\n(A) 配送車は通常、5時より前に倉庫に戻ります。\n(B) 今月に入って、市内の主要道路では午後の交通量が大幅に増えています。\n(C) 新しいタブレット端末は来年、紙の配送伝票に取って代わります。\n(D) 市中心部のルートでは、午前の配送に遅れが生じることはめったにありません。"
     },
     {
      "id": "K600-P6-0012",
-     "revision": 1,
+     "revision": 2,
      "skillId": "P6G-06",
      "familyId": "K600-P6G-06-01",
      "level": "basic",
@@ -1049,7 +1183,9 @@
       "C": "into",
       "D": "behind"
      },
-     "key": "A"
+     "key": "A",
+     "compatibleFrom": 1,
+     "translation": "宛先　倉庫・配送チーム\n差出人　物流管理部\n日付　11月3日\n件名　近隣向けの新しい当日配送サービス\n\n来週の月曜日、11月10日から、当社は市中心部のお客様向けに当日配送サービスを開始します。新しい仕組みでは、正午より前に受けた注文は午後2時までに梱包とラベル貼りを済ませる必要があります。\n\n次に、配送担当者が箱を配送車に積み込む前に、箱ごとのバーコードを読み取ります。この手順により、事務所で荷物を一つずつリアルタイムに追跡できます。\n\n今月に入って、市内の主要道路では午後の交通量が大幅に増えています。このため、午後の配送担当者は全員、倉庫を出る前にタブレット端末で最新の交通情報を確認してください。\n\n新しいバーコード読み取り機に何か問題があれば、チームリーダーにご相談ください。\n\nこの設問の選択肢\n(A) ～について\n(B) ～の間に\n(C) ～の中へ\n(D) ～の後ろに"
     }
    ]
   },
@@ -1065,7 +1201,7 @@
    "items": [
     {
      "id": "K600-P6-0013",
-     "revision": 1,
+     "revision": 2,
      "skillId": "P6V-01",
      "familyId": "K600-P6V-01-01",
      "level": "basic",
@@ -1077,11 +1213,13 @@
       "C": "close",
       "D": "repeat"
      },
-     "key": "B"
+     "key": "B",
+     "compatibleFrom": 1,
+     "translation": "市内のバス会社が利用者に路線のアイデアを募集\n\n5月15日　セントラル・バス・ラインは今秋、北部郊外に急行バスの路線を3つ新設する予定だ。今年に入って、地元住民からは主要鉄道駅や市立病院にもっと早く行けるようにしてほしいとの要望が寄せられていた。\n\n現在、日常的にバスを利用する人の意見を集めるため、同社のウェブサイトに簡単なアンケートが掲載されている。回答には5分もかからない。\n\nその後、企画チームはすべての意見に目を通し、7月に停留所を最終決定する。9月の運行開始に先立ち、8月に新しい時刻表が公表される予定だ。\n\nオンラインの回答フォームには、日々の移動で何を必要としているかを自由に書ける質問がいくつかある。例えば、朝の出発時刻やショッピングセンター近くで乗り換えたい場所を提案できる。\n\nこの設問の選択肢\n(A) 取りやめる\n(B) 追加する\n(C) 閉鎖する\n(D) 繰り返す"
     },
     {
      "id": "K600-P6-0014",
-     "revision": 1,
+     "revision": 2,
      "skillId": "P6G-04",
      "familyId": "K600-P6G-04-01",
      "level": "standard",
@@ -1093,11 +1231,13 @@
       "C": "is posted",
       "D": "is posting"
      },
-     "key": "C"
+     "key": "C",
+     "compatibleFrom": 1,
+     "translation": "市内のバス会社が利用者に路線のアイデアを募集\n\n5月15日　セントラル・バス・ラインは今秋、北部郊外に急行バスの路線を3つ新設する予定だ。今年に入って、地元住民からは主要鉄道駅や市立病院にもっと早く行けるようにしてほしいとの要望が寄せられていた。\n\n現在、日常的にバスを利用する人の意見を集めるため、同社のウェブサイトに簡単なアンケートが掲載されている。回答には5分もかからない。\n\nその後、企画チームはすべての意見に目を通し、7月に停留所を最終決定する。9月の運行開始に先立ち、8月に新しい時刻表が公表される予定だ。\n\nオンラインの回答フォームには、日々の移動で何を必要としているかを自由に書ける質問がいくつかある。例えば、朝の出発時刻やショッピングセンター近くで乗り換えたい場所を提案できる。\n\nこの設問の選択肢\n(A) 掲載する（現在・能動）\n(B) 掲載した（過去）・掲載された（過去分詞）\n(C) 掲載されている（現在・受動）\n(D) 掲載しているところだ（進行・能動）"
     },
     {
      "id": "K600-P6-0015",
-     "revision": 1,
+     "revision": 2,
      "skillId": "P6C-04",
      "familyId": "K600-P6C-04-01",
      "level": "basic",
@@ -1109,11 +1249,13 @@
       "C": "Although",
       "D": "Before"
      },
-     "key": "A"
+     "key": "A",
+     "compatibleFrom": 1,
+     "translation": "市内のバス会社が利用者に路線のアイデアを募集\n\n5月15日　セントラル・バス・ラインは今秋、北部郊外に急行バスの路線を3つ新設する予定だ。今年に入って、地元住民からは主要鉄道駅や市立病院にもっと早く行けるようにしてほしいとの要望が寄せられていた。\n\n現在、日常的にバスを利用する人の意見を集めるため、同社のウェブサイトに簡単なアンケートが掲載されている。回答には5分もかからない。\n\nその後、企画チームはすべての意見に目を通し、7月に停留所を最終決定する。9月の運行開始に先立ち、8月に新しい時刻表が公表される予定だ。\n\nオンラインの回答フォームには、日々の移動で何を必要としているかを自由に書ける質問がいくつかある。例えば、朝の出発時刻やショッピングセンター近くで乗り換えたい場所を提案できる。\n\nこの設問の選択肢\n(A) その後\n(B) しかし\n(C) ～ではあるが\n(D) ～の前に・以前に"
     },
     {
      "id": "K600-P6-0016",
-     "revision": 1,
+     "revision": 2,
      "skillId": "P6S-05",
      "familyId": "K600-P6S-05-01",
      "level": "basic",
@@ -1125,7 +1267,9 @@
       "C": "Passengers will not be able to change bus routes after September.",
       "D": "The online form includes several open questions about daily travel needs."
      },
-     "key": "D"
+     "key": "D",
+     "compatibleFrom": 1,
+     "translation": "市内のバス会社が利用者に路線のアイデアを募集\n\n5月15日　セントラル・バス・ラインは今秋、北部郊外に急行バスの路線を3つ新設する予定だ。今年に入って、地元住民からは主要鉄道駅や市立病院にもっと早く行けるようにしてほしいとの要望が寄せられていた。\n\n現在、日常的にバスを利用する人の意見を集めるため、同社のウェブサイトに簡単なアンケートが掲載されている。回答には5分もかからない。\n\nその後、企画チームはすべての意見に目を通し、7月に停留所を最終決定する。9月の運行開始に先立ち、8月に新しい時刻表が公表される予定だ。\n\nオンラインの回答フォームには、日々の移動で何を必要としているかを自由に書ける質問がいくつかある。例えば、朝の出発時刻やショッピングセンター近くで乗り換えたい場所を提案できる。\n\nこの設問の選択肢\n(A) 印刷版の時刻表には北部路線のすべての停留所が載る。\n(B) アンケートでは、現在のバスの清潔さの評価のみを利用者に求めている。\n(C) 9月以降、乗客はバス路線を変更できなくなる。\n(D) オンラインの回答フォームには、日々の移動で何を必要としているかを自由に書ける質問がいくつかある。"
     }
    ]
   }
@@ -1581,13 +1725,13 @@
     },
     {
      "focus": "the heavy snowstorm blocked the road",
-     "why": "主語と過去形があり、通行不能は実際に起きた事実。閉店を促す事情なので、条件や期限より理由としてつながる。"
+     "why": "吹雪で道路が塞がれると来店や帰宅が難しくなり、早めに閉店する理由になる。過去形だけで事実か条件かは決まらないので、前後の出来事のつながりから because を選ぶ。"
     }
    ],
-   "transfer": "両側が節なら、後半が前半を引き起こすか、逆の結果を予想させるかを比べる。前者なら理由、後者なら譲歩を試す。",
+   "transfer": "後半が過去形でも条件を表すことはある。because なら「そのため」、although なら「それでも」、unless なら「その場合を除いて」と置き換え、前半の行動と結び付くかを調べる。",
    "wrong": {
     "B": "although は「〜にもかかわらず」。通行不能なら早じまいは予想しやすく、逆に営業を続けた場合のような意外性がない。",
-    "C": "unless は「〜でない限り」。道路が塞がれなければ早く閉めるという条件になり、吹雪で閉店したという因果が逆になる。",
+    "C": "unless を入れると「吹雪で道が塞がれたのでなければ、早く閉めた」となり、通行不能を早じまいの例外として扱う。実際に営業を続けたかはこの条件だけでは決まらず、通行不能を例外と考える材料もない。",
     "D": "until は継続の終点を示す。道路が塞がれるまで営業したなら stayed open until で、closed early はその時点まで続く営業を示さない。"
    }
   },
@@ -1653,21 +1797,21 @@
   },
   {
    "id": "K600-P5-0020",
-   "summary": "食事を一時間遅らせた理由は満席だったこと。full を強める completely が合う。",
+   "summary": "客が席を求める時刻をずらす理由を説明できるのは、満席を表す completely full。",
    "steps": [
     {
      "focus": "so we asked the staff for a table an hour later",
-     "why": "so の後は客が取った行動。今の席を頼まず一時間後にした理由から、どのくらい混んでいたかを逆算する。"
+     "why": "an hour later には「1時間後になって頼んだ」と「1時間後の席を頼んだ」の両方の読みがある。どちらでも、すぐに席を使うのを避けた理由を so の前に探す。"
     },
     {
      "focus": "was {{gap}} full",
-     "why": "full は食堂の混み具合を示す。今は空席が一つもないと読めば、時間をずらした理由が説明できる。"
+     "why": "食堂が満席なら、今すぐ座れず、時間をずらすことを説明できる。その時点で空席がないことをはっきり示す組み合わせは completely full。"
     }
    ],
-   "transfer": "程度や頻度の副詞で迷ったら、結果を表す節を読む。一度の行動の理由なら、その時点の状態を説明できる語を優先する。",
+   "transfer": "時を表す語句のかかり先が二通りあっても、両方の読みに共通する結果を探す。その結果を説明できるのは一時的な状態か、普段の傾向かを比べる。",
    "wrong": {
-    "B": "slightly は「わずかに」。少し席が埋まった程度なら、今は座れず一時間待つ理由にならず、満席を表す full ともなじみにくい。",
-    "C": "rarely は「めったに〜ない」と普段の頻度を表す。めったに満席にならないという情報だけでは、今回の予約を遅らせた理由にならない。",
+    "B": "slightly は「わずかに」。席の一部だけが埋まっているなら、すぐ座れずに時間をずらす事情を説明できない。",
+    "C": "rarely は「めったに〜ない」と普段の頻度を表す。めったに満席にならないという情報だけでは、今回時間をずらす理由にならない。",
     "D": "politely は人が礼儀正しく行動する様子を示す。客が頼む動作なら修飾できても、食堂の満席の度合いは示せない。"
    }
   },
@@ -1733,21 +1877,21 @@
   },
   {
    "id": "K600-P5-0024",
-   "summary": "依頼を受けた運転手が箱を置くので、ask＋人＋to place の形を使う。",
+   "summary": "運転手に箱を置くよう頼むなら A。箱を置いている運転手に質問したなら C も成立する。",
    "steps": [
     {
      "focus": "asked the new driver",
-     "why": "asked の直後は依頼相手。質問した内容を尋ねる文か、相手にある動作を頼む文かを後ろで確かめる。"
+     "why": "asked の直後の人が依頼を受ける相手か、質問された相手かを分ける。"
     },
     {
      "focus": "{{gap}} the boxes on the wooden shelf",
-     "why": "箱が動作の対象、棚が置き場所なので、運転手が実行する作業を表す。ask 人 to do で依頼内容を示す。"
+     "why": "ask the driver to place ... は依頼内容まで示す。一方、ask [the driver placing ...] は人を目的語とし、placing 以下はその人を説明する。どちらの状況かを確定する文がない。"
     }
    ],
-   "transfer": "動詞の後に人と動作が続いたら、その人が動作主か確認する。依頼の ask なら人の後に to 不定詞を置く。",
+   "transfer": "ask＋人の後ろでは、依頼内容を示す不定詞と、人を限定する分詞を両方試す。",
    "wrong": {
     "B": "place は原形。let the driver place なら使えるが、依頼の ask は人の後に to を伴って行為を示す。",
-    "C": "placing は the driver placing … で箱を置いている運転手を限定できても、その読みでは何を依頼したかが示されない。",
+    "C": "the driver who was placing ... に戻せる。質問内容の省略も可能で、C は文法違反ではない。この文だけで誤答とは断定できない。",
     "D": "placed は過去形なら asked の後で質問を導く whether などが必要。分詞なら運転手が置かれる側になり、箱を置く指示にならない。"
    }
   },
@@ -1801,10 +1945,10 @@
     },
     {
      "focus": "by cash or credit card",
-     "why": "現金とカードは支払い手段。金額を直接述べず、代金を支払う対象の商品を for で続ける形が合う。"
+     "why": "現金とカードは支払い手段。金額を先に置かず、代金を払う対象を for の後に置けるのは pay。手段を自分で言うときは in cash（現金で）、by credit card（クレジットカードで）と覚える。"
     }
    ],
-   "transfer": "購入の動詞は直後の語で区別する。商品を直接続けるなら buy、for の後に商品なら pay、金額を先に出すなら spend … on を試す。",
+   "transfer": "商品の前に for があるか、金額を先に置くかで見分ける。buy groceries、pay for groceries、spend money on groceries の三つの形を比べる。支払い手段を示す in や by とは分ける。",
    "wrong": {
     "A": "buy は buy their groceries と商品を直接目的語に取る。buy groceries for someone の for は受益者を示し、ここには買う物の直接目的語がない。",
     "B": "spend は spend money on groceries のように、使う金額などを目的語に取る。for their groceries だけでは何を費やすかが欠ける。",

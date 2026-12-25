@@ -214,14 +214,16 @@ test("Part 6 shows one question with the common blanks", async ({
   page: p,
 }) => {
   await p.goto("http://127.0.0.1:5190/");
-  await expect(p.locator(".cell")).toHaveCount(196);
+  // One ambiguous Part 5 item stays in the catalogue for historical attempts.
+  await expect(p.locator(".cell")).toHaveCount(195);
+  await expect(p.locator('[data-id="K600-P5-0024"]')).toHaveCount(0);
   await expect(p.locator(".empty-audio,.add-voice")).toHaveCount(0);
   await click(p, "Part 6");
   await expect(p.locator(".district")).toHaveCount(1);
   await expect(p.locator(".cell")).toHaveCount(16);
   await expect(p.locator(".district-title")).toContainText("Part 6");
   await click(p, "Part 5");
-  await expect(p.locator(".cell")).toHaveCount(180);
+  await expect(p.locator(".cell")).toHaveCount(179);
   await click(p, "すべて");
   await p.locator(".district-title").filter({ hasText: "長文穴埋め" }).click();
   await mapQuestion(p, "001").click();

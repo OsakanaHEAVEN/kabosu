@@ -7,11 +7,28 @@ type Session = {
   pos: number;
   trial: Records["audio"][number];
   time: number;
+  // Older snapshots wrote zero even when a question was partly played.
+  positionSaved?: true;
   started: boolean;
   elapsed?: number;
   originals?: string[];
 };
 const abc = ["A", "B", "C"] as const;
+type Related = Pick<Voice, "id" | "skillId" | "familyId" | "transferId">;
+export function relatedVoice(
+  all: readonly Related[],
+  q: Related,
+  seen: ReadonlySet<string>,
+) {
+  return all.find(
+    (x) =>
+      x.skillId === q.skillId &&
+      x.transferId === q.transferId &&
+      x.id !== q.id &&
+      x.familyId !== q.familyId &&
+      !seen.has(x.id),
+  );
+}
 export function listeningConditions(
   d: HTMLElement,
   all: Voice[],
@@ -151,6 +168,7 @@ export async function listen(
     audio: HTMLAudioElement | undefined,
     epoch = 0,
     timer = 0,
+    checkpoint = 0,
     frame = 0,
     busy = false,
     paused = false,
@@ -165,6 +183,7 @@ export async function listen(
     audio = undefined;
     cancelAnimationFrame(frame);
     clearTimeout(timer);
+    clearInterval(checkpoint);
     d.replaceChildren();
     d.focus();
     waiting = undefined;
@@ -196,7 +215,7 @@ export async function listen(
       at: Date.now(),
       choice: null,
       answer: q.key,
-      first: !seen.has(q.id),
+      first: !original && !seen.has(q.id),
       flag: bookmark(rec, q),
       changes: 0,
       original,
@@ -233,10 +252,22 @@ export async function listen(
   function hold(message = "一時停止") {
     if (!session || busy || paused) return;
     const s = session;
-    s.time = 0;
-    s.elapsed = 0;
-    s.trial.full = false;
-    s.trial.interrupted = true;
+    if (s.started) {
+      const end = current()?.audio.C[1];
+      audio?.pause();
+      if (s.trial.full) s.elapsed = elapsed(s);
+      else if (audio && end !== undefined && audio.readyState >= 1) {
+        const ms = audio.currentTime * 1000;
+        // A tab can be hidden between the end of C and the next paint.
+        if (ms >= end - 0.5) {
+          s.trial.full = true;
+          s.time = end;
+          s.elapsed = Math.max(0, ms - end);
+        } else s.time = Math.max(s.time, ms);
+        s.positionSaved = true;
+      }
+      s.trial.interrupted = true;
+    }
     paused = true;
     clear();
     add(message);
@@ -244,8 +275,8 @@ export async function listen(
     btn("中断して戻る", leave);
     db.put("data", s, "listen").catch(() => add("中断保存失敗"));
   }
-  function hide() {
-    if (document.hidden) {
+  function hide(e: Event) {
+    if (document.hidden || e.type === "pagehide") {
       if (session) hold();
       else if (!back) stop();
     }
@@ -335,7 +366,7 @@ export async function listen(
           : false;
     }
     const a = q.audio,
-      m = (audio = new Audio(a.src)),
+      m = (audio = new Audio()),
       token = epoch;
     const volume = document.createElement("input");
     volume.type = "range";
@@ -378,6 +409,7 @@ export async function listen(
       localStorage.setItem("kabosu.audio.hint", "1");
     }
     let ready = false;
+    const position = () => (t.full ? a.C[1] : m.currentTime * 1000);
     const save = () =>
       db
         .put(
@@ -385,7 +417,8 @@ export async function listen(
           {
             ...s,
             elapsed: elapsed(s),
-            time: 0,
+            time: position(),
+            positionSaved: true,
           },
           "listen",
         )
@@ -393,7 +426,7 @@ export async function listen(
           if (epoch === token) hold("保存失敗。再試行してください");
         });
     const paint = () => {
-      const ms = m.currentTime * 1000;
+      const ms = position();
       buttons.forEach((b, i) => {
         const k = abc[i];
         b.classList.toggle("current", k === t.choice);
@@ -406,10 +439,15 @@ export async function listen(
       });
       flag.classList.toggle("current", t.flag);
     };
-    async function commit() {
+    async function commit(autoConfirmed = false) {
       if (busy || token !== epoch) return;
       busy = true;
       clearTimeout(timer);
+      clearInterval(checkpoint);
+      // wait remains elapsed active time, including automatic grace, for
+      // compatibility. reactionMs only measures a response after C.
+      t.autoConfirmed = autoConfirmed;
+      t.reactionMs = autoConfirmed ? 0 : t.wait;
       paint();
       msg.classList.remove("running");
       t.correct = t.choice === t.answer;
@@ -483,12 +521,15 @@ export async function listen(
           msg.classList.remove("running");
           msg.textContent = t.choice ? "変更可" : "回答待ち";
           save();
+          checkpoint = window.setInterval(() => {
+            if (token === epoch && !busy) save();
+          }, 250);
         }
         if (t.choice) {
           const remaining = 800 - elapsed(s);
           if (remaining <= 0) {
             t.wait = Math.round(elapsed(s));
-            void commit();
+            void commit(true);
             return;
           }
           clearTimeout(timer);
@@ -511,7 +552,7 @@ export async function listen(
         return;
       }
       if (k.toLowerCase() === "f") t.flag = !t.flag;
-      else if (/^[123]$/.test(k) && m.currentTime * 1000 >= a.A[0]) {
+      else if (/^[123]$/.test(k) && position() >= a.A[0]) {
         const choice = abc[Number(k) - 1];
         if (choice === t.choice) return;
         if (t.choice) t.changes = (t.changes ?? 0) + 1;
@@ -529,7 +570,7 @@ export async function listen(
               : "A";
         t.initialPhase ??= t.finalPhase;
 
-        t.final = Math.round(m.currentTime * 1000);
+        t.final = Math.round(position());
         t.initial ??= t.final;
         if (waiting !== undefined) {
           t.wait = Math.round(elapsed(s));
@@ -541,20 +582,27 @@ export async function listen(
       save();
     };
     paint();
+    if (s.started && t.full) {
+      // C has already ended. Resume the active clock without loading or
+      // playing audio, including the unbounded wait for a first choice.
+      ready = true;
+      boundary();
+      return;
+    }
     m.onerror = () => {
       if (epoch === token) hold("音声を取得できません。再試行してください");
     };
     m.onloadedmetadata = async () => {
       if (epoch !== token) return;
-      const pos = a.Q[0];
-      s.time = 0;
-      s.elapsed = 0;
-      t.full = false;
-      waiting = undefined;
-      if (s.started) t.replay = true;
+      const resume =
+        s.started &&
+        (s.positionSaved || s.time > 0) &&
+        s.time >= a.Q[0] &&
+        s.time < a.C[1];
+      const pos = resume ? s.time : a.Q[0];
       try {
         m.currentTime = pos / 1000;
-        const leadMs = Math.max(0, Math.round(audioLead));
+        const leadMs = s.started ? 0 : Math.max(0, Math.round(audioLead));
         if (leadMs > 0) {
           msg.textContent = "準備中";
           await new Promise<void>((resolve) => {
@@ -570,9 +618,11 @@ export async function listen(
           m.pause();
           return;
         }
-        if (!s.started) {
+        if (s.started) {
+          if (!resume || m.currentTime * 1000 < pos - 100) t.replay = true;
+        } else {
           s.started = true;
-          t.first = !seen.has(q.id);
+          t.first = !t.original && !seen.has(q.id);
           seen.add(q.id);
           rec.shown.push({
             id: q.id,
@@ -582,6 +632,8 @@ export async function listen(
             at: Date.now(),
           });
         }
+        s.time = position();
+        s.positionSaved = true;
         await savePair(rec, s);
         if (token !== epoch) return;
         ready = true;
@@ -598,7 +650,6 @@ export async function listen(
           boundary();
           if (waiting === undefined && !busy && token === epoch) {
             if (performance.now() - at > 300) {
-              s.time = 0;
               at = performance.now();
               save();
             }
@@ -612,6 +663,7 @@ export async function listen(
         if (epoch === token) hold("再生または提示保存に失敗しました");
       }
     };
+    m.src = a.src;
   }
   function finish(sessionId: string, originals?: string[]) {
     clear();
@@ -666,8 +718,9 @@ export async function listen(
         btn("次 →", () => explain(group, index + 1));
       else btn("終了", result);
       if (import.meta.env.MODE === "personal") {
-        const next = all.find(x => x.skillId === q.skillId && x.familyId !== q.familyId && !seen.has(x.id));
+        const next = relatedVoice(all, q, seen);
         if (next) btn("未見の類題", () => begin([next.id]));
+        else add("未見の類題なし");
       }
       const body = document.createElement("section");
       d.append(body);
@@ -709,6 +762,11 @@ export async function listen(
     }
     for (const [name, group] of [
       ["誤答・保留", source.filter((t) => t.choice !== t.answer)],
+      [
+        "誤答のみ",
+        source.filter((t) => t.choice !== null && t.choice !== t.answer),
+      ],
+      ["保留のみ", source.filter((t) => t.choice === null)],
       ["保存", source.filter((t) => bookmark(rec, valid(t)!))],
       ["全問", source],
     ] as const) {

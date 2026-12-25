@@ -9,6 +9,9 @@ const item = z.object({
   revision: int,
   skillId: id,
   familyId: id,
+  basis: z.enum(["構造", "意味・語法"]).optional(),
+  heldReason: str.optional(),
+  compatibleFrom: int.optional(),
   intent: str.optional(),
   completed: str.optional(),
   translation: str.optional(),
@@ -253,6 +256,10 @@ export function update(books: Book[], b: Book) {
         n && n.skillId === q.skillId && n.revision >= q.revision,
         id + " ID・技能・改訂番号を確認してください",
       );
+      if (n.compatibleFrom && n.compatibleFrom<=q.revision) {
+        const exam=(x: Question)=>JSON.stringify([x.group.part,x.group.id,x.stem,x.gapId,x.choices,x.key,x.group.documents.map(d=>d.text)]);
+        check(n.compatibleFrom>=(q.compatibleFrom??q.revision) && exam(n)===exam(q),id+" 設問の変更と互換改訂番号が矛盾します");
+      }
       const content = (x: Question) =>
         JSON.stringify({ ...x, version: 0, group: { ...x.group, items: [] } });
       check(
@@ -279,6 +286,79 @@ export function buckets<T>(rows: T[], by: (v: T) => string) {
   }
   return m;
 }
+
+// A skill selects a passage; an excluded question makes that passage ineligible.
+export function readingScope(available: Question[], match: (q: Question) => boolean) {
+  return [...buckets(available, (q) => q.group.id).values()]
+    .filter((g) => g.length === g[0].group.items.length && g.some(match))
+    .flat();
+}
+
+// The order is already ranked by cycle(). Keep whole groups, preferring
+// earlier groups on a tie. Each bit in suffix[i] is a reachable item count.
+export function readingBatch(ordered: Question[], target: number, allowEmpty = false) {
+  if (target >= ordered.length) return ordered;
+  if (!target) return [];
+  if (ordered[target - 1].group.id !== ordered[target].group.id)
+    return ordered.slice(0, target);
+  const groups = [...buckets(ordered, (q) => q.group.id).values()];
+  const suffix: bigint[] = [];
+  suffix[groups.length] = 1n;
+  const max = groups.reduce((m, g) => Math.max(m, g.length), 0);
+  const mask = (1n << BigInt(target + max + 1)) - 1n;
+  for (let i = groups.length - 1; i >= 0; i--) {
+    const tail = suffix[i + 1];
+    suffix[i] = tail | ((tail << BigInt(groups[i].length)) & mask);
+  }
+  const possible = (i: number, n: number) =>
+    n >= 0 && !!(suffix[i] & (1n << BigInt(n)));
+  let remaining = target;
+  for (let delta = 0; delta <= max; delta++) {
+    const lower = target - delta;
+    if ((lower > 0 || allowEmpty) && possible(0, lower)) {
+      remaining = lower;
+      break;
+    }
+    if (possible(0, target + delta)) {
+      remaining = target + delta;
+      break;
+    }
+  }
+  const batch: Question[] = [];
+  for (let i = 0; i < groups.length && remaining; i++) {
+    const group = groups[i];
+    if (possible(i + 1, remaining - group.length)) {
+      batch.push(...group);
+      remaining -= group.length;
+    }
+  }
+  return batch;
+}
+
+// Legacy Reading repeats after a full cycle. Only the last cycle needs fitting.
+export function readingCount(pool: Question[], target: number) {
+  if (!pool.length) return 0;
+  const rest = target % pool.length;
+  return target - rest + readingBatch(pool, rest, target > rest).length;
+}
+
+export function readingTransfer(available: Question[], source: Question, seen: Set<string>) {
+  const family = source.familyId ?? source.id;
+  const usable = new Set(available.map((q) => q.id));
+  return available.find(
+    (q) =>
+      q.group.part === source.group.part &&
+      q.group.id !== source.group.id &&
+      q.skillId === source.skillId &&
+      q.group.items.every(
+        (item) =>
+          (item.familyId ?? item.id) !== family &&
+          usable.has(item.id) &&
+          !seen.has(item.id),
+      ),
+  );
+}
+
 // One cycle visits every eligible item once. Keep document questions together.
 export function cycle(
   pool: Question[],

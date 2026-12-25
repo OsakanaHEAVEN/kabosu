@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { check, keys } from "../core";
-import { empty, type Log } from "./plan";
+import { compatibleRevision, empty, type Log } from "./plan";
 import type { Pack } from "./pack";
 const id = z.string().regex(/^[\w.-]+$/),
   pos = z.int().positive(),
@@ -31,7 +31,7 @@ const snapshot = z.strictObject({
   result: id.optional(),
 });
 export function snapshotLog(p: Pack, l: Log = empty()) {
-  const { run, ...data } = l;
+  const { run, trail, ...data } = l;
   return snapshot.parse({ ...data, pack: p.id, version: p.version });
 }
 export function mergeLog(p: Pack | undefined, l: Log = empty(), raw: unknown) {
@@ -67,7 +67,7 @@ export function mergeLog(p: Pack | undefined, l: Log = empty(), raw: unknown) {
       q &&
         seen.has(a.id) &&
         q.revision >= a.revision &&
-        (q.revision !== a.revision || q.key === a.key) &&
+        (!compatibleRevision(q, a.revision) || q.key === a.key) &&
         (!a.first || (!a.afterReveal && a.kind !== "再挑戦")),
       a.id + " 回答の不一致",
     );
@@ -96,6 +96,7 @@ export function mergeLog(p: Pack | undefined, l: Log = empty(), raw: unknown) {
     attempts,
     reveals: [...reveals.values()],
     result,
+    ...(l.trail && { trail: l.trail }),
   } satisfies Log;
 }
 

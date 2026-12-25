@@ -21,6 +21,7 @@ const line = z.strictObject({
 const item = z.strictObject({
   id,
   revision: pos,
+  compatibleFrom: pos.optional(),
   skillId: id,
   familyId: id,
   source: z.strictObject({
@@ -36,6 +37,15 @@ const item = z.strictObject({
   key: z.enum(keys),
   translation: text,
   basis: z.enum(["構造", "意味・語法"]).optional(),
+  heldReason: text.optional(),
+  transferId: id.optional(),
+  cues: z
+    .strictObject({
+      focus: text,
+      evidence: text,
+      distractors: z.partialRecord(z.enum(keys), text).optional(),
+    })
+    .optional(),
   feedback: z.strictObject({
     summary: text,
     steps: z
@@ -65,6 +75,18 @@ const schema = z.strictObject({
     independent: z.literal(true),
     mediaChecked: z.literal(true),
   }),
+  aliases: z
+    .array(
+      z.strictObject({
+        book: id,
+        id,
+        target: id,
+        variants: z
+          .partialRecord(z.enum(["A", "B", "C"]), z.array(text))
+          .optional(),
+      }),
+    )
+    .optional(),
   media: z.array(media),
   groups: z.array(group).min(1),
 });
@@ -185,6 +207,23 @@ export function parsePack(raw: unknown) {
         q.id + " 選択肢と誤答根拠",
       );
       check(part === 1 || part === 6 || q.stem.trim(), q.id + " 設問文");
+      check(
+        !q.compatibleFrom || q.compatibleFrom <= q.revision,
+        q.id + " 互換改訂番号",
+      );
+      if (q.cues) {
+        const c = q.cues;
+        check(
+          part === 2 &&
+            q.stem.includes(c.focus) &&
+            q.choices[q.key]?.includes(c.evidence) &&
+            Object.entries(c.distractors ?? {}).every(
+              ([letter, word]) =>
+                letter !== q.key && q.choices[letter as Key]?.includes(word),
+            ),
+          q.id + " 着色位置の不一致",
+        );
+      }
       check(part !== 5 || q.basis, q.id + " 判断方法");
       if (part >= 5)
         reading.feedback.push({
@@ -204,6 +243,20 @@ export function parsePack(raw: unknown) {
           level: "standard",
         })),
       });
+  }
+  const mapped = new Set<string>(),
+    targets = new Set<string>();
+  for (const pair of p.aliases ?? []) {
+    check(
+      !ids.has(pair.id) &&
+        !mapped.has(pair.id) &&
+        !targets.has(pair.target) &&
+        pair.book !== p.id + ".p2" &&
+        p.groups.some((g) => g.part === 2 && g.items[0].id === pair.target),
+      pair.id + " 旧音声IDの対応が不正です",
+    );
+    mapped.add(pair.id);
+    targets.add(pair.target);
   }
   indexBooks([reading]);
   check(used.size === files.size, "未使用のメディア");
@@ -229,6 +282,25 @@ export function verifyUpdate(old: Pack, next: Pack, busy: boolean) {
     check(to && to.part === g.part, g.id + " グループが変わっています");
     for (const q of g.items) {
       const target = to.items.find((x) => x.id === q.id);
+      if (target?.compatibleFrom && target.compatibleFrom <= q.revision) {
+        const exam = (p: Pack, g: Group, q: Entry) =>
+          JSON.stringify([
+            q.stem,
+            keys.map((k) => q.choices[k]),
+            q.key,
+            q.gapId,
+            g.documents.map((d) => d.text),
+            g.lines.map((l) => [l.speaker, l.en, l.start, l.end]),
+            [g.audio, ...g.images].map(
+              (file) => p.media.find((m) => m.file === file)?.sha256,
+            ),
+          ]);
+        check(
+          target.compatibleFrom >= (q.compatibleFrom ?? q.revision) &&
+            exam(old, g, q) === exam(next, to, target),
+          q.id + " 設問変更時に既存の回答を転用できません",
+        );
+      }
       const body = (p: Pack, g: Group, q: Entry) =>
         JSON.stringify([
           { ...g, items: [q] },

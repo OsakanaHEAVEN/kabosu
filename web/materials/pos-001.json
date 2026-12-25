@@ -1,11 +1,11 @@
 {
  "id": "kabosu-p5-pos-001",
- "version": 1,
+ "version": 2,
  "status": "approved",
  "approval": {
   "editor": "ChatGPT",
-  "reviewer": "Muse",
-  "version": 1,
+  "reviewer": "ChatGPT",
+  "version": 2,
   "unique": true,
   "sourcesChecked": true,
   "proofread": true
@@ -18,7 +18,7 @@
    "items": [
     {
      "id": "P5-POS-0001",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-01",
      "familyId": "POS-01-F001",
      "level": "basic",
@@ -29,7 +29,10 @@
       "C": "regularly",
       "D": "regulate"
      },
-     "key": "C"
+     "key": "C",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "保守担当者は毎朝の勤務開始前に冷却バルブを定期点検します。"
     }
    ]
   },
@@ -40,7 +43,7 @@
    "items": [
     {
      "id": "P5-POS-0002",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-01",
      "familyId": "POS-01-F001",
      "level": "basic",
@@ -51,7 +54,10 @@
       "C": "brevity",
       "D": "briefed"
      },
-     "key": "B"
+     "key": "B",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "各部門の責任者は毎週の説明会で、方針の変更点を部下に手短に伝えます。"
     }
    ]
   },
@@ -62,7 +68,7 @@
    "items": [
     {
      "id": "P5-POS-0003",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-01",
      "familyId": "POS-01-F001",
      "level": "basic",
@@ -73,7 +79,10 @@
       "C": "prompted",
       "D": "promptly"
      },
-     "key": "D"
+     "key": "D",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "請求に関する緊急のお問い合わせには、サポート担当者が2時間以内に速やかに対応します。"
     }
    ]
   },
@@ -84,7 +93,7 @@
    "items": [
     {
      "id": "P5-POS-0004",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-01",
      "familyId": "POS-01-F001",
      "level": "standard",
@@ -95,7 +104,10 @@
       "C": "thoroughness",
       "D": "more thorough"
      },
-     "key": "A"
+     "key": "A",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "仕入先との契約書を確認していた法律顧問は、責任の所在を定めた2つの条項について徹底的に問いただしました。"
     }
    ]
   },
@@ -106,7 +118,7 @@
    "items": [
     {
      "id": "P5-POS-0005",
-     "revision": 2,
+     "revision": 3,
      "skillId": "POS-01",
      "familyId": "POS-01-F002",
      "level": "basic",
@@ -117,7 +129,10 @@
       "C": "safely",
       "D": "safer"
      },
-     "key": "C"
+     "key": "C",
+     "compatibleFrom": 2,
+     "basis": "構造",
+     "translation": "運転手は壊れやすい小包を地域の集配送拠点まで安全に運ばなければなりません。"
     }
    ]
   },
@@ -128,7 +143,7 @@
    "items": [
     {
      "id": "P5-POS-0006",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-01",
      "familyId": "POS-01-F002",
      "level": "basic",
@@ -139,7 +154,10 @@
       "C": "automation",
       "D": "automatically"
      },
-     "key": "D"
+     "key": "D",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "会計データベースは、暗号化された別拠点のサーバーに自動でバックアップされます。"
     }
    ]
   },
@@ -150,7 +168,7 @@
    "items": [
     {
      "id": "P5-POS-0007",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-01",
      "familyId": "POS-01-F002",
      "level": "basic",
@@ -161,7 +179,10 @@
       "C": "systematize",
       "D": "system"
      },
-     "key": "A"
+     "key": "A",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "外部監査人は、食い違いがないか四半期の経費記録を体系的に調べてきました。"
     }
    ]
   },
@@ -172,7 +193,7 @@
    "items": [
     {
      "id": "P5-POS-0008",
-     "revision": 2,
+     "revision": 3,
      "skillId": "POS-01",
      "familyId": "POS-01-F002",
      "level": "standard",
@@ -183,7 +204,10 @@
       "C": "constantly",
       "D": "constants"
      },
-     "key": "C"
+     "key": "C",
+     "compatibleFrom": 2,
+     "basis": "構造",
+     "translation": "監視システムは貯蔵タンクの温度を常時チェックしています。"
     }
    ]
   },
@@ -194,7 +218,7 @@
    "items": [
     {
      "id": "P5-POS-0009",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-01",
      "familyId": "POS-01-F003",
      "level": "basic",
@@ -205,7 +229,10 @@
       "C": "steadiness",
       "D": "steadied"
      },
-     "key": "B"
+     "key": "B",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "販促用のメールマガジンが配信され始めてから、季節限定カタログのオンライン注文は着実に増えました。"
     }
    ]
   },
@@ -216,7 +243,7 @@
    "items": [
     {
      "id": "P5-POS-0010",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-01",
      "familyId": "POS-01-F003",
      "level": "basic",
@@ -227,7 +254,10 @@
       "C": "punctually",
       "D": "more punctual"
      },
-     "key": "C"
+     "key": "C",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "激しい雨にもかかわらず、通勤急行は4番ホームを定刻に出発しました。"
     }
    ]
   },
@@ -238,7 +268,7 @@
    "items": [
     {
      "id": "P5-POS-0011",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-01",
      "familyId": "POS-01-F003",
      "level": "standard",
@@ -249,7 +279,10 @@
       "C": "efficiencies",
       "D": "efficiently"
      },
-     "key": "D"
+     "key": "D",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "夜勤のスタッフは早朝の発送期限に間に合うよう、到着した貨物を効率よく仕分けました。"
     }
    ]
   },
@@ -260,7 +293,7 @@
    "items": [
     {
      "id": "P5-POS-0012",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-01",
      "familyId": "POS-01-F003",
      "level": "standard",
@@ -271,7 +304,10 @@
       "C": "clarity",
       "D": "cleared"
      },
-     "key": "B"
+     "key": "B",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "タナカさんは昨日の取締役会で、四半期の売上高をわかりやすく説明しました。"
     }
    ]
   },
@@ -282,7 +318,7 @@
    "items": [
     {
      "id": "P5-POS-0013",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-01",
      "familyId": "POS-01-F004",
      "level": "basic",
@@ -293,7 +329,10 @@
       "C": "electronics",
       "D": "electron"
      },
-     "key": "A"
+     "key": "A",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "登録料は金曜日になる前に、オンラインの専用サイトで電子決済を済ませる必要があります。"
     }
    ]
   },
@@ -304,7 +343,7 @@
    "items": [
     {
      "id": "P5-POS-0014",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-01",
      "familyId": "POS-01-F004",
      "level": "basic",
@@ -315,7 +354,10 @@
       "C": "properness",
       "D": "properly"
      },
-     "key": "D"
+     "key": "D",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "スイートルームはどの部屋も、次のお客様がチェックインする前にきちんと清掃されます。"
     }
    ]
   },
@@ -326,7 +368,7 @@
    "items": [
     {
      "id": "P5-POS-0015",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-01",
      "familyId": "POS-01-F004",
      "level": "standard",
@@ -337,7 +379,10 @@
       "C": "individualize",
       "D": "individuality"
      },
-     "key": "A"
+     "key": "A",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "最終梱包の前に、上級技術者がすべての回路基板を1枚ずつ検査します。"
     }
    ]
   },
@@ -348,7 +393,7 @@
    "items": [
     {
      "id": "P5-POS-0016",
-     "revision": 2,
+     "revision": 3,
      "skillId": "POS-01",
      "familyId": "POS-01-F004",
      "level": "standard",
@@ -359,7 +404,10 @@
       "C": "activity",
       "D": "activate"
      },
-     "key": "A"
+     "key": "A",
+     "compatibleFrom": 2,
+     "basis": "構造",
+     "translation": "新入社員には、メンターとの面談に参加することが積極的に推奨されています。"
     }
    ]
   },
@@ -370,7 +418,7 @@
    "items": [
     {
      "id": "P5-POS-0017",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-01",
      "familyId": "POS-01-F005",
      "level": "standard",
@@ -381,7 +429,10 @@
       "C": "Initiate",
       "D": "Initiation"
      },
-     "key": "B"
+     "key": "B",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "採用委員会はまず、プロジェクト管理の経験が豊富な候補者5人に絞り込みました。"
     }
    ]
   },
@@ -392,7 +443,7 @@
    "items": [
     {
      "id": "P5-POS-0018",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-01",
      "familyId": "POS-01-F005",
      "level": "standard",
@@ -403,7 +454,10 @@
       "C": "smoothed",
       "D": "smoothly"
      },
-     "key": "D"
+     "key": "D",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "資材の納入が何度か遅れたものの、施設管理チームはフロアの配置変更を円滑に終えました。"
     }
    ]
   },
@@ -414,7 +468,7 @@
    "items": [
     {
      "id": "P5-POS-0019",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-01",
      "familyId": "POS-01-F005",
      "level": "advanced",
@@ -425,7 +479,10 @@
       "C": "diplomatically",
       "D": "diplomat"
      },
-     "key": "C"
+     "key": "C",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "顧客担当責任者は会場から質問を受け付ける前に、価格に関する顧客の懸念に配慮して丁寧に答えました。"
     }
    ]
   },
@@ -436,7 +493,7 @@
    "items": [
     {
      "id": "P5-POS-0020",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-01",
      "familyId": "POS-01-F005",
      "level": "advanced",
@@ -447,7 +504,10 @@
       "C": "criticism",
       "D": "criticize"
      },
-     "key": "A"
+     "key": "A",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "財務委員会は先週の火曜日、物流部門の提案を批判的な視点で検討しました。"
     }
    ]
   },
@@ -458,7 +518,7 @@
    "items": [
     {
      "id": "P5-POS-0021",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-02",
      "familyId": "POS-02-F001",
      "level": "basic",
@@ -469,7 +529,10 @@
       "C": "remark",
       "D": "remarked"
      },
-     "key": "B"
+     "key": "B",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "宿泊客からは、新しいロビーラウンジはリモートワークをするのに驚くほど快適だとの声がありました。"
     }
    ]
   },
@@ -480,7 +543,7 @@
    "items": [
     {
      "id": "P5-POS-0022",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-02",
      "familyId": "POS-02-F001",
      "level": "basic",
@@ -491,7 +554,10 @@
       "C": "extremes",
       "D": "extremely"
      },
-     "key": "D"
+     "key": "D",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "改訂版のトラブル対処ガイドは、よくあるプリンターのエラーを解決するのに非常に役立ちます。"
     }
    ]
   },
@@ -502,7 +568,7 @@
    "items": [
     {
      "id": "P5-POS-0023",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-02",
      "familyId": "POS-02-F001",
      "level": "basic",
@@ -513,7 +579,10 @@
       "C": "surprisingly",
       "D": "surprised"
      },
-     "key": "C"
+     "key": "C",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "空港ターミナル行きの夜のシャトルバスは、平日には驚くほど当てになります。"
     }
    ]
   },
@@ -524,7 +593,7 @@
    "items": [
     {
      "id": "P5-POS-0024",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-02",
      "familyId": "POS-02-F001",
      "level": "basic",
@@ -535,7 +604,10 @@
       "C": "notice",
       "D": "noticed"
      },
-     "key": "A"
+     "key": "A",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "改装した旗艦店は、以前の市中心部の店舗に比べて明らかに広々としています。"
     }
    ]
   },
@@ -546,7 +618,7 @@
    "items": [
     {
      "id": "P5-POS-0025",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-02",
      "familyId": "POS-02-F002",
      "level": "basic",
@@ -557,7 +629,10 @@
       "C": "heighten",
       "D": "highly"
      },
-     "key": "D"
+     "key": "D",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "その代理店は、若い世代の購読者を呼び込むために非常に効果的なキャンペーンを企画しました。"
     }
    ]
   },
@@ -568,7 +643,7 @@
    "items": [
     {
      "id": "P5-POS-0026",
-     "revision": 2,
+     "revision": 3,
      "skillId": "POS-02",
      "familyId": "POS-02-F002",
      "level": "basic",
@@ -579,7 +654,10 @@
       "C": "exception",
       "D": "excepted"
      },
-     "key": "B"
+     "key": "B",
+     "compatibleFrom": 2,
+     "basis": "構造",
+     "translation": "基調講演者は再生可能エネルギーについて、ひときわ聴衆を引きつける発表をしました。"
     }
    ]
   },
@@ -590,7 +668,7 @@
    "items": [
     {
      "id": "P5-POS-0027",
-     "revision": 2,
+     "revision": 3,
      "skillId": "POS-02",
      "familyId": "POS-02-F002",
      "level": "standard",
@@ -601,7 +679,10 @@
       "C": "consistently",
       "D": "consist"
      },
-     "key": "C"
+     "key": "C",
+     "compatibleFrom": 2,
+     "basis": "構造",
+     "translation": "面接官は、その応募者が3回の評価すべてで一貫して高い分析力を示したと述べました。"
     }
    ]
   },
@@ -612,7 +693,7 @@
    "items": [
     {
      "id": "P5-POS-0028",
-     "revision": 2,
+     "revision": 3,
      "skillId": "POS-02",
      "familyId": "POS-02-F002",
      "level": "standard",
@@ -623,7 +704,10 @@
       "C": "completion",
       "D": "completed"
      },
-     "key": "A"
+     "key": "A",
+     "compatibleFrom": 2,
+     "basis": "構造",
+     "translation": "暗号化の設定が更新されるまで、データ転送の安全性は完全には確保されていませんでした。"
     }
    ]
   },
@@ -634,7 +718,7 @@
    "items": [
     {
      "id": "P5-POS-0029",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-02",
      "familyId": "POS-02-F003",
      "level": "basic",
@@ -645,7 +729,10 @@
       "C": "impression",
       "D": "impressively"
      },
-     "key": "D"
+     "key": "D",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "休暇シーズンの混雑にもかかわらず、厨房のスタッフはその晩ずっと感心するほど落ち着いていました。"
     }
    ]
   },
@@ -656,7 +743,7 @@
    "items": [
     {
      "id": "P5-POS-0031",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-02",
      "familyId": "POS-02-F003",
      "level": "standard",
@@ -667,7 +754,10 @@
       "C": "unexpectedly",
       "D": "expectation"
      },
-     "key": "C"
+     "key": "C",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "操作画面が一新され、経理担当者以外でも日々の経費を驚くほど簡単に把握できるようになりました。"
     }
    ]
   },
@@ -678,7 +768,7 @@
    "items": [
     {
      "id": "P5-POS-0032",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-02",
      "familyId": "POS-02-F003",
      "level": "standard",
@@ -689,7 +779,10 @@
       "C": "consideration",
       "D": "considerably"
      },
-     "key": "D"
+     "key": "D",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "秋の見本市の期間中、フランクフルト行きの直行便はかなり割高になります。"
     }
    ]
   },
@@ -700,7 +793,7 @@
    "items": [
     {
      "id": "P5-POS-0033",
-     "revision": 2,
+     "revision": 3,
      "skillId": "POS-02",
      "familyId": "POS-02-F004",
      "level": "standard",
@@ -711,7 +804,10 @@
       "C": "partiality",
       "D": "parted"
      },
-     "key": "A"
+     "key": "A",
+     "compatibleFrom": 2,
+     "basis": "構造",
+     "translation": "組み立て工程は今のところ一部しか自動化されていないため、技術者が今も部品を手作業で投入しています。"
     }
    ]
   },
@@ -722,7 +818,7 @@
    "items": [
     {
      "id": "P5-POS-0034",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-02",
      "familyId": "POS-02-F004",
      "level": "advanced",
@@ -733,7 +829,10 @@
       "C": "slightly",
       "D": "slighted"
      },
-     "key": "C"
+     "key": "C",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "返品されたノートパソコンは保護材で梱包されていたものの、ヒンジの周辺が少し傷んでいるように見えました。"
     }
    ]
   },
@@ -744,7 +843,7 @@
    "items": [
     {
      "id": "P5-POS-0035",
-     "revision": 2,
+     "revision": 3,
      "skillId": "POS-02",
      "familyId": "POS-02-F004",
      "level": "advanced",
@@ -755,7 +854,10 @@
       "C": "secured",
       "D": "securely"
      },
-     "key": "D"
+     "key": "D",
+     "compatibleFrom": 2,
+     "basis": "構造",
+     "translation": "容器を倉庫から出荷する前に、ふたをしっかりと密閉しなければなりません。"
     }
    ]
   },
@@ -766,7 +868,7 @@
    "items": [
     {
      "id": "P5-POS-0036",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-03",
      "familyId": "POS-03-F001",
      "level": "basic",
@@ -777,7 +879,10 @@
       "C": "usual",
       "D": "usualness"
      },
-     "key": "A"
+     "key": "A",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "当社の地域配送担当者は、冬の厳しい悪天候の中でも医療用品を並外れた速さで届けます。"
     }
    ]
   },
@@ -788,7 +893,7 @@
    "items": [
     {
      "id": "P5-POS-0037",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-03",
      "familyId": "POS-03-F001",
      "level": "basic",
@@ -799,7 +904,10 @@
       "C": "relatively",
       "D": "relate"
      },
-     "key": "C"
+     "key": "C",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "技術者は紙詰まりを起こしたプリンターを比較的短時間で直し、午後の説明会に間に合わせました。"
     }
    ]
   },
@@ -810,7 +918,7 @@
    "items": [
     {
      "id": "P5-POS-0038",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-03",
      "familyId": "POS-03-F001",
      "level": "standard",
@@ -821,7 +929,10 @@
       "C": "fairness",
       "D": "fairer"
      },
-     "key": "B"
+     "key": "B",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "市中心部の支店は、四半期ごとの顧客満足度調査で毎回かなり安定した成績を収めています。"
     }
    ]
   },
@@ -832,7 +943,7 @@
    "items": [
     {
      "id": "P5-POS-0039",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-03",
      "familyId": "POS-03-F002",
      "level": "standard",
@@ -843,7 +954,10 @@
       "C": "better",
       "D": "best"
      },
-     "key": "A"
+     "key": "A",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "施工チームは変更後の予定を大幅に前倒しして構造検査を終えました。"
     }
    ]
   },
@@ -854,7 +968,7 @@
    "items": [
     {
      "id": "P5-POS-0040",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-03",
      "familyId": "POS-03-F002",
      "level": "advanced",
@@ -865,7 +979,10 @@
       "C": "shortness",
       "D": "shorten"
      },
-     "key": "B"
+     "key": "B",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "その女性客は30日間の返品期限を過ぎてまもなく、返金を申請しました。"
     }
    ]
   },
@@ -876,7 +993,7 @@
    "items": [
     {
      "id": "P5-POS-0041",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-04",
      "familyId": "POS-04-F001",
      "level": "basic",
@@ -887,7 +1004,10 @@
       "C": "professionalism",
       "D": "professional"
      },
-     "key": "D"
+     "key": "D",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "その小売チェーンは旗艦ショールームの改装設計を専門業者に依頼しました。"
     }
    ]
   },
@@ -898,7 +1018,7 @@
    "items": [
     {
      "id": "P5-POS-0042",
-     "revision": 2,
+     "revision": 3,
      "skillId": "POS-04",
      "familyId": "POS-04-F001",
      "level": "basic",
@@ -909,7 +1029,10 @@
       "C": "conciseness",
       "D": "concision"
      },
-     "key": "A"
+     "key": "A",
+     "compatibleFrom": 2,
+     "basis": "意味・語法",
+     "translation": "取締役たちは、自社の海外進出について簡潔にまとめた報告を高く評価しました。"
     }
    ]
   },
@@ -920,7 +1043,7 @@
    "items": [
     {
      "id": "P5-POS-0043",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-04",
      "familyId": "POS-04-F001",
      "level": "basic",
@@ -931,7 +1054,10 @@
       "C": "annual",
       "D": "annualize"
      },
-     "key": "C"
+     "key": "C",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "従業員は年次休暇の申請を出す前に、改訂版の手引きを確認しなければなりません。"
     }
    ]
   },
@@ -942,7 +1068,7 @@
    "items": [
     {
      "id": "P5-POS-0044",
-     "revision": 2,
+     "revision": 3,
      "skillId": "POS-04",
      "familyId": "POS-04-F001",
      "level": "basic",
@@ -953,7 +1079,10 @@
       "C": "productively",
       "D": "productivity"
      },
-     "key": "B"
+     "key": "B",
+     "compatibleFrom": 2,
+     "basis": "構造",
+     "translation": "人事部は、職場の人間工学をテーマに大きな成果を上げた研修会を企画しました。"
     }
    ]
   },
@@ -964,7 +1093,7 @@
    "items": [
     {
      "id": "P5-POS-0045",
-     "revision": 2,
+     "revision": 3,
      "skillId": "POS-04",
      "familyId": "POS-04-F002",
      "level": "basic",
@@ -975,7 +1104,10 @@
       "C": "valuation",
       "D": "valuable"
      },
-     "key": "D"
+     "key": "D",
+     "compatibleFrom": 2,
+     "basis": "意味・語法",
+     "translation": "複数の小売業者から、包装ごみを減らすための特に有益な提案が寄せられました。"
     }
    ]
   },
@@ -986,7 +1118,7 @@
    "items": [
     {
      "id": "P5-POS-0046",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-04",
      "familyId": "POS-04-F002",
      "level": "basic",
@@ -997,7 +1129,10 @@
       "C": "accuracy",
       "D": "accuracies"
      },
-     "key": "A"
+     "key": "A",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "技術チームは、新しい光学センサーを校正するための正確な手順を公表しました。"
     }
    ]
   },
@@ -1008,7 +1143,7 @@
    "items": [
     {
      "id": "P5-POS-0047",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-04",
      "familyId": "POS-04-F002",
      "level": "basic",
@@ -1019,7 +1154,10 @@
       "C": "Reliably",
       "D": "Reliability"
      },
-     "key": "B"
+     "key": "B",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "来四半期には、東京のデータセンターの老朽化した機器が信頼性の高いサーバーに置き換わります。"
     }
    ]
   },
@@ -1030,7 +1168,7 @@
    "items": [
     {
      "id": "P5-POS-0048",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-04",
      "familyId": "POS-04-F002",
      "level": "standard",
@@ -1041,7 +1179,10 @@
       "C": "objectivity",
       "D": "objective"
      },
-     "key": "D"
+     "key": "D",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "資産運用部門は、企業年金の顧客に客観的な助言を提供しています。"
     }
    ]
   },
@@ -1052,7 +1193,7 @@
    "items": [
     {
      "id": "P5-POS-0049",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-04",
      "familyId": "POS-04-F003",
      "level": "basic",
@@ -1063,7 +1204,10 @@
       "C": "informative",
       "D": "information"
      },
-     "key": "C"
+     "key": "C",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "先月の会報には、次期最高財務責任者へのインタビューが掲載され、驚くほど多くの情報が得られました。"
     }
    ]
   },
@@ -1074,7 +1218,7 @@
    "items": [
     {
      "id": "P5-POS-0050",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-04",
      "familyId": "POS-04-F003",
      "level": "basic",
@@ -1085,7 +1229,10 @@
       "C": "attractively",
       "D": "attraction"
      },
-     "key": "B"
+     "key": "B",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "市立博物館では、19世紀の工業用工具を集めたひときわ魅力的な展示が始まりました。"
     }
    ]
   },
@@ -1096,7 +1243,7 @@
    "items": [
     {
      "id": "P5-POS-0051",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-04",
      "familyId": "POS-04-F003",
      "level": "basic",
@@ -1107,7 +1254,10 @@
       "C": "modernity",
       "D": "modernly"
      },
-     "key": "A"
+     "key": "A",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "リゾートの宿泊客には、最上階にある非常に近代的なフィットネスセンターが好評でした。"
     }
    ]
   },
@@ -1118,7 +1268,7 @@
    "items": [
     {
      "id": "P5-POS-0052",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-04",
      "familyId": "POS-04-F003",
      "level": "standard",
@@ -1129,7 +1279,10 @@
       "C": "dependence",
       "D": "dependable"
      },
-     "key": "D"
+     "key": "D",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "当社の各地域の倉庫は、地方の配送ルートでも一貫して確実に配送時間を守っています。"
     }
    ]
   },
@@ -1140,7 +1293,7 @@
    "items": [
     {
      "id": "P5-POS-0053",
-     "revision": 2,
+     "revision": 3,
      "skillId": "POS-04",
      "familyId": "POS-04-F004",
      "level": "standard",
@@ -1151,7 +1304,10 @@
       "C": "constructive",
       "D": "construction"
      },
-     "key": "C"
+     "key": "C",
+     "compatibleFrom": 2,
+     "basis": "構造",
+     "translation": "双方とも、ジュネーブでの会談では非常に建設的な議論を重ねたと述べました。"
     }
    ]
   },
@@ -1162,7 +1318,7 @@
    "items": [
     {
      "id": "P5-POS-0054",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-04",
      "familyId": "POS-04-F004",
      "level": "standard",
@@ -1173,7 +1329,10 @@
       "C": "necessarily",
       "D": "necessitate"
      },
-     "key": "B"
+     "key": "B",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "従業員は出張中に生じた必要経費のすべてについて、領収書を添付しなければなりません。"
     }
    ]
   },
@@ -1184,7 +1343,7 @@
    "items": [
     {
      "id": "P5-POS-0055",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-04",
      "familyId": "POS-04-F004",
      "level": "standard",
@@ -1195,7 +1354,10 @@
       "C": "locate",
       "D": "locality"
      },
-     "key": "A"
+     "key": "A",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "そのマーケティング会社は、郊外の住宅地に住む地元の消費者を対象にキャンペーンを始めました。"
     }
    ]
   },
@@ -1206,7 +1368,7 @@
    "items": [
     {
      "id": "P5-POS-0056",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-04",
      "familyId": "POS-04-F004",
      "level": "standard",
@@ -1217,7 +1379,10 @@
       "C": "endure",
       "D": "durable"
      },
-     "key": "D"
+     "key": "D",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "工業デザインチームは、携帯型スキャナー用の軽くて丈夫な外装を開発しました。"
     }
    ]
   },
@@ -1228,7 +1393,7 @@
    "items": [
     {
      "id": "P5-POS-0057",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-04",
      "familyId": "POS-04-F005",
      "level": "standard",
@@ -1239,7 +1404,10 @@
       "C": "irregularity",
       "D": "regularize"
      },
-     "key": "A"
+     "key": "A",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "サーバーのログに何か異常が見つかったら、すぐにセキュリティー窓口に知らせてください。"
     }
    ]
   },
@@ -1250,7 +1418,7 @@
    "items": [
     {
      "id": "P5-POS-0058",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-04",
      "familyId": "POS-04-F005",
      "level": "standard",
@@ -1261,7 +1429,10 @@
       "C": "additional",
       "D": "add"
      },
-     "key": "C"
+     "key": "C",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "外部監査人は、四半期の法令遵守に関する声明書に署名する前に追加資料を求めました。"
     }
    ]
   },
@@ -1272,7 +1443,7 @@
    "items": [
     {
      "id": "P5-POS-0059",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-04",
      "familyId": "POS-04-F005",
      "level": "advanced",
@@ -1283,7 +1454,10 @@
       "C": "specialization",
       "D": "specially"
      },
-     "key": "B"
+     "key": "B",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "市中心部の診療所は、外来診療に対応するため新築の専門棟を開設しました。"
     }
    ]
   },
@@ -1294,7 +1468,7 @@
    "items": [
     {
      "id": "P5-POS-0060",
-     "revision": 2,
+     "revision": 3,
      "skillId": "POS-04",
      "familyId": "POS-04-F005",
      "level": "advanced",
@@ -1305,7 +1479,10 @@
       "C": "authenticates",
       "D": "authenticate"
      },
-     "key": "A"
+     "key": "A",
+     "compatibleFrom": 2,
+     "basis": "構造",
+     "translation": "鑑定人は、売買契約書の原本にある署名が本物だと確認しました。"
     }
    ]
   },
@@ -1316,7 +1493,7 @@
    "items": [
     {
      "id": "P5-POS-0061",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-05",
      "familyId": "POS-05-F001",
      "level": "basic",
@@ -1327,7 +1504,10 @@
       "C": "selection",
       "D": "selectively"
      },
-     "key": "C"
+     "key": "C",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "担当者がそのセミナー室を選んでくれたおかげで、私たちのチームは日程の重複を避けられました。"
     }
    ]
   },
@@ -1338,7 +1518,7 @@
    "items": [
     {
      "id": "P5-POS-0062",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-05",
      "familyId": "POS-05-F001",
      "level": "basic",
@@ -1349,7 +1529,10 @@
       "C": "applicable",
       "D": "applied"
      },
-     "key": "B"
+     "key": "B",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "新しいオフィス機器を購入してから14日以内に、申請を済ませてください。"
     }
    ]
   },
@@ -1360,7 +1543,7 @@
    "items": [
     {
      "id": "P5-POS-0064",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-05",
      "familyId": "POS-05-F001",
      "level": "basic",
@@ -1371,7 +1554,10 @@
       "C": "adjustable",
       "D": "adjusted"
      },
-     "key": "A"
+     "key": "A",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "この調整額には、10月分の明細書に適用されたキャンペーン割引が反映されています。"
     }
    ]
   },
@@ -1382,7 +1568,7 @@
    "items": [
     {
      "id": "P5-POS-0065",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-05",
      "familyId": "POS-05-F002",
      "level": "basic",
@@ -1393,7 +1579,10 @@
       "C": "connection",
       "D": "connected"
      },
-     "key": "C"
+     "key": "C",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "空港ターミナルとホテルを結ぶ直行便は20分おきに運行しています。"
     }
    ]
   },
@@ -1404,7 +1593,7 @@
    "items": [
     {
      "id": "P5-POS-0066",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-05",
      "familyId": "POS-05-F002",
      "level": "basic",
@@ -1415,7 +1604,10 @@
       "C": "introductory",
       "D": "introduced"
      },
-     "key": "B"
+     "key": "B",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "新入社員は当社の職場の安全手順について詳しい説明を受けました。"
     }
    ]
   },
@@ -1426,7 +1618,7 @@
    "items": [
     {
      "id": "P5-POS-0067",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-05",
      "familyId": "POS-05-F002",
      "level": "basic",
@@ -1437,7 +1629,10 @@
       "C": "subscribing",
       "D": "subscription"
      },
-     "key": "D"
+     "key": "D",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "大学の卒業生は電子版を購読すると、自宅から学術誌のバックナンバーをダウンロードできます。"
     }
    ]
   },
@@ -1448,7 +1643,7 @@
    "items": [
     {
      "id": "P5-POS-0068",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-05",
      "familyId": "POS-05-F002",
      "level": "standard",
@@ -1459,7 +1654,10 @@
       "C": "agreeable",
       "D": "agreeably"
      },
-     "key": "A"
+     "key": "A",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "調達担当者は、納品に関する違約金の改定内容をまとめた正式な契約書を起草しました。"
     }
    ]
   },
@@ -1470,7 +1668,7 @@
    "items": [
     {
      "id": "P5-POS-0069",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-05",
      "familyId": "POS-05-F003",
      "level": "basic",
@@ -1481,7 +1679,10 @@
       "C": "reimbursement",
       "D": "reimbursed"
      },
-     "key": "C"
+     "key": "C",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "経理窓口は、キャンセルされたすべての研修会チケットの代金を5営業日以内に払い戻しました。"
     }
    ]
   },
@@ -1492,7 +1693,7 @@
    "items": [
     {
      "id": "P5-POS-0070",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-05",
      "familyId": "POS-05-F003",
      "level": "basic",
@@ -1503,7 +1704,10 @@
       "C": "assistant",
       "D": "assisting"
      },
-     "key": "B"
+     "key": "B",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "ヘルプデスクは、ネットワークへの接続に問題が生じたリモート勤務の従業員を支援します。"
     }
    ]
   },
@@ -1514,7 +1718,7 @@
    "items": [
     {
      "id": "P5-POS-0071",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-05",
      "familyId": "POS-05-F003",
      "level": "basic",
@@ -1525,7 +1729,10 @@
       "C": "attended",
       "D": "attendance"
      },
-     "key": "D"
+     "key": "D",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "ケータリングの責任者は、木曜日の表彰晩餐会に招待客60人が出席することを確認しました。"
     }
    ]
   },
@@ -1536,7 +1743,7 @@
    "items": [
     {
      "id": "P5-POS-0072",
-     "revision": 2,
+     "revision": 3,
      "skillId": "POS-05",
      "familyId": "POS-05-F003",
      "level": "standard",
@@ -1547,7 +1754,10 @@
       "C": "growing",
       "D": "grown"
      },
-     "key": "A"
+     "key": "A",
+     "compatibleFrom": 2,
+     "basis": "意味・語法",
+     "translation": "休暇シーズンの旺盛な需要により、同社の第4四半期の売上高は大幅に伸びました。"
     }
    ]
   },
@@ -1558,7 +1768,7 @@
    "items": [
     {
      "id": "P5-POS-0073",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-05",
      "familyId": "POS-05-F004",
      "level": "standard",
@@ -1569,7 +1779,10 @@
       "C": "replacement",
       "D": "replacing"
      },
-     "key": "C"
+     "key": "C",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "不具合のある家電製品の即時交換を希望されるお客様は、写真を添付する必要があります。"
     }
    ]
   },
@@ -1580,7 +1793,7 @@
    "items": [
     {
      "id": "P5-POS-0074",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-05",
      "familyId": "POS-05-F004",
      "level": "standard",
@@ -1591,7 +1804,10 @@
       "C": "proposed",
       "D": "proposing"
      },
-     "key": "B"
+     "key": "B",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "取締役会は、地域の配送センターを近代化するという私たちの先日の提案を承認しました。"
     }
    ]
   },
@@ -1602,7 +1818,7 @@
    "items": [
     {
      "id": "P5-POS-0075",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-05",
      "familyId": "POS-05-F004",
      "level": "standard",
@@ -1613,7 +1829,10 @@
       "C": "maintained",
       "D": "maintenance"
      },
-     "key": "D"
+     "key": "D",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "エレベーターのケーブルを定期的に整備することで、オフィスに入居するすべての方が安全に利用できます。"
     }
    ]
   },
@@ -1624,7 +1843,7 @@
    "items": [
     {
      "id": "P5-POS-0076",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-05",
      "familyId": "POS-05-F004",
      "level": "standard",
@@ -1635,7 +1854,10 @@
       "C": "notified",
       "D": "notifying"
      },
-     "key": "B"
+     "key": "B",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "天候により小包の配達に遅れが生じた場合は、お客様に速やかにお知らせします。"
     }
    ]
   },
@@ -1646,7 +1868,7 @@
    "items": [
     {
      "id": "P5-POS-0077",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-05",
      "familyId": "POS-05-F005",
      "level": "standard",
@@ -1657,7 +1879,10 @@
       "C": "applicant",
       "D": "applicable"
      },
-     "key": "C"
+     "key": "C",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "上級アナリスト職の応募者は全員、仕事上の照会先を2人分オンラインで提出しなければなりません。"
     }
    ]
   },
@@ -1668,7 +1893,7 @@
    "items": [
     {
      "id": "P5-POS-0078",
-     "revision": 2,
+     "revision": 3,
      "skillId": "POS-05",
      "familyId": "POS-05-F005",
      "level": "standard",
@@ -1679,7 +1904,10 @@
       "C": "supplier",
       "D": "supplying"
      },
-     "key": "A"
+     "key": "A",
+     "compatibleFrom": 2,
+     "basis": "意味・語法",
+     "translation": "倉庫から注文された事務用品を段ボール箱3箱に分け、それぞれに異なる種類の文房具を入れて発送しました。"
     }
    ]
   },
@@ -1690,7 +1918,7 @@
    "items": [
     {
      "id": "P5-POS-0079",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-05",
      "familyId": "POS-05-F005",
      "level": "advanced",
@@ -1701,7 +1929,10 @@
       "C": "enforcing",
       "D": "enforcement"
      },
-     "key": "D"
+     "key": "D",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "今年度も引き続き、各地域の子会社すべてで方針の厳格な適用を徹底することが当社の最優先事項です。"
     }
    ]
   },
@@ -1712,7 +1943,7 @@
    "items": [
     {
      "id": "P5-POS-0080",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-05",
      "familyId": "POS-05-F005",
      "level": "advanced",
@@ -1723,7 +1954,10 @@
       "C": "attendee",
       "D": "attending"
      },
-     "key": "C"
+     "key": "C",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "火曜日の法令遵守研修に参加登録をした方全員に、紙の証明書をお渡しします。"
     }
    ]
   },
@@ -1734,7 +1968,7 @@
    "items": [
     {
      "id": "P5-POS-0081",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-06",
      "familyId": "POS-06-F001",
      "level": "basic",
@@ -1745,7 +1979,10 @@
       "C": "availability",
       "D": "availably"
      },
-     "key": "B"
+     "key": "B",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "カスタマーサービスの担当者は、午前8時から午後7時まで電話でのお問い合わせに対応しています。"
     }
    ]
   },
@@ -1756,7 +1993,7 @@
    "items": [
     {
      "id": "P5-POS-0082",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-06",
      "familyId": "POS-06-F001",
      "level": "basic",
@@ -1767,7 +2004,10 @@
       "C": "validity",
       "D": "validate"
      },
-     "key": "A"
+     "key": "A",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "5月15日より前に登録した会員には、チケットの早期割引が適用されます。"
     }
    ]
   },
@@ -1778,7 +2018,7 @@
    "items": [
     {
      "id": "P5-POS-0083",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-06",
      "familyId": "POS-06-F001",
      "level": "basic",
@@ -1789,7 +2029,10 @@
       "C": "mandates",
       "D": "mandatory"
      },
-     "key": "D"
+     "key": "D",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "化学薬品の保管区域に入る方は全員、保護眼鏡の着用が義務付けられています。"
     }
    ]
   },
@@ -1800,7 +2043,7 @@
    "items": [
     {
      "id": "P5-POS-0084",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-06",
      "familyId": "POS-06-F001",
      "level": "basic",
@@ -1811,7 +2054,10 @@
       "C": "accessible",
       "D": "accessibly"
      },
-     "key": "C"
+     "key": "C",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "新しい従業員向け福利厚生サイトには、デスクトップパソコンからもスマートフォンからもアクセスできます。"
     }
    ]
   },
@@ -1822,7 +2068,7 @@
    "items": [
     {
      "id": "P5-POS-0085",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-06",
      "familyId": "POS-06-F002",
      "level": "basic",
@@ -1833,7 +2079,10 @@
       "C": "affordably",
       "D": "affordability"
      },
-     "key": "B"
+     "key": "B",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "生地代が上がっているにもかかわらず、当社のアウトレット店では人気の冬用コートを引き続き手頃な価格で購入できます。"
     }
    ]
   },
@@ -1844,7 +2093,7 @@
    "items": [
     {
      "id": "P5-POS-0086",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-06",
      "familyId": "POS-06-F002",
      "level": "basic",
@@ -1855,7 +2104,10 @@
       "C": "popularly",
       "D": "popularize"
      },
-     "key": "A"
+     "key": "A",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "近年、勤務時間を柔軟に選べる制度がソフトウェア開発者の間で人気を集めています。"
     }
    ]
   },
@@ -1866,7 +2118,7 @@
    "items": [
     {
      "id": "P5-POS-0087",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-06",
      "familyId": "POS-06-F002",
      "level": "basic",
@@ -1877,7 +2129,10 @@
       "C": "reasonableness",
       "D": "reasonable"
      },
-     "key": "D"
+     "key": "D",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "小規模事業を営む顧客数社は、速達の翌日配送料を妥当だと感じたようです。"
     }
    ]
   },
@@ -1888,7 +2143,7 @@
    "items": [
     {
      "id": "P5-POS-0088",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-06",
      "familyId": "POS-06-F002",
      "level": "standard",
@@ -1899,7 +2154,10 @@
       "C": "sufficient",
       "D": "sufficiency"
      },
-     "key": "C"
+     "key": "C",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "提案された出張予算で、代表者12人全員の宿泊費を十分に賄えそうです。"
     }
    ]
   },
@@ -1910,7 +2168,7 @@
    "items": [
     {
      "id": "P5-POS-0089",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-06",
      "familyId": "POS-06-F003",
      "level": "standard",
@@ -1921,7 +2179,10 @@
       "C": "stably",
       "D": "stabilize"
      },
-     "key": "B"
+     "key": "B",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "サーバーの更新後、当社のクラウドストレージへの接続は非常に安定しています。"
     }
    ]
   },
@@ -1932,7 +2193,7 @@
    "items": [
     {
      "id": "P5-POS-0090",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-06",
      "familyId": "POS-06-F003",
      "level": "standard",
@@ -1943,7 +2204,10 @@
       "C": "strength",
       "D": "strengthen"
      },
-     "key": "A"
+     "key": "A",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "小型電動フォークリフトの需要は、第3四半期を通して驚くほど旺盛なままでした。"
     }
    ]
   },
@@ -1954,7 +2218,7 @@
    "items": [
     {
      "id": "P5-POS-0092",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-06",
      "familyId": "POS-06-F003",
      "level": "standard",
@@ -1965,7 +2229,10 @@
       "C": "beneficially",
       "D": "benefits"
      },
-     "key": "B"
+     "key": "B",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "新たに導入したオリエンテーション研修は、新任の販売スタッフにとって非常に有益だとわかりました。"
     }
    ]
   },
@@ -1976,7 +2243,7 @@
    "items": [
     {
      "id": "P5-POS-0093",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-06",
      "familyId": "POS-06-F004",
      "level": "standard",
@@ -1987,7 +2254,10 @@
       "C": "acceptance",
       "D": "acceptable"
      },
-     "key": "D"
+     "key": "D",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "上司の署名がないまま提出された従業員用の駐車許可申請は受け付けられません。"
     }
    ]
   },
@@ -1998,7 +2268,7 @@
    "items": [
     {
      "id": "P5-POS-0094",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-06",
      "familyId": "POS-06-F004",
      "level": "advanced",
@@ -2009,7 +2279,10 @@
       "C": "applicability",
       "D": "applicably"
      },
-     "key": "A"
+     "key": "A",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "夏のキャンペーン中に発行された割引は、年間契約の更新にはもう適用できません。"
     }
    ]
   },
@@ -2020,7 +2293,7 @@
    "items": [
     {
      "id": "P5-POS-0095",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-06",
      "familyId": "POS-06-F004",
      "level": "advanced",
@@ -2031,7 +2304,10 @@
       "C": "flexible",
       "D": "flexibility"
      },
-     "key": "C"
+     "key": "C",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "期限が迫っていたにもかかわらず、調達委員会が地元の仕入先を選ぶ際の基準は驚くほど柔軟でした。"
     }
    ]
   },
@@ -2042,7 +2318,7 @@
    "items": [
     {
      "id": "P5-POS-0096",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-07",
      "familyId": "POS-07-F001",
      "level": "basic",
@@ -2053,7 +2329,10 @@
       "C": "visibly",
       "D": "visibility"
      },
-     "key": "B"
+     "key": "B",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "頭上に掲げた鮮やかな横断幕のおかげで、メインロビーの反対側からも受付が見えるようになりました。"
     }
    ]
   },
@@ -2064,7 +2343,7 @@
    "items": [
     {
      "id": "P5-POS-0098",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-07",
      "familyId": "POS-07-F001",
      "level": "basic",
@@ -2075,7 +2354,10 @@
       "C": "safeness",
       "D": "safe"
      },
-     "key": "D"
+     "key": "D",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "人感センサーを取り付けたことで、夜勤の従業員も倉庫内の通路を安全に通れるようになりました。"
     }
    ]
   },
@@ -2086,7 +2368,7 @@
    "items": [
     {
      "id": "P5-POS-0099",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-07",
      "familyId": "POS-07-F001",
      "level": "standard",
@@ -2097,7 +2379,10 @@
       "C": "manageable",
       "D": "manageably"
      },
-     "key": "C"
+     "key": "C",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "当社の出張用サイトを使えば、経営幹部も複数の都市を巡る航空便とホテルへの送迎を無理なく予約できます。"
     }
    ]
   },
@@ -2108,7 +2393,7 @@
    "items": [
     {
      "id": "P5-POS-0100",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-07",
      "familyId": "POS-07-F002",
      "level": "standard",
@@ -2119,7 +2404,10 @@
       "C": "actively",
       "D": "activity"
      },
-     "key": "B"
+     "key": "B",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "技術者は施設の改修中、非常用の予備発電機を稼働状態に保たなければなりません。"
     }
    ]
   },
@@ -2130,7 +2418,7 @@
    "items": [
     {
      "id": "P5-POS-0102",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-07",
      "familyId": "POS-07-F002",
      "level": "standard",
@@ -2141,7 +2429,10 @@
       "C": "darken",
       "D": "dark"
      },
-     "key": "D"
+     "key": "D",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "突然の停電で、市中心部のショールームは40分近く暗いままでした。"
     }
    ]
   },
@@ -2152,7 +2443,7 @@
    "items": [
     {
      "id": "P5-POS-0103",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-07",
      "familyId": "POS-07-F003",
      "level": "standard",
@@ -2163,7 +2454,10 @@
       "C": "understandably",
       "D": "understanding"
      },
-     "key": "B"
+     "key": "B",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "新人の作業員は、技術的な経験がなくても改訂版の組み立てマニュアルを理解できると感じました。"
     }
    ]
   },
@@ -2174,7 +2468,7 @@
    "items": [
     {
      "id": "P5-POS-0104",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-07",
      "familyId": "POS-07-F003",
      "level": "advanced",
@@ -2185,7 +2479,10 @@
       "C": "favorable",
       "D": "favoring"
      },
-     "key": "C"
+     "key": "C",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "古参株主の何人かは、提案された地域合併の条件が長期的な成長に有利だと考えました。"
     }
    ]
   },
@@ -2196,7 +2493,7 @@
    "items": [
     {
      "id": "P5-POS-0105",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-07",
      "familyId": "POS-07-F003",
      "level": "advanced",
@@ -2207,7 +2504,10 @@
       "C": "practically",
       "D": "practicality"
      },
-     "key": "A"
+     "key": "A",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "各地域の監督者は、毎月の経費精算を承認する前に走行距離に応じた交通費の領収書をすべて確認するのが実用的だと考えました。"
     }
    ]
   },
@@ -2218,7 +2518,7 @@
    "items": [
     {
      "id": "P5-POS-0106",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-08",
      "familyId": "POS-08-F001",
      "level": "basic",
@@ -2229,7 +2529,10 @@
       "C": "participated",
       "D": "participation"
      },
-     "key": "B"
+     "key": "B",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "参加する出展者は全員、土曜日の朝8時より前に展示台の設置を済ませなければなりません。"
     }
    ]
   },
@@ -2240,7 +2543,7 @@
    "items": [
     {
      "id": "P5-POS-0107",
-     "revision": 2,
+     "revision": 3,
      "skillId": "POS-08",
      "familyId": "POS-08-F001",
      "level": "basic",
@@ -2251,7 +2554,10 @@
       "C": "signed",
       "D": "signature"
      },
-     "key": "C"
+     "key": "C",
+     "compatibleFrom": 2,
+     "basis": "意味・語法",
+     "translation": "双方が署名した契約書はすべて耐火キャビネットに保管してください。"
     }
    ]
   },
@@ -2262,7 +2568,7 @@
    "items": [
     {
      "id": "P5-POS-0108",
-     "revision": 2,
+     "revision": 3,
      "skillId": "POS-08",
      "familyId": "POS-08-F001",
      "level": "basic",
@@ -2273,7 +2579,10 @@
       "C": "damages",
       "D": "damaged"
      },
-     "key": "D"
+     "key": "D",
+     "compatibleFrom": 2,
+     "basis": "意味・語法",
+     "translation": "技術者は、昨日の急激な電圧上昇で損傷したコンベヤーベルトを交換しました。"
     }
    ]
   },
@@ -2284,7 +2593,7 @@
    "items": [
     {
      "id": "P5-POS-0109",
-     "revision": 2,
+     "revision": 3,
      "skillId": "POS-08",
      "familyId": "POS-08-F001",
      "level": "basic",
@@ -2295,7 +2604,10 @@
       "C": "labeling",
       "D": "labels"
      },
-     "key": "A"
+     "key": "A",
+     "compatibleFrom": 2,
+     "basis": "意味・語法",
+     "translation": "倉庫のスタッフは、赤いシールで印を付けた箱を別のパレットに載せました。"
     }
    ]
   },
@@ -2306,7 +2618,7 @@
    "items": [
     {
      "id": "P5-POS-0110",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-08",
      "familyId": "POS-08-F002",
      "level": "standard",
@@ -2317,7 +2629,10 @@
       "C": "purchased",
       "D": "purchases"
      },
-     "key": "C"
+     "key": "C",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "正規の販売店ではないオンライン業者から購入した製品は、当社のメーカー保証の対象外です。"
     }
    ]
   },
@@ -2328,7 +2643,7 @@
    "items": [
     {
      "id": "P5-POS-0111",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-08",
      "familyId": "POS-08-F002",
      "level": "standard",
@@ -2339,7 +2654,10 @@
       "C": "boarded",
       "D": "boards"
      },
-     "key": "B"
+     "key": "B",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "12番ゲートから搭乗するお客様は、搭乗券と有効なパスポートの両方をご提示ください。"
     }
    ]
   },
@@ -2350,7 +2668,7 @@
    "items": [
     {
      "id": "P5-POS-0112",
-     "revision": 2,
+     "revision": 3,
      "skillId": "POS-08",
      "familyId": "POS-08-F002",
      "level": "standard",
@@ -2361,7 +2679,10 @@
       "C": "approval",
       "D": "approved"
      },
-     "key": "D"
+     "key": "D",
+     "compatibleFrom": 2,
+     "basis": "意味・語法",
+     "translation": "木曜日より前に地域マネージャーが承認した請求書はすべて、今週の一括支払いの対象になります。"
     }
    ]
   },
@@ -2372,7 +2693,7 @@
    "items": [
     {
      "id": "P5-POS-0113",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-08",
      "familyId": "POS-08-F002",
      "level": "standard",
@@ -2383,7 +2704,10 @@
       "C": "designed",
       "D": "designs"
      },
-     "key": "A"
+     "key": "A",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "新しい研究棟を設計している建築事務所は、持続可能性に関する国内の賞を3つ受賞しています。"
     }
    ]
   },
@@ -2394,7 +2718,7 @@
    "items": [
     {
      "id": "P5-POS-0114",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-08",
      "familyId": "POS-08-F003",
      "level": "standard",
@@ -2405,7 +2729,10 @@
       "C": "encouraged",
       "D": "encouragement"
      },
-     "key": "C"
+     "key": "C",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "初めて管理職に就いた人たちは、セミナーで紹介された実践的な交渉術に勇気づけられました。"
     }
    ]
   },
@@ -2416,7 +2743,7 @@
    "items": [
     {
      "id": "P5-POS-0115",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-08",
      "familyId": "POS-08-F003",
      "level": "standard",
@@ -2427,7 +2754,10 @@
       "C": "pleased",
       "D": "pleasure"
      },
-     "key": "B"
+     "key": "B",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "株主は今朝の決算説明会で報告された好調な売上高を歓迎しました。"
     }
    ]
   },
@@ -2438,7 +2768,7 @@
    "items": [
     {
      "id": "P5-POS-0116",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-08",
      "familyId": "POS-08-F003",
      "level": "standard",
@@ -2449,7 +2779,10 @@
       "C": "satisfaction",
       "D": "satisfied"
      },
-     "key": "D"
+     "key": "D",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "地元の買い物客は、新しい市場の有機農産物の豊富な品ぞろえに満足しているようでした。"
     }
    ]
   },
@@ -2460,7 +2793,7 @@
    "items": [
     {
      "id": "P5-POS-0117",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-08",
      "familyId": "POS-08-F003",
      "level": "advanced",
@@ -2471,7 +2804,10 @@
       "C": "impressing",
       "D": "impression"
      },
-     "key": "A"
+     "key": "A",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "ソフトウェアの実演を見た法人の見込み客は、その処理速度に感心している様子がはっきりとうかがえました。"
     }
    ]
   },
@@ -2482,7 +2818,7 @@
    "items": [
     {
      "id": "P5-POS-0118",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-08",
      "familyId": "POS-08-F004",
      "level": "advanced",
@@ -2493,7 +2829,10 @@
       "C": "Viewed",
       "D": "Views"
      },
-     "key": "C"
+     "key": "C",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "通りから見ると、改装されたばかりのれんが造りの倉庫は現代美術のギャラリーのようです。"
     }
    ]
   },
@@ -2504,7 +2843,7 @@
    "items": [
     {
      "id": "P5-POS-0119",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-08",
      "familyId": "POS-08-F004",
      "level": "advanced",
@@ -2515,7 +2854,10 @@
       "C": "Anticipated",
       "D": "Anticipation"
      },
-     "key": "B"
+     "key": "B",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "南部地域での旺盛な需要を見込み、その物流会社は3か所目の拠点を開設することにしました。"
     }
    ]
   },
@@ -2526,7 +2868,7 @@
    "items": [
     {
      "id": "P5-POS-0121",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-09",
      "familyId": "POS-09-F001",
      "level": "basic",
@@ -2537,7 +2879,10 @@
       "C": "protection",
       "D": "protectively"
      },
-     "key": "C"
+     "key": "C",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "研究室の職員は全員、高温のガラス器具を扱う際に身を守るため断熱手袋を着用しなければなりません。"
     }
    ]
   },
@@ -2548,7 +2893,7 @@
    "items": [
     {
      "id": "P5-POS-0122",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-09",
      "familyId": "POS-09-F001",
      "level": "basic",
@@ -2559,7 +2904,10 @@
       "C": "verified",
       "D": "verifies"
      },
-     "key": "B"
+     "key": "B",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "ホテルの予約は、有効なクレジットカード番号が確認できた時点で初めて確定します。"
     }
    ]
   },
@@ -2570,7 +2918,7 @@
    "items": [
     {
      "id": "P5-POS-0123",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-09",
      "familyId": "POS-09-F001",
      "level": "basic",
@@ -2581,7 +2929,10 @@
       "C": "penalizes",
       "D": "penalty"
      },
-     "key": "D"
+     "key": "D",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "オーダーメイド家具は、ご注文から24時間以内であれば違約金なしでキャンセルできます。"
     }
    ]
   },
@@ -2592,7 +2943,7 @@
    "items": [
     {
      "id": "P5-POS-0124",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-09",
      "familyId": "POS-09-F001",
      "level": "basic",
@@ -2603,7 +2954,10 @@
       "C": "supervised",
       "D": "supervisory"
      },
-     "key": "A"
+     "key": "A",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "新人技術者は工場の上級技術者の指導のもとで実務経験を積みます。"
     }
    ]
   },
@@ -2614,7 +2968,7 @@
    "items": [
     {
      "id": "P5-POS-0125",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-09",
      "familyId": "POS-09-F002",
      "level": "basic",
@@ -2625,7 +2979,10 @@
       "C": "compensation",
       "D": "compensated"
      },
-     "key": "C"
+     "key": "C",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "先月の激しい嵐を受け、地元の商店主は緊急補償を申請できます。"
     }
    ]
   },
@@ -2636,7 +2993,7 @@
    "items": [
     {
      "id": "P5-POS-0126",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-09",
      "familyId": "POS-09-F002",
      "level": "basic",
@@ -2647,7 +3004,10 @@
       "C": "safely",
       "D": "safer"
      },
-     "key": "B"
+     "key": "B",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "工場見学中はご自身の安全のため、表示された通路から出ないでください。"
     }
    ]
   },
@@ -2658,7 +3018,7 @@
    "items": [
     {
      "id": "P5-POS-0127",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-09",
      "familyId": "POS-09-F002",
      "level": "standard",
@@ -2669,7 +3029,10 @@
       "C": "confide",
       "D": "confidence"
      },
-     "key": "D"
+     "key": "D",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "広報部長は、近く予定されている自社の組織再編について明らかに自信を持って話しました。"
     }
    ]
   },
@@ -2680,7 +3043,7 @@
    "items": [
     {
      "id": "P5-POS-0128",
-     "revision": 2,
+     "revision": 3,
      "skillId": "POS-09",
      "familyId": "POS-09-F003",
      "level": "standard",
@@ -2691,7 +3054,10 @@
       "C": "disruptive",
       "D": "disrupted"
      },
-     "key": "A"
+     "key": "A",
+     "compatibleFrom": 2,
+     "basis": "構造",
+     "translation": "IT部門は、日中の業務に支障が出るリスクを最小限に抑えるため、移行作業を日曜の夜に予定しました。"
     }
    ]
   },
@@ -2702,7 +3068,7 @@
    "items": [
     {
      "id": "P5-POS-0129",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-09",
      "familyId": "POS-09-F003",
      "level": "standard",
@@ -2713,7 +3079,10 @@
       "C": "examination",
       "D": "examines"
      },
-     "key": "C"
+     "key": "C",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "輸出貨物は輸入港で税関職員による検査の対象となります。"
     }
    ]
   },
@@ -2724,7 +3093,7 @@
    "items": [
     {
      "id": "P5-POS-0130",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-09",
      "familyId": "POS-09-F003",
      "level": "advanced",
@@ -2735,7 +3104,10 @@
       "C": "renewed",
       "D": "renews"
      },
-     "key": "B"
+     "key": "B",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "法務部は、期間5年の販売契約を更新する前にすべてのライセンス条件を確認しなければなりません。"
     }
    ]
   },
@@ -2746,7 +3118,7 @@
    "items": [
     {
      "id": "P5-POS-0131",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-10",
      "familyId": "POS-10-F001",
      "level": "standard",
@@ -2757,7 +3129,10 @@
       "C": "grown",
       "D": "growth"
      },
-     "key": "D"
+     "key": "D",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "営業部長は第3四半期の意欲的な成長目標を発表しました。"
     }
    ]
   },
@@ -2768,7 +3143,7 @@
    "items": [
     {
      "id": "P5-POS-0132",
-     "revision": 2,
+     "revision": 3,
      "skillId": "POS-10",
      "familyId": "POS-10-F001",
      "level": "standard",
@@ -2779,7 +3154,10 @@
       "C": "customizes",
       "D": "customarily"
      },
-     "key": "A"
+     "key": "A",
+     "compatibleFrom": 2,
+     "basis": "構造",
+     "translation": "サービス窓口では、購入者の氏名と注文番号を含めて顧客の苦情を1件ずつ記録しています。"
     }
    ]
   },
@@ -2790,7 +3168,7 @@
    "items": [
     {
      "id": "P5-POS-0133",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-10",
      "familyId": "POS-10-F001",
      "level": "standard",
@@ -2801,7 +3179,10 @@
       "C": "inventory",
       "D": "invented"
      },
-     "key": "C"
+     "key": "C",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "物流チームは在庫管理の精度を高めるため、バーコードで追跡するシステムを導入しました。"
     }
    ]
   },
@@ -2812,7 +3193,7 @@
    "items": [
     {
      "id": "P5-POS-0134",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-10",
      "familyId": "POS-10-F001",
      "level": "standard",
@@ -2823,7 +3204,10 @@
       "C": "expensive",
       "D": "expensively"
      },
-     "key": "B"
+     "key": "B",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "海外出張をした従業員は、帰国から1週間以内に詳しい経費報告書を提出しなければなりません。"
     }
    ]
   },
@@ -2834,7 +3218,7 @@
    "items": [
     {
      "id": "P5-POS-0135",
-     "revision": 2,
+     "revision": 3,
      "skillId": "POS-10",
      "familyId": "POS-10-F002",
      "level": "standard",
@@ -2845,7 +3229,10 @@
       "C": "accessibly",
       "D": "accessed"
      },
-     "key": "A"
+     "key": "A",
+     "compatibleFrom": 2,
+     "basis": "意味・語法",
+     "translation": "訪問中の技術者は一時入館証を使って、正午まで研究室のドアを解錠できます。"
     }
    ]
   },
@@ -2856,7 +3243,7 @@
    "items": [
     {
      "id": "P5-POS-0136",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-10",
      "familyId": "POS-10-F002",
      "level": "standard",
@@ -2867,7 +3254,10 @@
       "C": "registered",
       "D": "registering"
      },
-     "key": "B"
+     "key": "B",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "参加者は8時から総合受付で印刷版のプログラムを受け取れます。"
     }
    ]
   },
@@ -2878,7 +3268,7 @@
    "items": [
     {
      "id": "P5-POS-0137",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-10",
      "familyId": "POS-10-F002",
      "level": "advanced",
@@ -2889,7 +3279,10 @@
       "C": "performance",
       "D": "performed"
      },
-     "key": "C"
+     "key": "C",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "新たに製造された医療機器はすべて、病院に出荷される前に厳しい性能試験を受けます。"
     }
    ]
   },
@@ -2900,7 +3293,7 @@
    "items": [
     {
      "id": "P5-POS-0138",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-10",
      "familyId": "POS-10-F003",
      "level": "advanced",
@@ -2911,7 +3304,10 @@
       "C": "informed",
       "D": "information"
      },
-     "key": "D"
+     "key": "D",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "最新の搭乗ゲート番号を知りたい方は、第2ターミナル横の案内所にお立ち寄りください。"
     }
    ]
   },
@@ -2922,7 +3318,7 @@
    "items": [
     {
      "id": "P5-POS-0139",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-10",
      "familyId": "POS-10-F003",
      "level": "advanced",
@@ -2933,7 +3329,10 @@
       "C": "attentive",
       "D": "attended"
      },
-     "key": "A"
+     "key": "A",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "人事部は、リモート勤務時の出勤記録のルールを明確にするため、会社の勤怠規定を改定しました。"
     }
    ]
   },
@@ -2944,7 +3343,7 @@
    "items": [
     {
      "id": "P5-POS-0140",
-     "revision": 2,
+     "revision": 3,
      "skillId": "POS-10",
      "familyId": "POS-10-F003",
      "level": "advanced",
@@ -2955,7 +3354,10 @@
       "C": "coverage",
       "D": "coverings"
      },
-     "key": "C"
+     "key": "C",
+     "compatibleFrom": 2,
+     "basis": "意味・語法",
+     "translation": "その保険会社は、レンタルしたタブレット端末の偶発的な破損に備えて、機器の補償を手厚くするプランを提供しています。"
     }
    ]
   },
@@ -2966,7 +3368,7 @@
    "items": [
     {
      "id": "P5-POS-0141",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-11",
      "familyId": "POS-11-F001",
      "level": "standard",
@@ -2977,7 +3379,10 @@
       "C": "frustrating",
       "D": "frustration"
      },
-     "key": "B"
+     "key": "B",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "通関の遅れで、生鮮品の配送予定がもどかしいほど読めなくなりました。"
     }
    ]
   },
@@ -2988,7 +3393,7 @@
    "items": [
     {
      "id": "P5-POS-0142",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-11",
      "familyId": "POS-11-F001",
      "level": "standard",
@@ -2999,7 +3404,10 @@
       "C": "continuation",
       "D": "continual"
      },
-     "key": "D"
+     "key": "D",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "運営委員会は、サミットの期間を通じて献身的に支え続けてくれたボランティア全員に感謝しました。"
     }
    ]
   },
@@ -3010,7 +3418,7 @@
    "items": [
     {
      "id": "P5-POS-0143",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-11",
      "familyId": "POS-11-F001",
      "level": "advanced",
@@ -3021,7 +3429,10 @@
       "C": "recency",
       "D": "more recent"
      },
-     "key": "A"
+     "key": "A",
+     "compatibleFrom": 1,
+     "basis": "構造",
+     "translation": "地下の研究室に最近設置した換気ダクトは、すべて通風検査に合格する必要があります。"
     }
    ]
   },
@@ -3032,7 +3443,7 @@
    "items": [
     {
      "id": "P5-POS-0144",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-11",
      "familyId": "POS-11-F001",
      "level": "advanced",
@@ -3043,7 +3454,10 @@
       "C": "essential",
       "D": "essentials"
      },
-     "key": "C"
+     "key": "C",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "当社の技術部門が昨春導入した企業向け統合ソフトは、チーム間の連携に欠かせないとわかりました。"
     }
    ]
   },
@@ -3054,7 +3468,7 @@
    "items": [
     {
      "id": "P5-POS-0145",
-     "revision": 2,
+     "revision": 3,
      "skillId": "POS-11",
      "familyId": "POS-11-F002",
      "level": "advanced",
@@ -3065,7 +3479,10 @@
       "C": "applies",
       "D": "application"
      },
-     "key": "B"
+     "key": "B",
+     "compatibleFrom": 2,
+     "basis": "構造",
+     "translation": "農業機械の輸出に適用される改訂版の関税指針は、10月1日に発効します。"
     }
    ]
   },
@@ -3076,7 +3493,7 @@
    "items": [
     {
      "id": "P5-POS-0146",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-11",
      "familyId": "POS-11-F002",
      "level": "advanced",
@@ -3087,7 +3504,10 @@
       "C": "sustainability",
       "D": "sustained"
      },
-     "key": "D"
+     "key": "D",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "各地域の店長たちにとって、省エネ型の調理家電への需要がこれほど長続きするのはめったにないことです。"
     }
    ]
   },
@@ -3098,7 +3518,7 @@
    "items": [
     {
      "id": "P5-POS-0147",
-     "revision": 2,
+     "revision": 3,
      "skillId": "POS-11",
      "familyId": "POS-11-F002",
      "level": "advanced",
@@ -3109,7 +3529,10 @@
       "C": "allocated",
       "D": "allocations"
      },
-     "key": "A"
+     "key": "A",
+     "compatibleFrom": 2,
+     "basis": "構造",
+     "translation": "部門の出張費を慎重に配分すれば、急に顧客を訪問する必要が生じた場合も十分な支援ができます。"
     }
    ]
   },
@@ -3120,7 +3543,7 @@
    "items": [
     {
      "id": "P5-POS-0148",
-     "revision": 1,
+     "revision": 2,
      "skillId": "POS-11",
      "familyId": "POS-11-F003",
      "level": "advanced",
@@ -3131,7 +3554,10 @@
       "C": "quietly",
       "D": "quieted"
      },
-     "key": "C"
+     "key": "C",
+     "compatibleFrom": 1,
+     "basis": "意味・語法",
+     "translation": "試作した冷却装置は、72時間連続の負荷試験中も静かに作動しました。"
     }
    ]
   },
@@ -3142,7 +3568,7 @@
    "items": [
     {
      "id": "P5-POS-0150",
-     "revision": 2,
+     "revision": 3,
      "skillId": "POS-11",
      "familyId": "POS-11-F003",
      "level": "advanced",
@@ -3153,7 +3579,10 @@
       "C": "coordinated",
       "D": "coordinates"
      },
-     "key": "B"
+     "key": "B",
+     "compatibleFrom": 2,
+     "basis": "意味・語法",
+     "translation": "技術チームとマーケティングチームが効果的に連携したことで、小型プロジェクターの発売が早まりました。"
     }
    ]
   }
@@ -3184,20 +3613,20 @@
    "summary": "share の動作を「手短に」と説明するので、副詞 briefly を使う。",
    "steps": [
     {
-     "focus": "Department heads",
-     "why": "Department heads が主語。空所を飛ばして後ろに述語があるかを見ると、もう一つ動詞を置けるかがわかる。"
+     "focus": "share policy updates with their teams",
+     "why": "Department heads が主語。share A with B（A を B と共有する）に policy updates と their teams が収まり、share が述語だと分かる。"
     },
     {
      "focus": "{{gap}} share",
-     "why": "share で述語が成立する。share の動作を「手短に」と説明する語を選ぶ。"
+     "why": "空所を抜いても文の骨格は成立する。共有の仕方を表す briefly（手短に）を share の前に添える。"
     }
    ],
    "wrong": {
-    "A": "brief は「人に指示する・促す」意味の動詞にもなるが、直後の share は人を表す目的語ではない。形容詞でも動作を修飾できない。",
+    "A": "brief は動詞なら brief 人 on 内容（人に概要を説明する）。人に行動を促す prompt 人 to do とは形も意味も違う。直後は人ではなく動詞 share で、形容詞 brief でもこの動作を修飾できない。",
     "C": "brevity は名詞。「手短に」と share を修飾する働きはなく、ここには名詞を受ける前置詞もない。",
     "D": "briefed は「説明した」なら説明を受ける人を目的語に取る。briefed share と過去形と原形を並べても、情報を共有する仕方は表せない。"
    },
-   "transfer": "主語の後に動詞らしい語が続いたら、目的語や前置詞句まで読んで述語を確定し、動作を説明する位置なら副詞を試す。"
+   "transfer": "動詞が二つ置けそうなら、後ろの動詞が取る目的語と前置詞まで確認する。そこまでで文が完成し、空所が動作の仕方を補うなら副詞を試す。"
   },
   {
    "id": "P5-POS-0003",
@@ -3264,12 +3693,12 @@
    "summary": "backed up の動作を「自動的に」と説明するので、副詞 automatically を使う。",
    "steps": [
     {
-     "focus": "is",
-     "why": "is の後は動詞の形が決まる。空所の前後をつないで、動詞のまとまりがすでに完成するかを確かめる。"
+     "focus": "is {{gap}} backed up",
+     "why": "is の後には形容詞も分詞も来る。空所を飛ばすと、back up the database（データベースをバックアップする）の目的語が主語になった is backed up が見える。"
     },
     {
      "focus": "{{gap}} backed up",
-     "why": "is backed up は「バックアップされる」という受け身。is だけを見て形容詞を選ぶと、後ろの分詞が取り残される。"
+     "why": "to 以下は保存先。受け身の述語はそろっているので、空所には作業がどう行われるかを表す automatically を入れる。"
     }
    ],
    "wrong": {
@@ -3277,19 +3706,19 @@
     "B": "automate は「自動化する」という原形。is automate では受け身にならず、後ろの backed up ともつながらない。",
     "C": "automation は名詞。「自動的に」と backed up を修飾する働きはなく、ここには名詞を受ける前置詞もない。"
    },
-   "transfer": "助動詞や be、have を見たら、原形や分詞と組にして読む。動詞の形がそろっていれば、動作を修飾する副詞を検討する。"
+   "transfer": "be の直後で決めず、後ろの分詞と主語を能動文の動詞と目的語に戻す。受け身が成立し、空所が動作の方法を補うなら副詞を試す。"
   },
   {
    "id": "P5-POS-0007",
    "summary": "examined の動作を「系統的に」と説明するので、副詞 systematically を使う。",
    "steps": [
     {
-     "focus": "have",
-     "why": "have の後は動詞の形が決まる。空所の前後をつないで、動詞のまとまりがすでに完成するかを確かめる。"
+     "focus": "have {{gap}} examined the quarterly expense records",
+     "why": "have は「持っている」にも、have 人 do という使役にも使える。ここでは examine の対象が records で、調べたのは主語の auditors。have と過去分詞 examined を組にした現在完了と読める。"
     },
     {
      "focus": "{{gap}} examined",
-     "why": "have examined は現在完了。調べた対象は records で、空所は調べ方を「系統的に」と説明する。"
+     "why": "調査の対象と述語がそろっている。空所で examined に「どんな手順で調べたか」を添える副詞は systematically（系統的に）。"
     }
    ],
    "wrong": {
@@ -3297,7 +3726,7 @@
     "C": "systematize は「体系化する」という原形。現在完了の have の後で examined の前に別の動詞の原形は挟めない。",
     "D": "system は名詞。「系統的に」と examined を修飾する働きはなく、ここには名詞を受ける前置詞もない。"
    },
-   "transfer": "助動詞や be、have を見たら、原形や分詞と組にして読む。動詞の形がそろっていれば、動作を修飾する副詞を検討する。"
+   "transfer": "have の次だけで決めず、分詞の後ろに目的語があるか、主語がその動作をしたかを確かめる。完了形の間に入る語なら、動作の仕方や時期を表す副詞を試す。"
   },
   {
    "id": "P5-POS-0008",
@@ -3324,12 +3753,12 @@
    "summary": "rose の動作を「着実に」と説明するので、副詞 steadily を使う。",
    "steps": [
     {
-     "focus": "Online orders",
-     "why": "Online orders を主語として、動詞の後に主語の状態を表す補語が要るかを見る。後続の前置詞句はいったん外して読める。"
+     "focus": "for the seasonal catalog",
+     "why": "主語は Online orders。for the seasonal catalog は orders にかかる前置詞句。一方、空所後の after 以下は the promotional newsletter が主語、launched が述語の時を表す節。"
     },
     {
      "focus": "rose {{gap}}",
-     "why": "rose で述語が成立する。rose の動作を「着実に」と説明する語を選ぶ。"
+     "why": "両方をいったん外すと Online orders rose ...。rose だけで述語が成立し、上昇の仕方を補う副詞 steadily を選べる。"
     }
    ],
    "wrong": {
@@ -3404,12 +3833,12 @@
    "summary": "paid の動作を「電子的に」と説明するので、副詞 electronically を使う。",
    "steps": [
     {
-     "focus": "must be",
-     "why": "must be の後は動詞の形が決まる。空所の前後をつないで、動詞のまとまりがすでに完成するかを確かめる。"
+     "focus": "Registration fees must be paid",
+     "why": "must の直後が原形 be でも、must be ready のように形容詞が続くことがある。ここでは pay registration fees の目的語が主語で、paid まで読めば「料金を支払う必要がある」という受け身になる。"
     },
     {
      "focus": "paid {{gap}}",
-     "why": "must be paid で述語が成立する。paid の動作を「電子的に」と説明する語を選ぶ。"
+     "why": "via the online portal は決済に使う経路。paid の直後には支払い方を示す副詞 electronically（電子決済で）を入れる。"
     }
    ],
    "wrong": {
@@ -3417,19 +3846,19 @@
     "C": "electronics は電子機器や電子工学を指す名詞。決済手段を「電子的に」と示す副詞にはならない。",
     "D": "electron は物理の「電子」を指す単数名詞。支払い方法を表す語にはならず、単独で paid を修飾できない。"
    },
-   "transfer": "助動詞や be、have を見たら、原形や分詞と組にして読む。動詞の形がそろっていれば、動作を修飾する副詞を検討する。"
+   "transfer": "助動詞は直後の動詞を原形にする。原形が be なら、その先の語と主語の関係まで読んで、状態を述べる文か、動作を受ける文かを判定する。"
   },
   {
    "id": "P5-POS-0014",
    "summary": "cleaned の動作を「適切に」と説明するので、副詞 properly を使う。",
    "steps": [
     {
-     "focus": "are",
-     "why": "are の後は動詞の形が決まる。空所の前後をつないで、動詞のまとまりがすでに完成するかを確かめる。"
+     "focus": "All guest suites are cleaned",
+     "why": "清掃する人を主語に戻せば clean all guest suites。清掃される客室が主語に移ったので、are cleaned までで受け身の述語が完成する。"
     },
     {
      "focus": "cleaned {{gap}}",
-     "why": "are cleaned で述語が成立する。cleaned の動作を「適切に」と説明する語を選ぶ。"
+     "why": "清掃対象はすでに主語で示され、prior to 以下は清掃時期を示す。空所には「どのように清掃するか」に答える副詞 properly（適切に）が入る。"
     }
    ],
    "wrong": {
@@ -3437,19 +3866,19 @@
     "B": "property は「財産・物件」を指す名詞。are cleaned はすでに受け身で、後ろに清掃対象の目的語を追加することはできない。",
     "C": "properness は名詞。「適切に」と cleaned を修飾する働きはなく、ここには名詞を受ける前置詞もない。"
    },
-   "transfer": "助動詞や be、have を見たら、原形や分詞と組にして読む。動詞の形がそろっていれば、動作を修飾する副詞を検討する。"
+   "transfer": "受け身の後に名詞を足したくなったら、能動文に戻して目的語の数を確かめる。clean のように対象が一つなら、同じ役割の名詞をもう一度置く必要はない。"
   },
   {
    "id": "P5-POS-0015",
    "summary": "tested の動作を「個別に」と説明するので、副詞 individually を使う。",
    "steps": [
     {
-     "focus": "is",
-     "why": "is の後は動詞の形が決まる。空所の前後をつないで、動詞のまとまりがすでに完成するかを確かめる。"
+     "focus": "is tested {{gap}} by senior engineers",
+     "why": "is の直後だけで判断せず、tested と by senior engineers を合わせて読む。技術者が検査し、基板が検査を受けるので、is tested は受け身。"
     },
     {
      "focus": "tested {{gap}}",
-     "why": "is tested で述語が成立する。tested の動作を「個別に」と説明する語を選ぶ。"
+     "why": "Every circuit board は検査の対象が全ての基板であることを示す。まとめて検査するか一枚ずつかは別の情報で、後者を表す副詞 individually が tested にかかる。"
     }
    ],
    "wrong": {
@@ -3457,7 +3886,7 @@
     "C": "individualize は動詞の原形。すでに is tested が述語を担い、もう一つの動詞を並べる接続詞もない。",
     "D": "individuality は名詞。「個別に」と tested を修飾する働きはなく、ここには名詞を受ける前置詞もない。"
    },
-   "transfer": "助動詞や be、have を見たら、原形や分詞と組にして読む。動詞の形がそろっていれば、動作を修飾する副詞を検討する。"
+   "transfer": "受け身で by の後ろに人があれば、その人を主語にして動作と対象を確認する。対象の範囲と、作業をどんな単位で行うかを分けて読む。"
   },
   {
    "id": "P5-POS-0016",
@@ -3684,12 +4113,12 @@
    "summary": "strong を「一貫して」と説明する副詞 consistently を選ぶ。",
    "steps": [
     {
-     "focus": "skills were",
-     "why": "skills were に続く語の役割を調べる。空所のすぐ後の strong がすでに性質を表していれば、何がその性質を持つかを確認する。"
+     "focus": "across all three assessments",
+     "why": "三つの評価を通して何が共通したかを読む。skills were strong で「分析力が高かった」と述べている。"
     },
     {
      "focus": "{{gap}} strong",
-     "why": "strong が性質を表す形容詞。空所は「一貫して」とその程度や評価を添えるので、副詞で形容詞を修飾する。"
+     "why": "どの評価でも strong だったことを表すので、形容詞 strong に副詞 consistently（一貫して）を添える。評価がどれほど高いかという強さまでは示さない。"
     }
    ],
    "wrong": {
@@ -3697,19 +4126,19 @@
     "B": "consistency は名詞。strong に「一貫して」と説明を添える位置で、名詞を導く前置詞や名詞同士の関係がない。",
     "D": "consist は consist of で構成を表す動詞。were と strong の間に置いて三回の評価の一貫性を表すことはできない。"
    },
-   "transfer": "形容詞の前では、二つの性質を並べるのか、一方が他方の程度を示すのかを比べる。「どれほど」に答えるなら副詞を選ぶ。"
+   "transfer": "形容詞の前に副詞を置くときは「どれほど」だけでなく「いつもか」「どの場合にも当てはまるか」も確かめる。複数の時期や評価を示す語が手掛かりになる。"
   },
   {
    "id": "P5-POS-0028",
    "summary": "secure を「完全に」と説明する副詞 completely を選ぶ。",
    "steps": [
     {
-     "focus": "was not",
-     "why": "was not に続く語の役割を調べる。空所のすぐ後の secure がすでに性質を表していれば、何がその性質を持つかを確認する。"
+     "focus": "The transfer was not {{gap}} secure",
+     "why": "The transfer が主語で、was の後の secure は「安全な」という形容詞。暗号化設定の更新という情報からは、データ転送か送金かまでは決まらない。"
     },
     {
      "focus": "{{gap}} secure",
-     "why": "secure が送金の安全性を表す。not は「完全に安全とはいえない」と程度を否定するので、間に程度の副詞を入れる。"
+     "why": "not completely secure なら「完全に安全とはいえない」。更新前には安全性が十分でなかったという読みで、secure に程度を加える副詞 completely が入る。"
     }
    ],
    "wrong": {
@@ -3717,7 +4146,7 @@
     "C": "completion は名詞。secure に「完全に」と説明を添える位置で、名詞を導く前置詞や名詞同士の関係がない。",
     "D": "completed は過去形・過去分詞。ここで secure に「完全に」という意味を添えるには、過去の動作や結果を示す形は使えない。"
    },
-   "transfer": "形容詞の前では、二つの性質を並べるのか、一方が他方の程度を示すのかを比べる。「どれほど」に答えるなら副詞を選ぶ。"
+   "transfer": "not と形容詞の間では、まず副詞と形容詞を組にしてから否定する。not completely は「完全に〜というわけではない」で、「全く〜ない」とは限らない。"
   },
   {
    "id": "P5-POS-0029",
@@ -4041,23 +4470,23 @@
   },
   {
    "id": "P5-POS-0046",
-   "summary": "instructions の特徴を「正確な」と表す形容詞 accurate を置く。",
+   "summary": "校正手順の説明が正確だと述べる accurate instructions が、専門用語を別に仮定せず読める組み合わせ。",
    "steps": [
     {
-     "focus": "published",
-     "why": "published の後に続く名詞句の範囲を確認する。空所の後に中心となる名詞があれば、空所自体を名詞と決める必要はない。"
+     "focus": "instructions for calibrating the new optical sensors",
+     "why": "published の目的語の中心は instructions。for calibrating 以下が、何をするための説明かを指定する。空所の候補は、説明の質を表す形容詞と、扱う主題を示す名詞に分ける。"
     },
     {
      "focus": "instructions",
-     "why": "instructions が名詞句の中心。「正確な」とその特徴を直接示す形容詞を置けば、どんな instructions かが伝わる。"
+     "why": "accurate instructions なら「正確な手順説明」。校正という作業の説明としてそのまま読める。精度という独立の項目を扱う説明だと示す文言はなく、通常の組み合わせで A を選ぶ。"
     }
    ],
    "wrong": {
-    "B": "accurately は副詞。動詞や形容詞を修飾する形で、名詞 instructions の前に置いてその性質を直接説明することはできない。",
-    "C": "accuracy は名詞。名詞同士で種類を示すことはあるが、ここで求めるのは instructions の特徴を「正確な」と直接表す働きで、意味が合わない。",
-    "D": "accuracies は複数名詞。複数のものを指す形では、instructions の特徴を「正確な」と直接表すという役割を果たせない。"
+    "B": "accurately は副詞。発行の仕方を表すなら accurately published ... などとする。ここで published と目的語 instructions の間に置いて説明の質は示せない。",
+    "C": "accuracy は名詞。「精度に関する指示」という複合名詞の解釈は可能だが、校正が目的というだけでは精度を独立の主題とする指示かは分からない。指示自体が正確だという通常の表現は accurate instructions。",
+    "D": "accuracies は複数の精度を区別する場合などに使う名詞。異なる精度を並べて扱う文脈がなく、説明そのものの正確さも表さない。"
    },
-   "transfer": "名詞の前では種類を表す名詞と性質を表す形容詞を比べる。動作の仕方ではなく「どんなものか」を表すなら形容詞を試す。"
+   "transfer": "名詞の前で形容詞と名詞が競合したら、中心語を主語にした「説明が正確だ」と、about を使った「精度についての説明」を比較する。どちらも形が作れるときは文脈と通常の語の組み合わせで選ぶ。"
   },
   {
    "id": "P5-POS-0047",
@@ -4081,23 +4510,23 @@
   },
   {
    "id": "P5-POS-0048",
-   "summary": "guidance の特徴を「客観的な」と表す形容詞 objective を置く。",
+   "summary": "企業年金の顧客への助言には、偏りのない助言を表す objective guidance が合う。",
    "steps": [
     {
-     "focus": "offers",
-     "why": "offers の後に続く名詞句の範囲を確認する。空所の後に中心となる名詞があれば、空所自体を名詞と決める必要はない。"
+     "focus": "guidance to corporate pension clients",
+     "why": "offers の目的語は guidance で、to 以下は助言を受ける顧客。資産運用部門が年金の顧客に何を提供するかを考える。"
     },
     {
      "focus": "guidance",
-     "why": "guidance が名詞句の中心。「客観的な」とその特徴を直接示す形容詞を置けば、どんな guidance かが伝わる。"
+     "why": "objective guidance は「客観的な助言」。助言の質を示す一般的な組み合わせで、年金の顧客へのサービスとして読める。本文には中立性を明示する別の語はなく、形容詞と名詞の使い分けで決める。"
     }
    ],
    "wrong": {
-    "A": "object は「物体・目的」を指す名詞にもなるが、年金の助言が偏りのないものだという性質は示せない。",
+    "A": "object は「物体・目的」などを指す名詞。物体の誘導などを指す用語なら object guidance とも読めるが、年金の顧客への助言という場面と合わない。",
     "B": "objectively は副詞。動詞や形容詞を修飾する形で、名詞 guidance の前に置いてその性質を直接説明することはできない。",
-    "C": "objectivity は名詞。名詞同士で種類を示すことはあるが、ここで求めるのは guidance の特徴を「客観的な」と直接表す働きで、意味が合わない。"
+    "C": "objectivity は「客観性」という名詞。客観性の保ち方についての助言なら guidance on objectivity などと表せる。この場面では客観性そのものを助言の主題とする手掛かりがない。"
    },
-   "transfer": "名詞の前では種類を表す名詞と性質を表す形容詞を比べる。動作の仕方ではなく「どんなものか」を表すなら形容詞を試す。"
+   "transfer": "「どんな助言か」と「何についての助言か」は別の問い。相手と業務内容から場面を絞り、助言の質を示す形容詞と話題を示す名詞を比べる。"
   },
   {
    "id": "P5-POS-0049",
@@ -4161,23 +4590,23 @@
   },
   {
    "id": "P5-POS-0052",
-   "summary": "delivery times の特徴を「信頼できる」と表す形容詞 dependable を置く。",
+   "summary": "delivery times の性質を示す形容詞は dependable。consistently はいつもその性質が保たれることを示す。",
    "steps": [
     {
-     "focus": "consistently",
-     "why": "delivery times は配送にかかる時間を指す。consistently が「常に」と強める性質を探す。"
+     "focus": "consistently {{gap}} delivery times",
+     "why": "maintain の目的語は delivery times（配送にかかる時間）。副詞 consistently の後にどんな語を置けば、配送時間について一貫して当てはまる性質が言えるかを考える。"
     },
     {
      "focus": "delivery times",
-     "why": "consistently dependable で「信頼できる」という特徴を強調し、まとまり全体で delivery times を説明する。"
+     "why": "delivery times are dependable とすると「配送時間が当てにできる」。consistently を添えると、いつでも安定して当てにできるという意味になる。"
     }
    ],
    "wrong": {
     "A": "depend は動詞の原形。ここには新しい述語や不定詞を作る手がかりがなく、delivery times の特徴を「信頼できる」と直接表すこともできない。",
     "B": "dependably は副詞。動詞や形容詞を修飾する形で、名詞 delivery times の前に置いてその性質を直接説明することはできない。",
-    "C": "dependence は名詞。名詞同士で種類を示すことはあるが、ここで求めるのは delivery times の特徴を「信頼できる」と直接表す働きで、意味が合わない。"
+    "C": "dependence は「依存」という名詞。consistently で直接修飾して「一貫して当てにできる」という性質を表すことはできない。"
    },
-   "transfer": "consistently のような副詞と名詞に挟まれたら、副詞が強められる語を探す。その語が後ろの名詞の性質を示すなら形容詞を選ぶ。"
+   "transfer": "副詞・空所・名詞の順なら、名詞を主語にして be の後に空所を置いてみる。性質を示す形容詞が収まったら、副詞がその程度を示すのか、繰り返し当てはまることを示すのかを確かめる。"
   },
   {
    "id": "P5-POS-0053",
@@ -4861,23 +5290,23 @@
   },
   {
    "id": "P5-POS-0088",
-   "summary": "budget appears の後で主語が「十分だ」と説明する補語は形容詞 sufficient。",
+   "summary": "12人分の宿泊費を賄えるだけの予算かを述べる形は appears sufficient to cover ...。C を選ぶ。",
    "steps": [
     {
      "focus": "budget appears",
-     "why": "appears to cover という読みと、appears の後に評価を置く読みを比べる。予算の額が足りるかが焦点になる。"
+     "why": "appears の後では「予算がどんな状態に見えるか」と「予算が何を賄うように見えるか」の二通りを仮定する。"
     },
     {
      "focus": "to cover",
-     "why": "sufficient to do で「〜するのに十分な」。宿泊費を賄うという基準に照らして予算の状態を述べる。"
+     "why": "十分さを測る対象は予算額、基準は全員の宿泊費。形容詞 sufficient を予算の補語にし、to cover ... で基準を示すと一続きに読める。"
     }
    ],
    "wrong": {
     "A": "suffice は動詞の原形。すでに budget appears が述語の中心にあり、原形をそのまま続けても主語の状態を説明できない。",
-    "B": "sufficiently は「十分に」という副詞。支出を十分に賄うなら to sufficiently cover などとし、ここでは予算の性質を表す補語を置く。",
+    "B": "appears と to cover の間に副詞を置くこと自体は禁止されない。ただしここで sufficiently を appears にかけても、見え方の程度を測る理由がない。費用をどこまで賄うかにかけるなら to sufficiently cover ... の方が明瞭。",
     "D": "sufficiency は性質などを名づける名詞。ここで主語そのものをその名詞と同一視すると、主語の状態を「十分だ」と表す意味にならない。"
    },
-   "transfer": "be や状態を表す動詞の後では、主語が何者かなら名詞、どんな状態かなら形容詞を試す。副詞なら修飾する語があるかを確認する。"
+   "transfer": "連結動詞の補語か動詞を修飾する語かを両方試し、「何の十分さを測るか」で選ぶ。"
   },
   {
    "id": "P5-POS-0089",
@@ -5024,20 +5453,20 @@
    "summary": "the warehouse hallways が「安全だ」という関係を作る目的格補語は safe。",
    "steps": [
     {
-     "focus": "made",
-     "why": "made の後で「何を」に当たる範囲を探す。目的語の末尾を決めると、空所が動作の仕方を示すのか、対象の状態を示すのか比べられる。"
+     "focus": "Installing motion sensors made the warehouse hallways",
+     "why": "主語は Installing motion sensors（人感センサーを設置すること）。made の目的語は the warehouse hallways。センサーを設置すると通路にどんな変化が起こるかを考える。"
     },
     {
      "focus": "the warehouse hallways",
-     "why": "センサーを設置した結果、通路が安全になった。設置作業を安全に行ったという意味とは区別する。"
+     "why": "the warehouse hallways became safe と言い換えられる。通路の状態が変わったので、make ＋ 目的語 ＋ 形容詞の形で結果を示す safe が合う。"
     }
    ],
    "wrong": {
-    "A": "safely は副詞。made の仕方を修飾する読みでは、the warehouse hallways が「安全だ」と説明するという目的語と補語の関係が作れない。",
-    "B": "safety は名詞。the warehouse hallways そのものをこの名詞と同一視することになり、対象の状態や評価を表せない。",
-    "C": "safeness は名詞。the warehouse hallways そのものをこの名詞と同一視することになり、対象の状態や評価を表せない。"
+    "A": "この位置の safely は made の動作の仕方を表し、「通路を安全に造った」という読みになる。センサーの設置が通路を造ったことになり、主語と合わない。設置作業を安全に行ったなら installing motion sensors safely。",
+    "B": "safety は「安全」という名詞。the hallways are safety とは言えない。通路の安全を名詞で表すなら the safety of the hallways。",
+    "C": "safeness は「安全であること」という性質の名詞。通路そのものとその性質を同一視することになり、通路の変化を表せない。"
    },
-   "transfer": "動詞の後の目的語と空所を主語＋be＋補語に置き換えてみる。その関係が結果・維持・評価の内容なら形容詞を検討する。"
+   "transfer": "make の後で形容詞と副詞に迷ったら、「目的語がその状態になる」と「主語がそのやり方で物を造る」の両方に言い換え、主語が実際にできることと照らし合わせる。"
   },
   {
    "id": "P5-POS-0099",
@@ -5064,20 +5493,20 @@
    "summary": "the emergency backup generators が「稼働中だ」という関係を作る目的格補語は active。",
    "steps": [
     {
-     "focus": "keep",
-     "why": "keep の後で「何を」に当たる範囲を探す。目的語の末尾を決めると、空所が動作の仕方を示すのか、対象の状態を示すのか比べられる。"
+     "focus": "keep the emergency backup generators {{gap}}",
+     "why": "keep の目的語は非常用の予備発電機。during 以下で期間が示されているため、その間に発電機をどの状態に保つかを考える。"
     },
     {
      "focus": "the emergency backup generators",
-     "why": "改修中に維持すべきなのは発電機の稼働状態。keep の後で generators are active の関係を作る。"
+     "why": "generators are active（発電機が稼働している）という関係を、keep ＋ 目的語 ＋ 形容詞で維持する。動作の継続なら keep the generators running とも言える。"
     }
    ],
    "wrong": {
-    "A": "act は動詞の原形。the emergency backup generators 自体がその動作をする読みにならず、状態を示す形容詞が必要になる。",
+    "A": "act は動詞の原形。「〜させ続ける」の keep は目的語の後に原形を取らない。動作を続けさせるなら keep ＋ 目的語 ＋ -ing を使う。",
     "C": "actively は副詞。keep の仕方を修飾する読みでは、the emergency backup generators が「稼働中だ」と説明するという目的語と補語の関係が作れない。",
     "D": "activity は名詞。the emergency backup generators そのものをこの名詞と同一視することになり、対象の状態や評価を表せない。"
    },
-   "transfer": "動詞の後の目的語と空所を主語＋be＋補語に置き換えてみる。その関係が結果・維持・評価の内容なら形容詞を検討する。"
+   "transfer": "使役や維持を表す動詞を一括りにしない。make a machine run は「動かす」、keep a machine running は「動かし続ける」。keep で状態を保つなら目的語の後に形容詞も置ける。"
   },
   {
    "id": "P5-POS-0102",
@@ -5204,20 +5633,20 @@
    "summary": "the conveyor belt は「損傷を受けた」側なので、過去分詞 damaged で限定する。",
    "steps": [
     {
-     "focus": "replaced",
-     "why": "replaced が文の述語の中心。まず the conveyor belt の範囲を見て、空所が別の述語なのか、この名詞を限定する語なのかを決める。"
+     "focus": "replaced the conveyor belt {{gap}}",
+     "why": "replaced の目的語は何かを確認する。交換できるのはベルト。damage を名詞として後ろに足すと、目的語の中心が「損傷」に変わってしまう。"
     },
     {
      "focus": "the conveyor belt",
-     "why": "the conveyor belt は「損傷を受けた」側。名詞と動作の関係が受け身なので、過去分詞で名詞を説明する。"
+     "why": "電力サージで損傷したのはベルトなので、the conveyor belt that was damaged in ... と戻せる。that was を省くと過去分詞 damaged が残る。"
     }
    ],
    "wrong": {
-    "A": "damage は原形。replaced がすでに文の動詞で、ここに原形を並べる接続詞も、原形を導く助動詞もない。",
-    "B": "damaging は現在分詞。the conveyor belt 自体が動作をする読みになり、「損傷を受けた」という受け身の関係が逆になる。",
+    "A": "damage は名詞なら「損傷」で、replace the conveyor belt damage は「ベルトの損傷を交換する」になり不適切。動詞の原形なら、replaced の後にもう一つの動詞をつなぐ語がない。",
+    "B": "damaging を「損傷を与えている」と読むと、ベルトが何かを傷める側になり、何を傷めたのかを示す目的語もない。",
     "C": "damages は動詞なら三人称単数形で、replaced と述語が重なる。名詞の damages は通常「損害賠償金」で、ベルトの状態を示せない。"
    },
-   "transfer": "名詞を主語にして関係節に戻す。名詞が行う動作なら能動の -ing、名詞が受ける動作なら受け身の過去分詞を検討する。"
+   "transfer": "分詞と名詞で迷ったら、先に主節の動詞との相性を確認する。replace の対象を部品と決められれば、部品の後で「どうなった部品か」を説明する分詞を探せる。"
   },
   {
    "id": "P5-POS-0109",
@@ -5261,23 +5690,23 @@
   },
   {
    "id": "P5-POS-0111",
-   "summary": "Passengers は「搭乗する」側なので、現在分詞 boarding で限定する。",
+   "summary": "搭乗券と旅券の提示を求める案内なので、これから搭乗する乗客を表す Passengers boarding ... が合う。",
    "steps": [
     {
-     "focus": "must present",
-     "why": "must present が文の述語の中心。まず Passengers の範囲を見て、空所が別の述語なのか、この名詞を限定する語なのかを決める。"
+     "focus": "must present both a boarding pass and a valid passport",
+     "why": "書類を提示すべき人が Passengers で、主節の述語は must present。空所から at gate twelve までは、どの乗客かを絞り込む部分と考える。"
     },
     {
      "focus": "Passengers",
-     "why": "Passengers は「搭乗する」側。名詞と動作の関係が能動なので、現在分詞で名詞を説明する。"
+     "why": "通常、書類を見せるのは搭乗手続きの段階。乗客を搭乗する側と見て Passengers who are boarding at gate twelve に戻すと、現在分詞 boarding を選べる。"
     }
    ],
    "wrong": {
     "A": "board は原形。must present がすでに文の動詞で、ここに原形を並べる接続詞も、原形を導く助動詞もない。",
-    "C": "boarded は受け身なら係員が搭乗させた乗客を指す。搭乗口でこれから書類を示す乗客自身の動作には boarding が自然。",
+    "C": "係員が乗客を搭乗させることを board passengers と言えるので、Passengers boarded ... は「搭乗させられた乗客」と読める。ただし、搭乗させた後に書類提示を求める特別な事情はこの案内にない。",
     "D": "boards は動詞なら三人称単数形。must present と別の述語をつなぐ語がなく、名詞としてもPassengers を「搭乗する」側と示すことはできない。"
    },
-   "transfer": "名詞を主語にして関係節に戻す。名詞が行う動作なら能動の -ing、名詞が受ける動作なら受け身の過去分詞を検討する。"
+   "transfer": "自動詞にも他動詞にもなる動詞では、名詞が動作を行う場合と、誰かにその動作をされる場合を比較する。両方が成り立つなら、依頼が行われる場面や手続きの順番で判断する。"
   },
   {
    "id": "P5-POS-0112",
@@ -5544,20 +5973,20 @@
    "summary": "for personal に続く目的語として「安全」を表す名詞 safety が合う。",
    "steps": [
     {
-     "focus": "for personal",
-     "why": "for personal で始まる前置詞句の終わりを探す。後続の during the plant tour が何を説明するかを見れば、空所だけで目的語になる必要があるかがわかる。"
+     "focus": "for personal {{gap}} during",
+     "why": "for の目的語を探す。personal は形容詞で、during は別の前置詞句の始まり。空所には personal が修飾できる名詞が必要になる。"
     },
     {
      "focus": "during the plant tour",
-     "why": "during the plant tour は後ろから情報を添える。for personal に「安全」を表す名詞を続けると、前置詞句が成立する。"
+     "why": "personal safety は「身の安全」。この意味の safety は不可算名詞で、冠詞を足さずに for の目的語を完成させられる。"
     }
    ],
    "wrong": {
-    "A": "safe は形容詞。後ろに説明対象の名詞がなく、for personal に続いて「安全」を指す名詞の役割を担えない。",
+    "A": "safe は形容詞なら後ろに名詞が必要。名詞では「金庫」だが、単数の可算名詞なので a personal safe などとする必要があり、見学者に通路内を歩くよう求める理由にも合わない。",
     "C": "safely は副詞。動作の仕方などを示すため、for personal に続いて「安全」を指す名詞の役割を担えない。",
     "D": "safer は形容詞の比較級。personal と重ねても「個人の安全」を指す中心の名詞がない。"
    },
-   "transfer": "前置詞の後は名詞句か動名詞句を探す。形容詞だけで止まっていないか、動名詞なら必要な目的語が続くかを確かめる。"
+   "transfer": "形容詞に見える語の名詞用法も確かめる。単数の可算名詞を試すときは冠詞や所有格などがあるかを確認し、不可算名詞ならそのまま置けるかを比べる。"
   },
   {
    "id": "P5-POS-0127",
@@ -5581,23 +6010,23 @@
   },
   {
    "id": "P5-POS-0128",
-   "summary": "risk of に続く目的語として「支障」を表す名詞 disruption が合う。",
+   "summary": "前置詞 of の目的語の中心になる名詞は disruption（支障）。",
    "steps": [
     {
-     "focus": "risk of",
-     "why": "risk of で始まる前置詞句の終わりを探す。後続の to daytime operations が何を説明するかを見れば、空所だけで目的語になる必要があるかがわかる。"
+     "focus": "the risk of {{gap}}",
+     "why": "minimize の目的語は the risk が中心。risk は名詞で、前置詞句は of から始まる。空所の直後は別の前置詞 to なので、まず of が取る名詞句の中心を探す。"
     },
     {
      "focus": "to daytime operations",
-     "why": "to 以下は支障が及ぶ対象。risk of の後で「業務への支障」とするには disruption to を使う。"
+     "why": "disruption to daytime operations で「日中の業務への支障」。to 以下は支障が及ぶ対象で、operations は to の目的語。of の直後に必要な名詞は A だけ。"
     }
    ],
    "wrong": {
-    "B": "disrupt は動詞の原形。ここは動作を述べる位置ではなく、risk of に続いて「支障」を指す名詞の役割を担えない。",
-    "C": "disruptive は形容詞。後ろに説明対象の名詞がなく、risk of に続いて「支障」を指す名詞の役割を担えない。",
-    "D": "disrupted は過去形・過去分詞。この位置に修飾先の名詞がなく、risk of に続いて「支障」を指す名詞の役割を担えない。"
+    "B": "disrupt は原形。動作を of の目的語にするなら disrupting daytime operations のように -ing 形が必要。",
+    "C": "disruptive to ... という形容詞句は作れるが、of の後の名詞句を完成させられない。",
+    "D": "disrupted は過去形または過去分詞。過去形を of の直後には置けず、分詞と読んでも修飾される名詞がない。"
    },
-   "transfer": "前置詞の後は名詞句か動名詞句を探す。形容詞だけで止まっていないか、動名詞なら必要な目的語が続くかを確かめる。"
+   "transfer": "前置詞が二つ続くように見えたら、それぞれの目的語に印を付ける。後ろの前置詞の目的語を、手前の前置詞の目的語に流用しない。"
   },
   {
    "id": "P5-POS-0129",
@@ -5641,23 +6070,23 @@
   },
   {
    "id": "P5-POS-0131",
-   "summary": "「成長目標」を表す growth target では名詞 growth を前に置く。",
+   "summary": "営業部長が第3四半期に向けて示す達成目標として、成長を目指す growth target が合う。",
    "steps": [
     {
-     "focus": "an ambitious",
-     "why": "target が名詞句の中心。前の an ambitious を手がかりに、空所が性質を加えるのか、何に関する target かを指定するのか考える。"
+     "focus": "an ambitious {{gap}} target for the third quarter",
+     "why": "target に ambitious（意欲的な）がかかり、対象期間は第3四半期。営業部長が発表した目標の種類を示すのか、目標そのものの変化を述べるのかを比べる。"
     },
     {
      "focus": "target",
-     "why": "ここで必要なのは「成長目標」という種類の指定。名詞を前に置き、growth target で一つのまとまりにする。"
+     "why": "growth target は target for growth（成長の目標）と言い換えられる。営業部門が一定期間の目標を掲げる場面でよく使う組み合わせ。何がどれだけ伸びるかまでは本文にない。"
     }
    ],
    "wrong": {
     "A": "grow は動詞の原形。ここには新しい述語や不定詞を作る手がかりがなく、target の種類を「成長目標」と示すこともできない。",
-    "B": "growing は「拡大している」と目標自体の変化を表す。達成を目指す指標が成長だという意味は出ない。",
+    "B": "growing target は目標の数値や規模自体が大きくなっているなら可能。ここでは目標が上がり続けているという説明がなく、第3四半期に向けた目標の発表が話題。",
     "C": "grown は過去形・過去分詞。動作やその結果を表す形で、target の種類を「成長目標」と示す修飾語にはならない。"
    },
-   "transfer": "名詞の前で形容詞と名詞が競合したら、「何のための・何に関する」と言い換える。用途や対象を指定するなら名詞の組み合わせを試す。"
+   "transfer": "名詞と -ing 形がどちらも名詞の前に置けるなら、「何についての目標か」と「目標自体がどう変化しているか」に言い換える。時点ごとの変化を裏付ける情報があるかを確認する。"
   },
   {
    "id": "P5-POS-0132",
@@ -5744,20 +6173,20 @@
    "summary": "「受付カウンター」を表す registration counter では名詞 registration を前に置く。",
    "steps": [
     {
-     "focus": "main",
-     "why": "counter が名詞句の中心。前の main を手がかりに、空所が性質を加えるのか、何に関する counter かを指定するのか考える。"
+     "focus": "Attendees can pick up their printed programs",
+     "why": "参加者が印刷されたプログラムを受け取る場面。場所を示す at the main ... counter に戻り、係員のいるどんな窓口で受け取るのかを考える。"
     },
     {
      "focus": "counter",
-     "why": "ここで必要なのは「受付カウンター」という種類の指定。名詞を前に置き、registration counter で一つのまとまりにする。"
+     "why": "registration は参加登録という手続き。registration counter はその手続きを扱う受付窓口で、参加者にプログラムを配る場所に合う。"
     }
    ],
    "wrong": {
     "A": "register は名詞なら登録簿やレジ。参加者がプログラムを受け取る受付業務を指すには registration が自然。",
     "C": "registered は「登録された」。窓口自体が登録済みという意味になり、参加者の受付場所を示せない。",
-    "D": "registering は窓口自身が何かを登録しているという読み。受付という業務の名称には registration を使う。"
+    "D": "-ing 形でも waiting room（待合室）のように用途を指せる。ただし、催しの参加登録を扱う窓口の通常の名称は registration counter。registering を使うなら a counter for registering attendees のように表せる。"
    },
-   "transfer": "名詞の前で形容詞と名詞が競合したら、「何のための・何に関する」と言い換える。用途や対象を指定するなら名詞の組み合わせを試す。"
+   "transfer": "場所や設備の名前では名詞も -ing 形も用途を示せる。まず場面から用途を決め、受付なら registration desk、待合室なら waiting room のように、実際に組になる語を覚える。"
   },
   {
    "id": "P5-POS-0137",
@@ -5821,23 +6250,23 @@
   },
   {
    "id": "P5-POS-0140",
-   "summary": "保険会社が提供する事故への「補償」を表す名詞 coverage を選ぶ。",
+   "summary": "保険会社が端末の事故損害について提供する補償一般を表す。extended hardware coverage が合う。",
    "steps": [
     {
      "focus": "extended hardware",
-     "why": "extended hardware に続く部分がどこまで一つの名詞句かを調べる。空所の後に中心となる名詞が残っているかが判断の分かれ目になる。"
+     "why": "空所は offers の目的語の中心。名詞の候補を残し、insurer と against accidental damage から何を提供するかを絞る。"
     },
     {
      "focus": "against accidental damage",
-     "why": "against 以下は補償対象のリスク。保険会社が提供するのは端末を包む物より、損害を補償する保険と読むのが自然。"
+     "why": "補償を総称する coverage は不可算で、冠詞なしで使える。複数の個別プランを区別する記述はない。"
     }
    ],
    "wrong": {
-    "A": "covers は名詞なら物理的なカバーを複数指す。保険会社が提供する事故に対する補償範囲を表さない。",
+    "A": "cover にも保険の「補償」の意味がある。個別の補償を複数扱う文脈で covers と呼ぶ例もあるが、ここには複数の種類を区別する手掛かりがない。端末を覆う品物の意味も保険会社の案内と結び付きにくい。",
     "B": "covered は過去形・過去分詞。この位置に修飾先の名詞がなく、extended hardware に続いて「補償」を指す名詞の役割を担えない。",
     "D": "coverings は表面を覆う物を指す。保険会社が提供する損害への金銭的な保障を指す語ではない。"
    },
-   "transfer": "所有格・冠詞・形容詞の後では次の前置詞や述語まで読む。そこまでに中心となる名詞がなければ、空所に名詞を補う。"
+   "transfer": "名詞が複数残ったら、補償全般を述べるのか、個々の契約や製品を数えるのかを前後の語で確かめる。"
   },
   {
    "id": "P5-POS-0141",
@@ -5881,23 +6310,23 @@
   },
   {
    "id": "P5-POS-0143",
-   "summary": "installed を「最近」と修飾するので副詞 recently が合う。",
+   "summary": "設置された時期を示す recently が過去分詞 installed を修飾する。",
    "steps": [
     {
      "focus": "must pass",
-     "why": "must pass が述語。installed 以下は ducts を後ろから限定し、設置した時期を加える位置が空所になる。"
+     "why": "主文は All ventilation ducts ... must pass ...。installed をもう一つの述語と読むと、述語をつなぐ語がない。"
     },
     {
      "focus": "{{gap}} installed",
-     "why": "installed は「設置された」という過去分詞。設置がいつかを recently で補い、検査対象のダクトを絞る。"
+     "why": "ducts (that were) recently installed と戻す。いつ設置されたかを示す位置なので時の副詞 recently が入る。"
     }
    ],
    "wrong": {
-    "B": "recent は recent installation なら名詞を修飾できる。installed は分詞なので、設置時期を示すには副詞が必要。",
-    "C": "recency は名詞。名詞同士で種類を示すことはあるが、ここで求めるのは installed に「最近」と程度を添える働きで、意味が合わない。",
-    "D": "more recent は比較級の形容詞。「より最近設置された」と分詞を修飾するなら more recently installed とする。"
+    "B": "recent は形容詞で、recent installations のように名詞を修飾する。ここで installed に時期を加える形ではない。",
+    "C": "recency は「最近であること」という名詞。設置がいつ行われたかを示す副詞の働きはできない。",
+    "D": "more recent は比較級の形容詞。設置時期を比較して分詞にかけるなら more recently installed。"
    },
-   "transfer": "名詞の後ろにある分詞とその修飾語をまとめ、いつ・どのように行われたかを示すなら副詞を試す。"
+   "transfer": "主節の述語を確保し、名詞の後ろの分詞を関係節に戻す。分詞に「いつ」を加える語と、名詞に性質を加える語を区別する。"
   },
   {
    "id": "P5-POS-0144",
@@ -5941,23 +6370,23 @@
   },
   {
    "id": "P5-POS-0146",
-   "summary": "demand の特徴を「持続的な」と表す形容詞 sustained を置く。",
+   "summary": "製品への需要が長く続くことを表す通常の組み合わせは sustained demand。",
    "steps": [
     {
-     "focus": "such",
-     "why": "Rarely による倒置を戻すと managers have seen such … demand。seen の目的語の中心は demand なので、その特徴を探す。"
+     "focus": "such {{gap}} demand for energy-efficient kitchen appliances",
+     "why": "冒頭の Rarely による倒置を戻すと managers have rarely seen such ... demand。需要の対象は for 以下の省エネ家電。空所で需要の続き方を述べる読みと、需要を種類で分ける読みを比べる。"
     },
     {
      "focus": "demand",
-     "why": "demand が名詞句の中心。「持続的な」とその特徴を直接示す形容詞を置けば、どんな demand かが伝わる。"
+     "why": "sustained demand for ... は「〜に対する持続的な需要」。店舗の責任者が需要の推移を述べるときに使える。Rarely は「こうした需要を目にすることがまれ」という意味で、持続期間自体を指定してはいない。"
     }
    ],
    "wrong": {
     "A": "sustain は動詞の原形。ここには新しい述語や不定詞を作る手がかりがなく、demand の特徴を「持続的な」と直接表すこともできない。",
     "B": "sustainably は副詞。動詞や形容詞を修飾する形で、名詞 demand の前に置いてその性質を直接説明することはできない。",
-    "C": "sustainability は持続可能性という名詞。持続可能性への需要なら demand for sustainability で、需要が続くこととは意味が違う。"
+    "C": "sustainability は「持続可能性」。省エネ製品なので「持続可能性に関係する需要」という分類も考えられる。ただし、製品の特徴だけでは購入の動機は決まらず、本文にも需要を環境面から分類する説明はない。"
    },
-   "transfer": "名詞の前では種類を表す名詞と性質を表す形容詞を比べる。動作の仕方ではなく「どんなものか」を表すなら形容詞を試す。"
+   "transfer": "似た形の語でも、sustained は状態が続くこと、sustainability は持続可能性を表す。後ろの名詞の性質を述べる連語と、専門的な分類名になる複合名詞を比較し、分類の手掛かりがあるかを確認する。"
   },
   {
    "id": "P5-POS-0147",

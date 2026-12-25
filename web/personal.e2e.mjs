@@ -333,6 +333,127 @@ async function checkUnansweredReview(dialog, groups) {
   await button(dialog, "← 戻る").click();
 }
 
+async function checkSavedBeforeAnswer(dialog, groups) {
+  const group = groups[0],
+    q = group.items[0];
+  await button(dialog, "1–" + Math.min(25, groups.length)).click();
+  await button(dialog, "1").click();
+  await page.keyboard.press("f");
+  await page.keyboard.press("Escape");
+  await button(dialog, "保存 1").click();
+  for (const key of ["s", "t", "1"]) await page.keyboard.press(key);
+  await expect(
+    dialog.locator(".lesson h2, .lesson details, .script-line"),
+  ).toHaveCount(0);
+  await expect(button(dialog, "解説を見る")).toBeVisible();
+  const log = await stored("lr-log");
+  check(
+    log.saved.includes(q.id) &&
+      !log.attempts.some((a) => a.id === q.id) &&
+      !log.reveals.some((a) => a.id === q.id) &&
+      (group.part !== 1 || !log.seen.includes(q.id)),
+    "F04 未回答の保存だけで音声の初見または解説を消費しました",
+  );
+  await button(dialog, "解説を見る").click();
+  await expect(dialog.locator(".lesson h2")).toHaveText("正答 " + q.key);
+  if (group.part === 1) {
+    const line = dialog.locator(".script-line").first();
+    await expect(line).toBeVisible();
+    await expect(line.locator("small")).toBeHidden();
+    await page.keyboard.press("t");
+    await expect(line.locator("small")).toBeVisible();
+    await button(dialog, "訳 T").click();
+    await expect(line.locator("small")).toBeHidden();
+    await expect(line).toBeVisible();
+  }
+  const revealed = await stored("lr-log");
+  check(
+    revealed.seen.includes(q.id) &&
+      revealed.reveals.filter((a) => a.id === q.id).length === 1 &&
+      !revealed.attempts.some((a) => a.id === q.id),
+    "F04 明示開示と確定回答を区別できません",
+  );
+  await button(dialog, "★ 保存済み F").click();
+  await button(dialog, "← 戻る").click();
+  console.log("F04 Part " + group.part + " OK");
+}
+
+async function checkRelatedReview(dialog, groups) {
+  // A small pilot pack may have only one document. Find a real transfer
+  // question that is not the first question of its document.
+  const matches = (x, q) =>
+    x.skillId === q.skillId && x.transferId === q.transferId;
+  const source = groups.find((g) => {
+    const q = g.items[1];
+    const other = groups.find(
+      (v) =>
+        v.items.every((x) => x.familyId !== q.familyId) &&
+        v.items.some((x) => matches(x, q)),
+    );
+    return other && other.items.findIndex((x) => matches(x, q)) > 0;
+  });
+  if (!source) return;
+  const list = groups.flatMap((g) => g.items);
+  const index = list.indexOf(source.items[0]);
+  const offset = Math.floor(index / 25) * 25;
+  await button(
+    dialog,
+    offset + 1 + "–" + Math.min(offset + 25, list.length),
+  ).click();
+  await button(dialog, String(index + 1)).click();
+  await button(dialog, "この資料を解く").click();
+  for (const [i, q] of source.items.entries()) {
+    await assertQuestion(dialog, source, q);
+    await page.keyboard.press(i === 2 ? "Space" : q.key === "A" ? "2" : "1");
+  }
+  await button(dialog, "誤答のみ 3").click();
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("ArrowRight");
+  await assertQuestion(dialog, source, source.items[3], true);
+  await expect(button(dialog, "次 →")).toBeDisabled();
+  await button(dialog, "← 戻る").click();
+  await button(dialog, "誤答・保留 4").click();
+  await page.keyboard.press("ArrowRight");
+  const origin = source.items[1];
+  await assertQuestion(dialog, source, origin, true);
+  await page.keyboard.press("n");
+  await expect(dialog.locator(".lesson")).toHaveCount(0);
+  await expect(dialog.locator(".opt")).toHaveCount(4);
+  const run = (await stored("lr-log")).run;
+  const related = groups.find((v) => v.id === run.groupIds[0]);
+  check(
+    run.kind === "類題" &&
+      run.first.length === 4 &&
+      run.groupIds.length === 1 &&
+      related.items.every((x) => x.familyId !== origin.familyId),
+    "F06 類題が未見の別系列の全問になっていません",
+  );
+  const target = related.items.findIndex((x) => matches(x, origin));
+  check(target >= 0, "F06 確認対象と技能が一致しません");
+  for (const q of related.items) {
+    await assertQuestion(dialog, related, q);
+    await expect(dialog).not.toContainText("確認対象");
+    await expect(dialog).not.toContainText(origin.skillId);
+    await page.keyboard.press(q.key.toLowerCase());
+  }
+  await button(dialog, "確認対象 " + (target + 1) + "問目の根拠").click();
+  await assertQuestion(dialog, related, related.items[target], true);
+  await expect(dialog.locator(".lesson")).toContainText("確認対象の根拠");
+  await page.reload();
+  await openPersonal();
+  await button(dialog, "前回の結果").click();
+  await button(dialog, "元の復習へ").click();
+  await assertQuestion(dialog, source, origin, true);
+  await expect(
+    dialog.getByRole("heading", { name: "Part 6 2 / 4" }),
+  ).toBeVisible();
+  await page.keyboard.press("ArrowRight");
+  await assertQuestion(dialog, source, source.items[2], true);
+  await button(dialog, "← 戻る").click();
+  await button(dialog, "← 個人教材").click();
+  console.log("F05/F06/F07 OK");
+}
+
 async function checkReview(dialog, part, label, rows) {
   const entry = button(dialog, label + " " + rows.length);
   if (!rows.length) {
@@ -400,7 +521,9 @@ async function restartDuringRun(dialog, run) {
 async function checkPart(pack, part) {
   let dialog = await openPersonal();
   await button(dialog, "Part " + part).click();
-  const groups = pack.groups.filter((group) => group.part === part);
+  const groups = pack.groups.filter(
+    (group) => group.part === part && !group.items.some((q) => q.heldReason),
+  );
   check(groups.length > 0, "対象 Part が配布物に含まれていません");
   const total = groups.reduce((sum, group) => sum + group.items.length, 0);
   await expect(dialog.locator("nav > small").first()).toHaveText(total + " 問");
@@ -425,11 +548,14 @@ async function checkPart(pack, part) {
       )
       .waitFor();
   }
+  if (part === 1 || part === 5) await checkSavedBeforeAnswer(dialog, groups);
+  if (part === 6) await checkRelatedReview(dialog, groups);
   if (part === 7) await checkUnansweredReview(dialog, groups);
   await order.selectOption("混合");
   const target = part === 7 ? 3 : 4;
   const expected = nearestCount(groups, target);
   await count.fill(String(target));
+  const beforeLaunch = await stored("lr-log");
   await launch.click();
   await expect(dialog.locator(".opt")).toHaveCount(4);
   const run = (await stored("lr-log"))?.run;
@@ -512,7 +638,9 @@ async function checkPart(pack, part) {
           saved[index].revision === question.revision &&
           saved[index].choice === choice &&
           saved[index].key === question.key &&
-          !saved[index].afterReveal,
+          saved[index].afterReveal ===
+            !!beforeLaunch?.reveals.some((r) => r.id === question.id) &&
+          saved[index].first === !beforeLaunch?.seen.includes(question.id),
       ),
     "完了後の記録に設問、回答、順序、教材版の不一致があります",
   );
@@ -523,10 +651,161 @@ async function checkPart(pack, part) {
     "誤答・保留",
     rows.filter(({ question, choice }) => choice !== question.key),
   );
+  await checkReview(
+    dialog,
+    part,
+    "誤答のみ",
+    rows.filter(
+      ({ question, choice }) => choice !== null && choice !== question.key,
+    ),
+  );
+  await checkReview(
+    dialog,
+    part,
+    "保留のみ",
+    rows.filter(({ choice }) => choice === null),
+  );
   await checkReview(dialog, part, "保存", rows.slice(0, 1));
   await checkReview(dialog, part, "全問", rows);
   await button(dialog, "← 個人教材").click();
   await button(dialog, "← ホーム").click();
+}
+
+// Build a version-2 fixture with real recordings from the package being tested.
+// This exercises the importer without committing any private text or identifiers.
+async function checkLegacyVoice(pack) {
+  if (!pack.aliases?.length) return;
+  const { aliases } = pack;
+  const original = (await stored("voices")).find(
+    (v) => v.id === pack.id + ".p2",
+  );
+  const old = structuredClone(original);
+  old.id = aliases[0].book;
+  old.version = old.approval.version = 1;
+  const lookup = new Map(aliases.map((a) => [a.target, a]));
+  old.groups = old.groups.filter((g) => lookup.has(g.items[0].id));
+  old.feedback = old.feedback.filter((f) => lookup.has(f.id));
+  for (const g of old.groups) {
+    const [q] = g.items;
+    const pair = lookup.get(q.id);
+    q.id = pair.id;
+    q.revision = q.audio.version = 1;
+    delete q.highlights;
+    for (const [letter, variants] of Object.entries(pair.variants ?? {}))
+      q.choices[letter] = variants[0];
+  }
+  for (const f of old.feedback) f.id = lookup.get(f.id).id;
+  const sample = aliases[Math.min(6, aliases.length - 1)];
+  const q = old.groups.find((g) => g.items[0].id === sample.id).items[0];
+  const stamp = { book: old.id, id: q.id, revision: 1 };
+  const trial = {
+    ...stamp,
+    uid: "prior-answer",
+    sessionId: "prior-set",
+    at: 2,
+    choice: null,
+    answer: q.key,
+    part: 2,
+    flag: true,
+    full: true,
+    first: true,
+    interrupted: false,
+    replay: false,
+    version: 1,
+    initial: null,
+    final: null,
+    wait: 300,
+  };
+  const backup = {
+    format: "kabosu-1",
+    history: [],
+    blocked: [],
+    records: {
+      shown: [{ ...stamp, path: "演習", at: 1 }],
+      audio: [trial],
+      practice: [
+        {
+          ...trial,
+          uid: "first-retry",
+          event: "retry",
+          original: trial.uid,
+          choice: q.key,
+          afterReveal: false,
+          firstBlind: true,
+          first: false,
+          at: 3,
+        },
+        {
+          ...stamp,
+          uid: "old-disclosure",
+          choice: null,
+          event: "reveal",
+          original: trial.uid,
+          at: 4,
+        },
+        {
+          ...stamp,
+          uid: "old-bookmark",
+          choice: null,
+          event: "bookmark",
+          flag: true,
+          at: 5,
+        },
+      ],
+    },
+  };
+  async function upload(label, data, expected) {
+    await page.locator("#notice").evaluate((n) => (n.textContent = ""));
+    await page
+      .getByLabel(label, { exact: true })
+      .setInputFiles({
+        name: "test.json",
+        mimeType: "application/json",
+        buffer: Buffer.from(JSON.stringify(data)),
+      });
+    await expect(page.locator("#notice")).toContainText(expected);
+  }
+  async function verify() {
+    await page.reload();
+    await button(page, "Part 2").click();
+    if (!(await page.getByLabel("音声問題数").isVisible()))
+      await page.getByRole("button", { name: /^条件/ }).click();
+    const count = original.groups.length;
+    await page.getByLabel("音声問題数").fill(String(count));
+    await expect(page.locator("#set-summary")).toHaveText(
+      count + "問 初見 " + (count - 1) + " 既出 1 最大 " + count + " 問",
+    );
+    const log = await stored("records");
+    check(
+      log.audio.length === 1 &&
+        log.audio[0].id === sample.target &&
+        log.audio[0].source.id === sample.id &&
+        log.audio[0].choice === null &&
+        log.audio[0].first &&
+        log.practice.length === 3 &&
+        log.practice[0].firstBlind &&
+        log.practice.every((x) => x.id === sample.target) &&
+        log.practice[2].flag &&
+        log.shown.length === 1,
+      "旧版の履歴内容または初見数が変化しました",
+    );
+  }
+  await upload("履歴を復元", backup, "取込完了");
+  await verify();
+  await upload("履歴を復元", backup, "取込完了");
+  await upload("教材追加", old, "取込完了");
+  await verify();
+  q.choices.A += " altered";
+  await upload("教材追加", old, "旧原稿");
+  const conflict = structuredClone(backup);
+  conflict.records.audio[0].choice = q.key;
+  await upload("履歴を復元", conflict, "履歴ID");
+  await verify();
+  console.log(
+    "F01 OK",
+    original.groups.length,
+    "items, one seen, backup replay, alias variants, conflicting history and modified script",
+  );
 }
 
 async function checkPartTwo(pack) {
@@ -638,6 +917,8 @@ try {
     await checkPart(pack, part);
     console.log(phase + " OK");
   }
+  phase = "F01";
+  await checkLegacyVoice(pack);
   phase = "Part 2";
   await checkPartTwo(pack);
   console.log(phase + " OK");

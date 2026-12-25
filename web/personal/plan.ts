@@ -33,6 +33,11 @@ export type Run = {
   goal: number;
   kind: Answer["kind"];
 };
+export type ReviewLocation = {
+  ids: string[];
+  index: number;
+  session?: string;
+};
 export type Log = {
   seen: string[];
   reveals: { id: string; at: number; revision: number }[];
@@ -40,6 +45,8 @@ export type Log = {
   attempts: Answer[];
   run?: Run;
   result?: string;
+  // The order of a filtered review can change after a new answer or bookmark.
+  trail?: (ReviewLocation & { child: string })[];
 };
 export const empty = (): Log => ({
   seen: [],
@@ -47,6 +54,20 @@ export const empty = (): Log => ({
   saved: [],
   attempts: [],
 });
+export function canPractice(g: Group) {
+  return !g.items.some((q) => q.heldReason);
+}
+export function compatibleRevision(q: Entry, revision: number) {
+  return revision >= (q.compatibleFrom ?? q.revision) && revision <= q.revision;
+}
+export function compatibleAnswer(q: Entry, a: Answer) {
+  return a.id === q.id && a.key === q.key && compatibleRevision(q, a.revision);
+}
+export function hasRevealed(q: Entry, log: Log) {
+  return log.reveals.some(
+    (r) => r.id === q.id && compatibleRevision(q, r.revision),
+  );
+}
 export function plan(
   groups: Group[],
   target: number,
@@ -60,9 +81,13 @@ export function plan(
     );
   const weak = (q: Entry) => {
     const a = last.get(q.id);
-    return log.saved.includes(q.id) || (!!a && a.choice !== a.key);
+    return (
+      log.saved.includes(q.id) ||
+      (!!a && compatibleAnswer(q, a) && a.choice !== a.key)
+    );
   };
   const pool = groups
+    .filter(canPractice)
     .map((g) => ({
       g,
       rank:
@@ -97,10 +122,19 @@ export function plan(
     result.unshift(x.group);
   return result;
 }
+export function matchesSkill(q: Entry, candidate: Entry) {
+  return (
+    candidate.skillId === q.skillId &&
+    candidate.transferId === q.transferId &&
+    candidate.familyId !== q.familyId
+  );
+}
 export function related(groups: Group[], q: Entry, seen: string[]) {
+  if (q.heldReason) return;
   return groups.find(
     (g) =>
+      canPractice(g) &&
       g.items.every((x) => !seen.includes(x.id) && x.familyId !== q.familyId) &&
-      g.items.some((x) => x.skillId === q.skillId),
+      g.items.some((x) => matchesSkill(q, x)),
   );
 }

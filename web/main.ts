@@ -1,3 +1,4 @@
+import { combineRecords, markSeen } from "./records";
 import {review as audioReview,clearSelection,study,card,spoken,records,audioBook,type Item,type Records} from "./study"
 import {listen,listeningConditions} from "./listen"
 import icon from "./kabosu.webp?inline";
@@ -17,6 +18,10 @@ import {
   indexBooks,
   update,
   cycle,
+  readingBatch,
+  readingCount,
+  readingScope,
+  readingTransfer,
   buckets,
   median,
   correct,
@@ -49,7 +54,7 @@ let rec: Records = records.parse(
 let voices: Awaited<ReturnType<typeof audioBook>>[] =
   (await get("voices")) ?? [];
 const order = new Map<string, string[]>((await get("order")) ?? []);
-for (const x of rec.shown) seen.add(x.id);
+markSeen(seen,rec);
 const persist = async () => {
   await db.put("data", rec, "records");
 };
@@ -115,6 +120,7 @@ type Run = {
   rows: Attempt[];
   phase: "quiz" | "pause" | "check" | "result";
   back?: Run;
+  transferId?: string;
   offset: number;
 };
 let run: Run | undefined = await get("run");
@@ -148,6 +154,23 @@ if (personal) {
       materialError += " " + String(restoreError);
     }
   }
+}
+function identity(books=voices) {
+  return personal && personalPack
+    ? personal.audioIdentity(personalPack,books)
+    : {visible:books,convert:(value:Records)=>value};
+}
+let activeVoices=voices;
+try {
+  const catalogue=identity();
+  const normalized=combineRecords(catalogue.convert(rec));
+  if(JSON.stringify(rec)!==JSON.stringify(normalized)) await db.put("data",normalized,"records");
+  rec=normalized;
+  activeVoices=catalogue.visible;
+  markSeen(seen,rec);
+} catch(error) {
+  materialError+=" 音声履歴の移行を見送りました。"+String(error);
+  activeVoices=[];
 }
 const main = document.querySelector("main")!,
   foot = document.querySelector("footer")!,
@@ -248,10 +271,10 @@ document.onkeydown = (e) => {
 const optionLabel = (key: Key | null) =>
   key ? "(" + key + ")" : "保留";
 const active = () => history.filter((a) => !blocked.includes(a.itemId));
-const enabled=(q:Question)=>!blocked.includes(q.id)&&!(q.intent&&localStorage.getItem("kabosu.p5")==="off"&&q.group.part===5)
+const enabled=(q:Question)=>!q.heldReason&&!blocked.includes(q.id)&&!(q.intent&&localStorage.getItem("kabosu.p5")==="off"&&q.group.part===5)
 const available = () => [...questions.values()].filter(enabled);
 const pool = () =>
-  available().filter(
+  readingScope(available(),
     (q) =>
       (!cfg.part || q.group.part === cfg.part) &&
       (!cfg.volume || volume(q) === cfg.volume) &&
@@ -324,7 +347,7 @@ function home(conditions = false) {
   ];
   const shown = all.filter((q) => !cfg.part || q.group.part === cfg.part);
 
-  const audio = audioEnabled ? spoken(voices) : [];
+  const audio = audioEnabled ? spoken(activeVoices) : [];
   const assigned = new Set([...order.values()].flat());
   for (const q of [...questions.values(), ...audio]) {
     const c = card(q);
@@ -462,7 +485,7 @@ function home(conditions = false) {
         btn("条件", toggleConditions, "", "conditions-toggle") +
         "</nav>") +
     '</div>' +
-    (!listening&&p.length?'<small class="mode-help">通常は1問ごとに判定し、実戦は最後にまとめて採点します。</small>':"")+
+    (!listening&&p.length?'<small class="mode-help">'+(p.some(q=>q.group.items.length>1)?"共通資料の正誤はセット終了後に表示します。":"通常は1問ごとに判定し、実戦は最後にまとめて採点します。")+'</small>':"")+
     '<small id="set-summary"></small>' +
     '<div id="conditions" ' +
     (conditions ? "" : "hidden") +
@@ -503,7 +526,7 @@ function home(conditions = false) {
     "</small></div>" +
     "<details><summary>設定・教材情報</summary>" +
     "<p>" +
-    [...books, ...voices].map((b) => esc(b.id) + " v" + b.version).join(" / ") +
+    [...books, ...activeVoices].map((b) => esc(b.id) + " v" + b.version).join(" / ") +
     "　除外 " +
     blocked.length +
     " 問</p>" +
@@ -662,6 +685,12 @@ function home(conditions = false) {
   const countInput = main.querySelector<HTMLInputElement>("#count")!;
   const goal = main.querySelector<HTMLInputElement>("#goal")!;
   function markCount(n: number) {
+    if (!listening) {
+      const actual = n > 0 ? readingCount(p, n) : n;
+      main.querySelector("#set-summary")!.textContent = actual > 0 && (actual !== n || cfg.part === 6 || cfg.part === 7)
+        ? "実施 " + actual + " 問　資料ごとに出題"
+        : "";
+    }
     if(!listening&&trigger&&n>=0)trigger.textContent="条件 "+(n?n+"問":"無制限");
     for (const el of main.querySelectorAll<HTMLButtonElement>(".count-preset"))
       el.setAttribute("aria-pressed", String(el.classList.contains("count-" + n)));
@@ -749,26 +778,8 @@ function home(conditions = false) {
             const incoming = records.parse(
               raw.records ?? { shown: [], practice: [], audio: [] },
             );
-            const mergedRec = records.parse({
-              shown: [
-                ...new Map(
-                  [...incoming.shown, ...rec.shown].map((x) => [JSON.stringify(x), x]),
-                ).values(),
-              ],
-              practice: [
-                ...new Map(
-                  [...incoming.practice, ...rec.practice].map((x) => [
-                    x.uid,
-                    x,
-                  ]),
-                ).values(),
-              ],
-              audio: [
-                ...new Map(
-                  [...incoming.audio, ...rec.audio].map((x) => [x.uid, x]),
-                ).values(),
-              ].sort((a, b) => a.at - b.at),
-            });
+            const { convert }=identity();
+            const mergedRec=combineRecords(convert(rec),convert(incoming));
             const ids = new Map(history.map((a) => [a.attemptId, a]));
             const extra = parsed.history.filter((a) => {
               const old = ids.get(a.attemptId);
@@ -809,7 +820,7 @@ function home(conditions = false) {
             void t.objectStore("data").put(exclusions, "blocked");
             await t.done;
             rec = mergedRec;
-            rec.shown.forEach((x) => seen.add(x.id));
+            markSeen(seen,rec);
             blocked = exclusions;
             history = merged;
             extra.forEach((a) => seen.add(a.itemId));
@@ -820,8 +831,15 @@ function home(conditions = false) {
                 "中断した音声演習を終了してください",
               );
               const b = await audioBook(raw, dev);
+              check(!personalPack || b.id!==personalPack.id+".p2","個人用音声は教材パックから更新してください");
               const rest = voices.filter((x) => x.id !== b.id);
               const old = voices.find((x) => x.id === b.id);
+              const visible=identity([...rest,b]).visible;
+              if(!visible.includes(b)) {
+                home();
+                notice.textContent="取込完了　同じ原典を登録済みのため出題を統合しました";
+                return;
+              }
               check(!old || b.version > old.version, "教材版が古いです");
               const audio = spoken([...rest, b]);
               const used = new Set(questions.keys());
@@ -840,6 +858,7 @@ function home(conditions = false) {
               }
               await db.put("data", [...rest, b], "voices");
               voices = [...rest, b];
+              activeVoices=visible;
               home();
               notice.textContent = "取込完了";
               return;
@@ -948,6 +967,7 @@ function exportResults(rows: Attempt[], mode: string) {
         return "\n" + plain(d.text) + "\n";
       })
       .join("");
+    if(!canReview(q) || q.heldReason) return "## "+(i+1)+". "+(q.heldReason??"文書の全問回答後に共通解説を表示します");
     return [
       "## " + (i + 1) + ". " + mark,
       "",
@@ -1013,7 +1033,7 @@ function analysis() {
       .join("") +
     "</table>";
   const audio = localStorage.getItem("kabosu.audio") === "off" ? [] : rec.audio;
-  const tracks = new Map(spoken(voices).map((q) => [q.id, q]));
+  const tracks = new Map(spoken(activeVoices).map((q) => [q.id, q]));
   const heading = btn("ホーム", home, "escape") + "<h2>学習記録</h2>";
   if (!all.length && !audio.length) {
     main.innerHTML =
@@ -1044,7 +1064,7 @@ function analysis() {
       const unavailable = "<p>" + stamp + "　この版の教材がありません。</p>";
       if ("itemId" in x) {
         const q = questions.get(x.itemId);
-        if (!q || q.revision !== x.revision) return unavailable;
+        if (!q || (q.revision !== x.revision && !(q.compatibleFrom && q.compatibleFrom<=x.revision && q.revision>x.revision && q.key===x.answer && q.book===x.book))) return unavailable;
         const passage = q.group.documents.map((d) => d.text).join(" ");
         const gap = passage.indexOf("{{" + q.gapId + "}}");
         const excerpt = passage.slice(
@@ -1141,22 +1161,24 @@ function begin(mode: Run["mode"], similar?: Question, offset = 0) {
     const fields = main.querySelectorAll<HTMLInputElement>(".start input:not([hidden])");
     for (const field of fields) if (!field.reportValidity()) return;
   }
-  const p = similar ? [similar] : pool();
+  const p = similar
+    ? similar.group.items.map((q) => questions.get(q.id)!)
+    : pool();
   if (!p.length) return home();
   const slots: Slot[] = [],
-    limit = similar ? 1 : cfg.count || 100;
+    limit = similar ? p.length : readingCount(p, cfg.count || 100);
   let last = history.at(-1)?.itemId || "";
   while (slots.length < limit) {
     let group = "",
       visit = "";
-    for (const q of cycle(p, active(), cfg.strategy, last,seen)) {
+    const ordered = cycle(p, active(), cfg.strategy, last, seen);
+    for (const q of readingBatch(ordered, limit - slots.length)) {
       if (group !== q.group.id) {
         visit = uid();
         group = q.group.id;
       }
       slots.push({ id: q.id, ms: 0, flag: false, visit });
       last = q.id;
-      if (slots.length === limit) break;
     }
   }
   guardBack();
@@ -1168,6 +1190,7 @@ function begin(mode: Run["mode"], similar?: Question, offset = 0) {
     pos: 0,
     phase: "quiz",
     back: similar ? run : undefined,
+    transferId: similar?.id,
     offset,
   };
   quiz();
@@ -1203,6 +1226,10 @@ function pause() {
   }
   paused();
 }
+function canGradePartial(r: Run) {
+  const visits = new Set(r.slots.filter((s) => s.choice !== undefined).map((s) => s.visit));
+  return visits.size > 0 && !r.slots.some((s) => s.choice === undefined && visits.has(s.visit));
+}
 function paused() {
   clear();
   run!.phase = "pause";
@@ -1210,7 +1237,7 @@ function paused() {
   main.innerHTML =
     '<section class="break"><h1>一時停止</h1><nav>' +
     btn("続きから　Enter", quiz, "enter", "primary") +
-    (run!.rows.length ? btn("ここまでの結果", () => finish()) : "") +
+    (run!.rows.length && canGradePartial(run!) ? btn("ここまでの結果", () => finish()) : "") +
     btn("セットを中止", leaveSet, "", "stop") +
     "</nav>" +
     "<small>採点済みの記録は残ります。</small>" +
@@ -1348,10 +1375,10 @@ function quiz() {
       "f",
       "flag",
     ) +
-    '<small class="hold-note">'+(canDefer?"最後にもう一度出題します。再び保留すると結果に「保留」として残ります。":"結果に「保留」として残り、復習の対象になります。")+"</small>"+
+    '<small class="hold-note">'+(canDefer?(q.group.items.length > 1 ? "この資料の最後にもう一度出題します。" : "最後にもう一度出題します。")+"再び保留すると結果に「保留」として残ります。":"結果に「保留」として残り、復習の対象になります。")+"</small>"+
     (exam
       ? btn("回答一覧", () => list())
-      : !cfg.count && r.rows.length
+      : !cfg.count && r.rows.length && canGradePartial(r)
         ? btn("ここまでで終了", () => {
             if (!locked) finish();
           })
@@ -1440,16 +1467,20 @@ function answer(choice: Key | null) {
     s.deferred = true;
     delete s.choice;
     r.slots.splice(r.pos, 1);
-    r.slots.push(s);
+    // A document hold stays in this visit, even in a mixed or repeated set.
+    const end = q.group.items.length > 1
+      ? r.slots.findIndex((next, i) => i >= r.pos && next.visit !== s.visit)
+      : -1;
+    r.slots.splice(end < 0 ? r.slots.length : end, 0, s);
     if (r.mode === "実戦") {
       const next = r.slots.findIndex((t) => t.choice === undefined);
       r.pos = next < 0 ? r.slots.length - 1 : next;
     }
     save();
     main.querySelector("#feedback")!.textContent =
-      r.pos === r.slots.length - 1
+      r.slots[r.pos] === s
         ? "再挑戦 · Spaceで保留を確定"
-        : "保留　最後にもう一度";
+        : q.group.items.length > 1 ? "保留　この資料の最後にもう一度" : "保留　最後にもう一度";
     timer = window.setTimeout(quiz, cfg.delay[2]);
     return;
   }
@@ -1460,6 +1491,11 @@ function answer(choice: Key | null) {
     return;
   }
   commit(makeRows(r, [s], r.pos + 1));
+  if (q.group.items.length > 1) {
+    // Do not signal correctness (including via feedback duration) mid-passage.
+    advance();
+    return;
+  }
   const state = choice === null ? 2 : choice === q.key ? 0 : 1;
   main.querySelector("#feedback")!.textContent =
     state === 0
@@ -1495,9 +1531,9 @@ function advance(stop = false) {
 }
 function extend(r: Run) {
   const last = r.slots.at(-1)!.id;
-  const taken = new Set(r.slots.map((s) => s.id));
+  const taken = new Set(r.slots.map((s) => questions.get(s.id)!.group.id));
   const all = pool(),
-    remaining = all.filter((q) => !taken.has(q.id));
+    remaining = all.filter((q) => !taken.has(q.group.id));
   const batch = cycle(
     remaining.length ? remaining : all,
     active(),
@@ -1507,7 +1543,7 @@ function extend(r: Run) {
   r.pos = r.slots.length;
   let group = "",
     visit = "";
-  for (const q of batch.slice(0, 100)) {
+  for (const q of readingBatch(batch, 100)) {
     if (q.group.id !== group) {
       group = q.group.id;
       visit = uid();
@@ -1540,7 +1576,7 @@ function list() {
       .join("") +
     "</nav>" +
     (!cfg.count &&
-    r.slots.some((s) => s.choice !== undefined) &&
+    canGradePartial(r) &&
     r.slots.some((s) => s.choice === undefined)
       ? btn("回答済みを採点", () => {
           r.slots = r.slots.filter((s) => s.choice !== undefined);
@@ -1560,6 +1596,9 @@ function finish() {
   result();
   fillResults(main);
 }
+function canReview(q:Question) {
+  return q.group.items.length===1 || q.group.items.every(i=>history.some(a=>a.itemId===i.id));
+}
 function result() {
   clear();
   const r = run!;
@@ -1571,6 +1610,7 @@ function result() {
     (x) => x.skillId + "/" + x.level,
   );
   const visits = buckets(r.rows, (x) => x.visit);
+  const target = rows.find((x) => x.itemId === r.transferId);
   const sorted = rows
     .map((x) => {
       const sample = baseline.get(x.skillId + "/" + x.level) ?? [];
@@ -1602,6 +1642,10 @@ function result() {
     " <small>/ " +
     rows.length +
     "</small></h1>" +
+    (target && canReview(questions.get(target.itemId)!)
+      ? "<p>確認対象　" + target.order + "問目　" +
+        esc(questions.get(target.itemId)!.feedback.summary) + "</p>"
+      : "") +
     '<div class="slots">' +
     rows
       .map((x, i) =>
@@ -1643,6 +1687,10 @@ function result() {
           "r",
         )
       : "") +
+    ([["誤答のみ", queue.filter(x=>x.choice && !correct(x))],
+      ["保留のみ",queue.filter(x=>!x.choice)],
+      ["保存のみ",rows.filter(x=>x.flag)]] as const)
+      .map(([label,list])=> list.length ? btn(label+" "+list.length+"問",()=>review(list[0],result,0,list)):"").join("") +
     btn("この結果をエクスポート", () => exportResults(rows, r.mode)) +
     btn("ホーム", home, "escape") +
     "</nav><details><summary>詳細　" +
@@ -1673,7 +1721,7 @@ function result() {
             (mid ? "（基準 " + seconds(mid) + " / " + n + "件）" : "") +
             doc +
             "</small></span>" +
-            esc(questions.get(x.itemId)!.feedback.summary),
+            (canReview(questions.get(x.itemId)!) ? esc(questions.get(x.itemId)!.feedback.summary) : ""),
           () => review(x, result),
         );
       })
@@ -1694,14 +1742,20 @@ function review(x: Attempt, back: Action, step = 0, queue: Attempt[] = [x]) {
   const q = questions.get(x.itemId)!,
     f = q.feedback,
     focus = f.steps[step]?.focus;
-  const similar = available().find(
-    (v) =>
-      v.skillId === q.skillId &&
-      !seen.has(v.id) &&
-      v.group.id !== q.group.id &&
-      !v.group.items.some((item) => seen.has(item.id)),
-  );
   const at = queue.indexOf(x);
+  const jump = (delta:number)=>{if(queue[at+delta]) review(queue[at+delta],back,0,queue)};
+  hot.set("arrowright",()=>jump(1));
+  hot.set("arrowleft",()=>jump(-1));
+  const moveButtons=queue.length>1
+    ? (at ? btn("← 前の問題",()=>jump(-1)):"")+
+      (at+1<queue.length ? btn("次の問題 →",()=>jump(1)):"")
+    : "";
+  if(q.heldReason || !canReview(q)) {
+    main.innerHTML=sentence(q)+"<p>"+esc(q.heldReason??"文書の全問回答後に共通解説を表示します")+"</p>"+
+      moveButtons+btn("戻る　Esc",back,"escape");
+    return;
+  }
+  const similar = readingTransfer(available(), q, seen);
   const forward = () =>
     at + 1 < queue.length ? review(queue[at + 1], back, 0, queue) : back();
   const next = () =>
@@ -1746,7 +1800,11 @@ function review(x: Attempt, back: Action, step = 0, queue: Attempt[] = [x]) {
       : "") +
     "</section><p>" +
     esc(f.steps[step]?.why ?? "次の初見問題では　" + f.transfer) +
-    "</p><nav>" +
+    "</p><details><summary>全選択肢の理由と転用"+(q.basis?"　"+esc(q.basis):"")+"</summary>"+
+    keys.map(k=>"<p>("+k+") "+esc(k===q.key?f.summary:f.wrong[k]!)+"</p>").join("")+
+    "<p>"+esc(f.transfer)+"</p></details>"+
+    (q.translation?"<details><summary>訳</summary><p>"+esc(q.translation)+"</p></details>":"")+
+    "<nav>" + moveButtons +
     (step ? btn("前へ", prev) : "") +
     btn(
       step < f.steps.length
@@ -1764,13 +1822,11 @@ function review(x: Attempt, back: Action, step = 0, queue: Attempt[] = [x]) {
       ? btn(at + 1 < queue.length ? "次の問題" : "復習を終了", forward, "enter")
       : "") +
     (similar
-      ? btn("別の1問", () => begin("類題", similar), "n")
+      ? btn(similar.group.items.length > 1 ? "別の資料で確認" : "別の1問", () => begin("類題", similar), "n")
       : "未見の類題なし") +
     "</nav>";
   guide(main, scroll);
   if (entering) enterStudy(main, origin);
-  hot.set("arrowright", next);
-  hot.set("arrowleft", prev);
   hot.set("arrowdown", next);
   hot.set("arrowup", prev);
   foot.innerHTML =
